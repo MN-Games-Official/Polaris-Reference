@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Facial Age Verification Suite</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="age_verify_interceptor.js"></script>
+  <script>
+    (async function() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const clientId = params.get('client_id');
+        const mode = params.get('mode');
+        const token = params.get('token');
+
+        if (clientId && !token) {
+          // Create a verification session for this client and reload with token
+          const resp = await fetch('create_session.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identifier: clientId })
+          });
+
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (data && data.success && data.verification_url) {
+            // verification_url is like "token=..."
+            const base = window.location.pathname;
+            const newQuery = data.verification_url + '&client_id=' + encodeURIComponent(clientId) + (mode ? '&mode=' + encodeURIComponent(mode) : '');
+            window.location.replace(base + '?' + newQuery);
+          }
+        }
+      } catch (err) {
+        console.error('Auto session creation failed', err);
+      }
+    })();
+  </script>
+  <style>
+    /* PolarisONE Age Verification Styles */
+    .verification-container {
+      max-width: 900px;
+      margin: var(--space-8) auto;
+      background: var(--color-paper);
+      border: 1px solid var(--color-sepia-light);
+      border-radius: 12px;
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+    }
+
+    .verification-header {
+      background: linear-gradient(135deg, var(--color-sepia) 0%, var(--color-sepia-light) 100%);
+      padding: var(--space-8);
+      text-align: center;
+    }
+
+    .verification-title {
+      font-family: var(--font-headline);
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      color: var(--color-paper);
+      margin-bottom: var(--space-2);
+      letter-spacing: -0.02em;
+    }
+
+    .verification-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      color: rgba(245, 242, 235, 0.9);
+      line-height: 1.6;
+    }
+
+    .step-container {
+      padding: var(--space-8);
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      margin-bottom: var(--space-8);
+      gap: var(--space-4);
+    }
+
+    .step {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--text-sm);
+      color: var(--color-charcoal-light);
+      background: var(--color-paper-dark);
+      border: 2px solid var(--color-sepia-light);
+      transition: all var(--transition-fast);
+    }
+
+    .step.active {
+      background: var(--color-accent);
+      color: white;
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .step.completed {
+      background: var(--color-success);
+      color: white;
+      border-color: var(--color-success);
+    }
+
+    .step-line {
+      height: 2px;
+      background: var(--color-sepia-light);
+      flex: 1;
+      margin: 0 var(--space-2);
+      margin-top: -19px;
+    }
+
+    .step-content {
+      text-align: center;
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-size: var(--text-2xl);
+      font-weight: 600;
+      color: var(--color-charcoal);
+      margin-bottom: var(--space-4);
+    }
+
+    .step-description {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-charcoal-light);
+      margin-bottom: var(--space-6);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .camera-container {
+      position: relative;
+      max-width: 500px;
+      margin: 0 auto var(--space-6);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      background: var(--color-paper-dark);
+    }
+
+    .camera-preview {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--color-paper-dark);
+    }
+
+    .camera-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 3px solid var(--color-accent);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .capture-btn {
+      padding: var(--space-4) var(--space-8);
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+      border: none;
+      border-radius: 50px;
+      font-family: var(--font-headline);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-md);
+      margin: var(--space-4) 0;
+    }
+
+    .capture-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .capture-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .countdown {
+      font-family: var(--font-mono);
+      font-size: var(--text-4xl);
+      font-weight: 700;
+      color: var(--color-accent);
+      margin: var(--space-4) 0;
+      text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--color-paper-dark);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: var(--space-4) 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+      border-radius: 4px;
+      transition: width var(--transition-base);
+    }
+
+    .result-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-sepia-light);
+      border-radius: 12px;
+      padding: var(--space-6);
+      margin: var(--space-6) 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-title {
+      font-family: var(--font-headline);
+      font-size: var(--text-xl);
+      font-weight: 600;
+      color: var(--color-charcoal);
+      margin-bottom: var(--space-2);
+    }
+
+    .age-display {
+      font-family: var(--font-mono);
+      font-size: var(--text-6xl);
+      font-weight: 700;
+      color: var(--color-accent);
+      margin: var(--space-4) 0;
+      text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+    }
+
+    .confidence-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--color-paper-dark);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: var(--space-2) 0;
+    }
+
+    .confidence-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-success) 0%, var(--color-warning) 50%, var(--color-error) 100%);
+      border-radius: 6px;
+      transition: width var(--transition-base);
+    }
+
+    .error-message {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: var(--color-error);
+      padding: var(--space-4);
+      border-radius: 8px;
+      margin: var(--space-4) 0;
+      text-align: center;
+    }
+
+    .session-info {
+      background: var(--color-paper-dark);
+      border: 1px solid var(--color-sepia-light);
+      border-radius: 8px;
+      padding: var(--space-4);
+      margin: var(--space-4) 0;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--color-charcoal-light);
+    }
+
+    /* Sleek mode overrides */
+    body.sleek-mode .verification-container {
+      background: var(--color-paper-dark);
+      border-color: var(--color-accent);
+    }
+
+    body.sleek-mode .step {
+      background: var(--color-paper);
+      border-color: var(--color-sepia);
+      color: var(--color-charcoal);
+    }
+
+    body.sleek-mode .result-card {
+      background: var(--color-paper);
+      border-color: var(--color-accent);
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed;
+      top: var(--space-6);
+      right: var(--space-6);
+      z-index: var(--z-fixed);
+    }
+
+    .theme-btn {
+      padding: var(--space-3);
+      background: var(--color-paper);
+      border: 1px solid var(--color-sepia-light);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-lg);
+    }
+
+    body.sleek-mode .theme-btn {
+      background: var(--color-paper-dark);
+      border-color: var(--color-accent);
+    }
+
+    /* Loading spinner */
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(0, 212, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--color-accent);
+      animation: spin 1s ease-in-out infinite;
+      margin-right: var(--space-2);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .thumb {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      border: 2px solid var(--color-sepia-light);
+      object-fit: cover;
+      transition: all var(--transition-fast);
+      opacity: 0.5;
+    }
+
+    .thumb.captured {
+      opacity: 1;
+      border-color: var(--color-success);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <div class="theme-toggle">
+    <button class="theme-btn" id="themeToggle" title="Toggle theme">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+
+  <!-- Verification Container -->
+  <div class="verification-container">
+    <!-- Header -->
+    <div class="verification-header">
+      <h1 class="verification-title">Facial Age Verification Suite</h1>
+      <p class="verification-subtitle">Advanced AI-powered age estimation with enterprise-grade security and precision.</p>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step active" data-step="1"><i class="fas fa-play"></i></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2"><i class="fas fa-camera"></i></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3"><i class="fas fa-cog"></i></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="4"><i class="fas fa-check"></i></div>
+    </div>
+
+    <!-- Content Area -->
+    <div id="contentArea" class="step-container">
+      <!-- Step 1: Welcome -->
+      <div id="step1" class="step-content">
+        <h2 class="step-title">Welcome to Age Verification</h2>
+        <p class="step-description">
+          Session for: <span id="sessionIdentifier" style="font-weight: 600; color: var(--color-accent);">Loading...</span>
+        </p>
+        <p class="step-description">
+          We'll guide you through a quick facial scan to estimate your age range with AI-powered precision.
+        </p>
+        <button id="startBtn" class="capture-btn">
+          <i class="fas fa-arrow-right mr-2"></i>Start Verification
+        </button>
+      </div>
+
+      <!-- Step 2: Capture -->
+      <div id="step2" class="step-content" style="display: none;">
+        <h2 class="step-title">Facial Capture</h2>
+        <p class="step-description">
+          Position your face within the frame and follow the capture sequence.
+        </p>
+
+        <div class="camera-container">
+          <video id="video" autoplay playsinline class="camera-preview"></video>
+          <div id="overlay" class="camera-overlay">
+            <div id="instruction" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">
+              <div id="countdown" class="countdown">3</div>
+              <p id="hintText" style="font-family: var(--font-body); font-size: var(--text-base); margin-top: var(--space-2);">Preparing...</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: var(--space-6); margin: var(--space-4) 0;">
+          <div style="text-align: center;">
+            <img id="thumb_center" class="thumb" src="" alt="Center" />
+            <p style="font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-charcoal-light); margin-top: var(--space-2);">Center</p>
+          </div>
+          <div style="text-align: center;">
+            <img id="thumb_left" class="thumb" src="" alt="Left" />
+            <p style="font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-charcoal-light); margin-top: var(--space-2);">Left</p>
+          </div>
+          <div style="text-align: center;">
+            <img id="thumb_right" class="thumb" src="" alt="Right" />
+            <p style="font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-charcoal-light); margin-top: var(--space-2);">Right</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Processing -->
+      <div id="step3" class="step-content" style="display: none;">
+        <h2 class="step-title">Processing Your Images</h2>
+        <p class="step-description">
+          Our AI is analyzing your facial features to estimate your age range.
+        </p>
+
+        <div style="max-width: 400px; margin: 0 auto;">
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <p id="progressText" style="text-align: center; font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-charcoal-light); margin-top: var(--space-2);">
+            Initializing analysis...
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 4: Results -->
+      <div id="step4" class="step-content" style="display: none;">
+        <h2 class="step-title">Verification Complete</h2>
+        <p class="step-description">
+          Your age verification has been completed successfully.
+        </p>
+
+        <div class="result-card">
+          <h3 class="result-title">Estimated Age Range</h3>
+          <div id="ageDisplay" class="age-display">--</div>
+          <div style="margin: var(--space-4) 0;">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-charcoal-light); margin-bottom: var(--space-2);">
+              <span>Confidence Level</span>
+              <span id="confidencePercent">0%</span>
+            </div>
+            <div class="confidence-bar">
+              <div id="confidenceFill" class="confidence-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="session-info">
+          <strong>Session ID:</strong> <span id="finalSessionId">Loading...</span><br>
+          <strong>Completed:</strong> <span id="completionTime">Loading...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Check for saved theme preference
+    const savedTheme = localStorage.getItem('polaris-theme');
+    if (savedTheme === 'sleek') {
+      body.classList.add('sleek-mode');
+      themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('sleek-mode');
+      const isSleek = body.classList.contains('sleek-mode');
+      localStorage.setItem('polaris-theme', isSleek ? 'sleek' : 'vintage');
+      themeToggle.innerHTML = isSleek ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    // Step management
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    function updateStepIndicator() {
+      document.querySelectorAll('.step').forEach((step, index) => {
+        const stepNumber = index + 1;
+        step.classList.remove('active', 'completed');
+        if (stepNumber < currentStep) {
+          step.classList.add('completed');
+        } else if (stepNumber === currentStep) {
+          step.classList.add('active');
+        }
+      });
+    }
+
+    function showStep(stepNumber) {
+      document.querySelectorAll('.step-content').forEach(content => {
+        content.style.display = 'none';
+      });
+      document.getElementById(`step${stepNumber}`).style.display = 'block';
+      currentStep = stepNumber;
+      updateStepIndicator();
+    }
+
+    // Session validation
+    async function validateSession() {
+      const urlParams = new URLSearchParams(window.location.search);
+      let sessionToken = urlParams.get('token');
+
+      // If no token but client_id is present, create a session and continue
+      if (!sessionToken) {
+        const clientId = urlParams.get('client_id');
+        if (clientId) {
+          try {
+            const resp = await fetch('create_session.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ identifier: 'client_verify' })
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data && data.success && data.verification_url) {
+                // verification_url is like "token=..." — extract token
+                const newParams = new URLSearchParams(data.verification_url);
+                const newToken = newParams.get('token');
+                if (newToken) {
+                  // Update URL without reloading
+                  urlParams.set('token', newToken);
+                  const newUrl = window.location.pathname + '?' + urlParams.toString();
+                  history.replaceState(null, '', newUrl);
+                  sessionToken = newToken;
+                }
+              }
+            }
+          } catch (err) {
+            console.error('Auto-create session failed', err);
+          }
+        }
+      }
+
+      if (!sessionToken) {
+        showSessionError('No session token provided');
+        return false;
+      }
+
+      try {
+        const response = await fetch('validate_session.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: sessionToken })
+        });
+
+        const data = await response.json();
+
+        if (data.valid) {
+          // Store session info for later use
+          window.verificationSession = data.session;
+          // Update UI with identifier
+          document.getElementById('sessionIdentifier').textContent = data.session.identifier;
+          document.getElementById('finalSessionId').textContent = data.session.id;
+          return true;
+        } else {
+          showSessionError(data.error || 'Invalid or expired session');
+          return false;
+        }
+      } catch (error) {
+        showSessionError('Failed to validate session: ' + error.message);
+        return false;
+      }
+    }
+
+    function showSessionError(message) {
+      document.getElementById('contentArea').innerHTML = `
+        <div class="step-content">
+          <div style="text-align: center; padding: var(--space-12) 0;">
+            <div style="font-size: var(--text-6xl); color: var(--color-error); margin-bottom: var(--space-4);">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2 style="font-family: var(--font-headline); font-size: var(--text-2xl); font-weight: 700; color: var(--color-charcoal); margin-bottom: var(--space-4);">Session Invalid</h2>
+            <p style="font-family: var(--font-body); color: var(--color-charcoal-light); margin-bottom: var(--space-6);">${message}</p>
+            <a href="index.html" style="display: inline-block; padding: var(--space-4) var(--space-6); background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%); color: white; text-decoration: none; border-radius: 8px; font-family: var(--font-headline); font-weight: 600; transition: all var(--transition-fast);">
+              <i class="fas fa-home mr-2"></i>Create New Session
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize on load
+    window.addEventListener('load', async function() {
+      const isValid = await validateSession();
+      if (isValid) {
+        // Proceed with normal initialization
+        init();
+      }
+    });
+
+    function init() {
+      // Start button
+      document.getElementById('startBtn').addEventListener('click', function() {
+        showStep(2);
+        startCamera();
+      });
+
+      // Stop camera when page unloads
+      window.addEventListener('beforeunload', stopCamera);
+    }
+
+    // Camera functionality
+    let stream = null;
+    let currentPosition = 0;
+    let capturedImages = { center: null, left: null, right: null };
+    const positions = ['center', 'left', 'right'];
+
+    async function startCamera() {
+      try {
+        console.log('Requesting camera access...');
+
+        // Request camera access
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+            facingMode: 'user'
+          },
+          audio: false
+        });
+
+        const video = document.getElementById('video');
+        video.srcObject = stream;
+
+        // Wait for video to be ready
+        await new Promise((resolve) => {
+          video.onloadedmetadata = () => {
+            console.log('Camera stream ready');
+            resolve();
+          };
+        });
+
+        // Start the capture sequence
+        startCaptureSequence();
+
+      } catch (error) {
+        console.error('Camera access failed:', error);
+        showCameraError('Camera access denied or unavailable. Please check your camera permissions and try again.');
+      }
+    }
+
+    function showCameraError(message) {
+      const overlay = document.getElementById('overlay');
+      overlay.innerHTML = `
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">
+          <div style="font-size: var(--text-4xl); color: var(--color-error); margin-bottom: var(--space-4);">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <p style="font-family: var(--font-body); font-size: var(--text-base); margin-bottom: var(--space-4);">${message}</p>
+          <button onclick="location.reload()" style="padding: var(--space-3) var(--space-5); background: var(--color-accent); color: white; border: none; border-radius: 8px; font-family: var(--font-headline); font-weight: 600; cursor: pointer;">
+            <i class="fas fa-redo mr-2"></i>Try Again
+          </button>
+        </div>
+      `;
+    }
+
+    function startCaptureSequence() {
+      currentPosition = 0;
+      capturedImages = { center: null, left: null, right: null };
+
+      console.log('Starting capture sequence...');
+      captureNextPosition();
+    }
+
+    function captureNextPosition() {
+      if (currentPosition >= positions.length) {
+        // All positions captured, move to processing
+        console.log('All positions captured, moving to processing...');
+        stopCamera();
+        showStep(3);
+        processImages();
+        return;
+      }
+
+      const position = positions[currentPosition];
+      console.log(`Capturing position: ${position}`);
+
+      // Update instruction text
+      const hintText = document.getElementById('hintText');
+      const positionNames = {
+        center: 'Look straight at the camera',
+        left: 'Turn your head slightly to the left',
+        right: 'Turn your head slightly to the right'
+      };
+
+      hintText.textContent = positionNames[position];
+
+      // Start countdown
+      startCountdown(3, () => {
+        captureImage(position);
+      });
+    }
+
+    function startCountdown(seconds, callback) {
+      const countdownElement = document.getElementById('countdown');
+      let count = seconds;
+
+      countdownElement.textContent = count;
+      countdownElement.style.display = 'block';
+
+      const interval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          countdownElement.textContent = count;
+        } else {
+          clearInterval(interval);
+          countdownElement.style.display = 'none';
+          callback();
+        }
+      }, 1000);
+    }
+
+    function captureImage(position) {
+      const video = document.getElementById('video');
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      // Set canvas size to video dimensions
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+
+      // Draw current video frame to canvas
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      // Convert to data URL and store
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+      capturedImages[position] = dataUrl;
+
+      // Update thumbnail
+      const thumbImg = document.getElementById(`thumb_${position}`);
+      thumbImg.src = dataUrl;
+      thumbImg.classList.add('captured');
+
+      console.log(`Captured ${position} image`);
+
+      // Move to next position
+      currentPosition++;
+      setTimeout(captureNextPosition, 1000); // Brief pause between captures
+    }
+
+    function stopCamera() {
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = null;
+        console.log('Camera stopped');
+      }
+    }
+
+    function showError(message) {
+      showStep(4);
+      document.getElementById('contentArea').innerHTML = `
+        <div class="step-content">
+          <div style="text-align: center; padding: var(--space-12) 0;">
+            <div style="font-size: var(--text-6xl); color: var(--color-error); margin-bottom: var(--space-4);">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2 style="font-family: var(--font-headline); font-size: var(--text-2xl); font-weight: 700; color: var(--color-charcoal); margin-bottom: var(--space-4);">Processing Error</h2>
+            <p style="font-family: var(--font-body); color: var(--color-charcoal-light); margin-bottom: var(--space-6);">${message}</p>
+            <button onclick="location.reload()" style="padding: var(--space-4) var(--space-6); background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%); color: white; border: none; border-radius: 8px; font-family: var(--font-headline); font-weight: 600; cursor: pointer; transition: all var(--transition-fast);">
+              <i class="fas fa-redo mr-2"></i>Try Again
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Real image processing with estimate.php and process_estimate.php
+    async function processImages() {
+      const progressFill = document.getElementById('progressFill');
+      const progressText = document.getElementById('progressText');
+
+      try {
+        // Prepare images array for API
+        const images = [];
+        for (const position of positions) {
+          if (capturedImages[position]) {
+            images.push(capturedImages[position]);
+          }
+        }
+
+        if (images.length === 0) {
+          throw new Error('No images captured');
+        }
+
+        // Start processing with estimate.php
+        progressText.textContent = 'Sending images for analysis...';
+        progressFill.style.width = '10%';
+
+        const response = await fetch('estimate.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ images: images })
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        if (!data.job_id) {
+          throw new Error('No job ID received from server');
+        }
+
+        const jobId = data.job_id;
+        console.log('Started job:', jobId);
+
+        // Start polling for results
+        await pollForResults(jobId);
+
+      } catch (error) {
+        console.error('Processing error:', error);
+        showError('Failed to process images: ' + error.message);
+      }
+    }
+
+    // Poll for processing results with rotating messages
+    async function pollForResults(jobId) {
+      const progressFill = document.getElementById('progressFill');
+      const progressText = document.getElementById('progressText');
+
+      const waitingMessages = [
+        'Analyzing facial features...',
+        'Processing age indicators...',
+        'Cross-referencing data...',
+        'Generating confidence score...',
+        'Finalizing results...',
+        'Almost done...'
+      ];
+
+      let messageIndex = 0;
+      let pollCount = 0;
+      const maxPolls = 120; // 2 minutes max (120 * 1 second)
+      let startTime = Date.now();
+
+      const pollInterval = setInterval(async () => {
+        try {
+          pollCount++;
+
+          // Rotate waiting messages every 2 seconds
+          if (pollCount % 2 === 0) {
+            messageIndex = (messageIndex + 1) % waitingMessages.length;
+            progressText.textContent = waitingMessages[messageIndex];
+          }
+
+          // Update progress bar (simulate progress)
+          const progressPercent = Math.min(90, 10 + (pollCount * 0.5));
+          progressFill.style.width = progressPercent + '%';
+
+          // Check if it's taking too long (30 seconds)
+          const elapsed = Date.now() - startTime;
+          if (elapsed > 30000 && !progressText.textContent.includes('We apologize')) {
+            progressText.textContent = 'We apologize for the longer wait. Processing complex analysis...';
+          }
+
+          const response = await fetch(`estimate.php?job_id=${jobId}`);
+          if (!response.ok) {
+            if (response.status === 404) {
+              throw new Error('Job not found');
+            }
+            return; // Continue polling
+          }
+
+          const jobData = await response.json();
+
+          if (jobData.status === 'completed' && jobData.result) {
+            clearInterval(pollInterval);
+            showResults(jobData.result);
+            return;
+          }
+
+          if (jobData.status === 'error') {
+            clearInterval(pollInterval);
+            throw new Error(jobData.error || 'Processing failed');
+          }
+
+          // Continue polling if still processing
+          if (pollCount >= maxPolls) {
+            clearInterval(pollInterval);
+            throw new Error('Processing timeout - please try again');
+          }
+
+        } catch (error) {
+          clearInterval(pollInterval);
+          console.error('Polling error:', error);
+          showError('Processing failed: ' + error.message);
+        }
+      }, 1000);
+    }
+
+    function showResults(result) {
+      // Check if verification was rejected
+      if (result.verification_status === 'rejected') {
+        showStep(4);
+        document.getElementById('contentArea').innerHTML = `
+          <div class="step-content">
+            <div style="text-align: center; padding: var(--space-12) 0;">
+              <div style="font-size: var(--text-6xl); color: var(--color-error); margin-bottom: var(--space-4);">
+                <i class="fas fa-times-circle"></i>
+              </div>
+              <h2 style="font-family: var(--font-headline); font-size: var(--text-2xl); font-weight: 700; color: var(--color-charcoal); margin-bottom: var(--space-4);">Age Verification Failed</h2>
+              <p style="font-family: var(--font-body); color: var(--color-charcoal-light); margin-bottom: var(--space-2);">Estimated Age Range: <strong>${result.age_range}</strong></p>
+              <p style="font-family: var(--font-body); color: var(--color-error); margin-bottom: var(--space-6); padding: var(--space-4); background: rgba(239, 68, 68, 0.1); border-radius: 8px;">${result.rejection_reason}</p>
+              <button onclick="location.reload()" style="padding: var(--space-4) var(--space-6); background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%); color: white; border: none; border-radius: 8px; font-family: var(--font-headline); font-weight: 600; cursor: pointer; transition: all var(--transition-fast);">
+                <i class="fas fa-redo mr-2"></i>Try Again
+              </button>
+            </div>
+          </div>
+        `;
+        markSessionUsed();
+        return;
+      }
+
+      showStep(4);
+
+      // Extract age range and confidence from result
+      const ageRange = result.age_range || '18-22';
+      const confidence = result.confidence ? Math.round(result.confidence * 100) : 85;
+
+      // Update results
+      document.getElementById('ageDisplay').textContent = ageRange;
+      document.getElementById('confidencePercent').textContent = confidence + '%';
+      document.getElementById('confidenceFill').style.width = confidence + '%';
+
+      // Update completion time
+      const now = new Date();
+      document.getElementById('completionTime').textContent = now.toLocaleString();
+
+      // Mark session as used
+      markSessionUsed();
+    }
+
+    async function markSessionUsed() {
+      try {
+        const response = await fetch('mark_session_used.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: window.verificationSession.id })
+        });
+
+        if (!response.ok) {
+          console.warn('Failed to mark session as used');
+        }
+      } catch (error) {
+        console.warn('Error marking session as used:', error);
+      }
+
+      // Check if credentials exist (check for any stored verification credentials)
+      const urlParams = new URLSearchParams(window.location.search);
+      const clientId = urlParams.get('client_id');
+      const hasCredentials = clientId || localStorage.getItem('polaris-credentials');
+
+      if (hasCredentials) {
+        // Redirect to age_verify_callback with success parameters after a brief delay
+        setTimeout(() => {
+          const ageRange = document.getElementById('ageDisplay').textContent;
+          const confidence = document.getElementById('confidencePercent').textContent;
+          
+          let redirectUrl = 'age_verify_callback.php?age_verified=true&age_range=' + encodeURIComponent(ageRange) + '&confidence=' + encodeURIComponent(confidence);
+          
+          if (clientId) {
+            redirectUrl += '&client_id=' + encodeURIComponent(clientId);
+          }
+
+          const mode = urlParams.get('mode');
+          if (mode) {
+            redirectUrl += '&mode=' + encodeURIComponent(mode);
+          }
+
+          window.location.href = redirectUrl;
+        }, 1500); // Brief delay to show results before redirect
+      }
+    }
+
+    // Make functions globally available
+    window.showStep = showStep;
+    window.processImages = processImages;
+  </script>
+</body>
+</html>

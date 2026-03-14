@@ -1,0 +1,27 @@
+RANKCENTER {
+  id: "This is a test center.polarisone-rank-df1f69bdc5920d62.rnkcntpolar";
+  name: "This is a test center";
+  group_id: "13583995";
+  universe_id: "9219295706";
+  creator_id: "1";
+  ranks: [
+    {
+      rank_id: "220";
+      gamepass_id: "1634977139";
+      name: "🔲Normal Employee";
+      description: "Test1";
+      price: "100";
+      is_for_sale: "true";
+      regional_pricing: "false";
+    },
+    {
+      rank_id: "221";
+      gamepass_id: "1634861045";
+      name: "🔳Senior Employee";
+      description: "Test2";
+      price: "100";
+      is_for_sale: "true";
+      regional_pricing: "false";
+    },
+  ];
+}

@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Loader</title>
+
+  <!-- ⚠️ SECURITY WARNING: Credentials are embedded here for TESTING ONLY.
+       NEVER ship this to production. Move all signing/listing to a backend
+       (e.g. Cloudflare Worker) so secrets are never exposed to the browser. -->
+
+  <!-- AWS SDK v2 (UMD build) — exact version as required -->
+  <!-- Using jsDelivr CDN as primary, with fallback error handling -->
+  <script src="https://cdn.jsdelivr.net/npm/aws-sdk@2.1484.0/dist/aws-sdk.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Design System ─────────────────────────────────────────────────── */
+    :root {
+      --bg:          #080c14;
+      --bg2:         #0d1422;
+      --bg3:         #111b2e;
+      --surface:     #0f1929;
+      --surface2:    #172135;
+      --border:      #1e2f48;
+      --border2:     #253a59;
+      --accent:      #00e5ff;
+      --accent2:     #7b5cff;
+      --accent3:     #ff4d6d;
+      --text:        #e0eaff;
+      --text2:       #7a93b8;
+      --text3:       #3d5a7e;
+      --success:     #00ffb2;
+      --warning:     #ffcc00;
+      --error:       #ff4d6d;
+      --font-hd:     'Orbitron', monospace;
+      --font-mono:   'Share Tech Mono', monospace;
+      --font-body:   'DM Sans', sans-serif;
+      --r:           6px;
+      --r2:          12px;
+      --glow:        0 0 20px rgba(0,229,255,.18);
+      --glow2:       0 0 40px rgba(0,229,255,.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow: hidden;
+    }
+
+    /* scanline overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,.06) 2px,
+        rgba(0,0,0,.06) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* noise texture overlay */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: .4;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    /* ─── Layout ─────────────────────────────────────────────────────────── */
+    #app {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      grid-template-columns: 320px 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ─── Header ─────────────────────────────────────────────────────────── */
+    #header {
+      grid-area: header;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 24px;
+      height: 58px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 10;
+    }
+
+    #header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+      opacity: .5;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 0 16px rgba(0,229,255,.35);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: var(--font-hd);
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: .12em;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    #status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--text3);
+      transition: background .3s, box-shadow .3s;
+    }
+    .status-dot.ok   { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .status-dot.err  { background: var(--error);   box-shadow: 0 0 8px var(--error); }
+    .status-dot.spin { background: var(--warning);  box-shadow: 0 0 8px var(--warning); animation: pulse 1s infinite; }
+
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    #status-text {
+      color: var(--text2);
+      max-width: 340px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--r);
+      border: 1px solid var(--border2);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .btn:hover  { background: var(--surface2); border-color: var(--accent); color: var(--accent); }
+    .btn:active { transform: scale(.97); }
+    .btn.primary {
+      background: linear-gradient(135deg, #005f6e, #003d6b);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px rgba(0,229,255,.15);
+    }
+    .btn.primary:hover { box-shadow: 0 0 20px rgba(0,229,255,.3); }
+    .btn.danger  { border-color: var(--error); color: var(--error); }
+    .btn.danger:hover { background: rgba(255,77,109,.1); }
+
+    .btn-icon { font-size: 15px; line-height: 1; }
+
+    #warn-banner {
+      background: rgba(255,77,109,.08);
+      border-bottom: 1px solid rgba(255,77,109,.2);
+      padding: 6px 24px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--error);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      grid-column: 1 / -1;
+    }
+
+    /* ─── Sidebar ────────────────────────────────────────────────────────── */
+    #sidebar {
+      grid-area: sidebar;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    #sidebar-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-title {
+      font-family: var(--font-hd);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    #search {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      transition: border-color .2s;
+      outline: none;
+    }
+    #search:focus { border-color: var(--accent); }
+    #search::placeholder { color: var(--text3); }
+
+    .search-icon {
+      position: absolute;
+      left: 10px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text3);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .sidebar-actions .btn { flex: 1; justify-content: center; font-size: 12px; padding: 6px 8px; }
+
+    #game-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    #game-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    #game-list::-webkit-scrollbar { width: 4px; }
+    #game-list::-webkit-scrollbar-track { background: transparent; }
+    #game-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+    .game-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r);
+      cursor: pointer;
+      transition: background .12s;
+      border: 1px solid transparent;
+      margin-bottom: 2px;
+    }
+    .game-item:hover { background: var(--surface); border-color: var(--border); }
+    .game-item.selected {
+      background: linear-gradient(90deg, rgba(0,229,255,.07), rgba(123,92,255,.07));
+      border-color: var(--accent);
+    }
+
+    .game-icon {
+      width: 36px; height: 36px;
+      border-radius: var(--r);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      transition: box-shadow .2s;
+    }
+    .game-item.selected .game-icon { box-shadow: 0 0 10px rgba(0,229,255,.3); border-color: var(--accent); }
+
+    .game-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .game-key {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text3);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .game-item-meta { min-width: 0; flex: 1; }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text3);
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+    .empty-state-icon { font-size: 36px; margin-bottom: 12px; opacity: .4; }
+
+    /* ─── Main ───────────────────────────────────────────────────────────── */
+    #main {
+      grid-area: main;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #game-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    #game-title {
+      font-family: var(--font-hd);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #game-title.empty { color: var(--text3); font-weight: 400; font-family: var(--font-body); letter-spacing: 0; }
+
+    #frame-wrap {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #placeholder {
+      position: absolute; inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: var(--text3);
+    }
+
+    .placeholder-graphic {
+      width: 120px; height: 120px;
+      border: 2px solid var(--border2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      opacity: .3;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    .placeholder-text {
+      font-family: var(--font-hd);
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    #loading-overlay {
+      position: absolute; inset: 0;
+      background: rgba(8,12,20,.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      z-index: 20;
+      backdrop-filter: blur(4px);
+      display: none;
+    }
+
+    .loader-ring {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--border2);
+      border-top-color: var(--accent);
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loader-text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text2);
+      text-align: center;
+      max-width: 280px;
+    }
+
+    .loader-sub {
+      font-size: 10px;
+      color: var(--text3);
+      font-family: var(--font-mono);
+    }
+
+    #game-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #000;
+      display: none;
+    }
+
+    /* ─── Debug Drawer ───────────────────────────────────────────────────── */
+    #debug-drawer {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 380px;
+      background: var(--bg2);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .25s cubic-bezier(.4,0,.2,1);
+      z-index: 30;
+      overflow: hidden;
+    }
+    #debug-drawer.open { transform: translateX(0); }
+
+    #debug-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg3);
+      flex-shrink: 0;
+    }
+
+    .debug-title {
+      font-family: var(--font-hd);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    #debug-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    #debug-body::-webkit-scrollbar { width: 3px; }
+    #debug-body::-webkit-scrollbar-thumb { background: var(--border2); }
+
+    .debug-section {
+      margin-bottom: 16px;
+    }
+
+    .debug-label {
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 6px;
+    }
+
+    .debug-value {
+      color: var(--accent);
+      word-break: break-all;
+      padding: 6px 8px;
+      background: var(--bg3);
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      min-height: 26px;
+    }
+
+    .debug-log-item {
+      display: flex;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+      background: var(--bg3);
+      border-left: 2px solid var(--border2);
+      word-break: break-all;
+    }
+    .debug-log-item.ok  { border-left-color: var(--success); }
+    .debug-log-item.err { border-left-color: var(--error); }
+    .debug-log-item.warn{ border-left-color: var(--warning); }
+
+    .log-badge {
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--border2);
+      color: var(--text3);
+      white-space: nowrap;
+      align-self: flex-start;
+      margin-top: 1px;
+    }
+    .log-badge.ok  { background: rgba(0,255,178,.15); color: var(--success); }
+    .log-badge.err { background: rgba(255,77,109,.15); color: var(--error); }
+    .log-badge.warn{ background: rgba(255,204,0,.15);  color: var(--warning); }
+
+    .log-url {
+      color: var(--text2);
+      font-size: 10px;
+      flex: 1;
+    }
+
+    /* ─── Unity timeout warning ──────────────────────────────────────────── */
+    #unity-hint {
+      position: absolute;
+      bottom: 20px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,204,0,.1);
+      border: 1px solid rgba(255,204,0,.3);
+      border-radius: var(--r2);
+      padding: 12px 20px;
+      font-size: 12px;
+      color: var(--warning);
+      font-family: var(--font-mono);
+      z-index: 25;
+      max-width: 420px;
+      text-align: center;
+      display: none;
+    }
+
+    /* ─── Scrollbar for main ─────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+    /* ─── Animations ─────────────────────────────────────────────────────── */
+    @keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+    .fadein { animation: fadeIn .2s ease both; }
+
+    .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 9px;
+      font-family: var(--font-mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(123,92,255,.15);
+      color: var(--accent2);
+      border: 1px solid rgba(123,92,255,.3);
+    }
+
+    #sidebar-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text3);
+      background: var(--bg3);
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      #app {
+        grid-template-columns: 260px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <!-- ── SECURITY BANNER ── -->
+  <div id="warn-banner">
+    ⚠️ WORK IN PROGRESS. THIS IS MN GAMES TESTING GROUND CODE. NOT ALL GAMES WORK YET. EXPECT BROKENNESS AND FREQUENT CHANGES. ⚠️
+  </div>
+
+  <!-- ── HEADER ── -->
+  <div id="header" style="grid-column:1/-1; grid-row:2/3;">
+    <div class="logo">
+      <div class="logo-icon">🎮</div>
+      <div>
+        <div class="logo-text">MN Games Limited</div>
+        <div class="logo-sub">UNBLOCKED · SECURE · LOCAL</div>
+      </div>
+    </div>
+
+    <div id="status-bar">
+      <div class="status-dot" id="status-dot"></div>
+      <span id="status-text">Initializing…</span>
+    </div>
+
+    <button class="btn" id="btn-debug" title="Toggle debug drawer">
+      <span class="btn-icon">🔍</span> Debug (Developer View)
+    </button>
+  </div>
+
+  <!-- Reassign grid areas explicitly via inline grid on parent -->
+
+  <!-- ── SIDEBAR ── -->
+  <div id="sidebar" style="grid-row:3/4; grid-column:1/2;">
+    <div id="sidebar-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span class="sidebar-title">Game Library</span>
+        <span id="game-count" class="tag">0 games</span>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="text" placeholder="Search games…" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="sidebar-actions">
+        <button class="btn" id="btn-reload" title="Reload game list">↺ Reload</button>
+        <button class="btn primary" id="btn-launch" title="Launch selected game" disabled>▶ Launch</button>
+      </div>
+    </div>
+
+    <div id="game-list">
+      <div class="empty-state">
+        <div class="empty-state-icon">📂</div>
+        <div>Loading games…</div>
+      </div>
+    </div>
+
+    <div id="sidebar-footer">
+      Endpoint: R2 · Bucket: nolan
+    </div>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <div id="main" style="grid-row:3/4; grid-column:2/3;">
+    <!-- Toolbar -->
+    <div id="game-toolbar">
+      <span id="game-title" class="empty">No game selected</span>
+    </div>
+
+    <!-- Frame wrap -->
+    <div id="frame-wrap">
+      <!-- Idle placeholder -->
+      <div id="placeholder">
+        <div class="placeholder-graphic">🎮</div>
+        <div class="placeholder-text">Select a game to begin</div>
+      </div>
+
+      <!-- Loading overlay -->
+      <div id="loading-overlay">
+        <div class="loader-ring"></div>
+        <div class="loader-text" id="loader-msg">Fetching index.html…</div>
+        <div class="loader-sub" id="loader-sub"></div>
+      </div>
+
+      <!-- Game iframe (srcdoc based) -->
+      <iframe id="game-iframe"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads"
+              allow="autoplay; fullscreen"
+              title="Game Frame"></iframe>
+
+      <!-- Unity didn't start hint -->
+      <div id="unity-hint"></div>
+    </div>
+
+    <!-- Debug Drawer -->
+    <div id="debug-drawer">
+      <div id="debug-header">
+        <span class="debug-title">🐛 Debug Console</span>
+        <button class="btn" id="btn-debug-close" style="padding:4px 8px;font-size:11px;">✕ Close</button>
+      </div>
+      <div id="debug-body">
+        <div class="debug-section">
+          <div class="debug-label">Selected Folder</div>
+          <div class="debug-value" id="dbg-folder">—</div>
+        </div>
+        <div class="debug-section">
+          <div class="debug-label">Base Prefix (S3 key root)</div>
+          <div class="debug-value" id="dbg-prefix">—</div>
+        </div>
+        <div class="debug-section">
+          <div class="debug-label">index.html Status</div>
+          <div class="debug-value" id="dbg-index-status">—</div>
+        </div>
+        <div class="debug-section">
+          <div class="debug-label">Asset Requests (last 20)</div>
+          <div id="dbg-requests"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   GAME LOADER — single-file implementation
+   ⚠️  SECURITY ISSUES WITH THIS APPROACH:
+   1. AWS credentials exposed client-side (anyone can see them)
+   2. Requires R2 CORS to be publicly configured
+   3. Only suitable for TESTING/LOCAL use
+
+   PRODUCTION SOLUTION:
+   Move all S3 signing & listing to a backend (Cloudflare Worker):
+   - Backend holds credentials securely
+   - Frontend requests presigned URLs from backend only  
+   - R2 CORS can stay private
+   
+   See: https://developers.cloudflare.com/r2/examples/
+   ============================================================ */
+
+// ── Configuration ──────────────────────────────────────────────────────────
+const CONFIG = {
+  // ⚠️  TESTING CREDENTIALS — never ship these to production
+  accessKeyId:     '44dc2161a6ec2bba6d97976280130590',
+  secretAccessKey: 'fef3cc730829e56619008778c01216913431c7744c44e47e65218935382b6214',
+  endpoint:        'https://dac70c6a5417acf0bef05f3d1e961ef5.r2.cloudflarestorage.com',
+  bucket:          'nolan',
+  signedUrlTTL:    900,       // seconds for presigned URL validity
+  signedUrlCacheTTL: 800,     // seconds — refresh before expiry
+  maxCachedUrls:   500,
+  unityTimeoutMs:  20_000,    // warn if no canvas after this long
+};
+
+// ── AWS SDK v2 setup ────────────────────────────────────────────────────────
+// Force path-style addressing (required for R2 custom endpoints)
+let s3;
+
+function initializeAWS() {
+  if (typeof AWS === 'undefined') {
+    throw new Error(
+      'AWS SDK failed to load. Check:\n' +
+      '1. Network connection to https://sdk.amazonaws.com\n' +
+      '2. CORS policy allows this domain\n' +
+      '3. Try opening DevTools → Network tab to see if aws-sdk script loaded'
+    );
+  }
+
+  AWS.config.update({
+    accessKeyId:     CONFIG.accessKeyId,
+    secretAccessKey: CONFIG.secretAccessKey,
+    region:          'auto',    // R2 accepts 'auto'
+    signatureVersion:'v4',
+  });
+
+  s3 = new AWS.S3({
+    endpoint:         CONFIG.endpoint,
+    s3ForcePathStyle: true,     // ← required for R2
+    signatureVersion: 'v4',
+  });
+}
+
+// ── State ───────────────────────────────────────────────────────────────────
+const state = {
+  folders:        [],
+  filtered:       [],
+  selected:       null,      // folder prefix (e.g. "mygame/")
+  indexCache:     {},        // folderKey → html string
+  urlCache:       {},        // s3Key    → { url, expiresAt }
+  debugLog:       [],        // { type, url, status }
+  unityTimer:     null,
+  loading:        false,
+};
+
+// ── DOM refs ─────────────────────────────────────────────────────────────────
+const $  = id => document.getElementById(id);
+const statusDot   = $('status-dot');
+const statusText  = $('status-text');
+const gameList    = $('game-list');
+const gameCount   = $('game-count');
+const searchInput = $('search');
+const btnReload   = $('btn-reload');
+const btnLaunch   = $('btn-launch');
+const btnDebug    = $('btn-debug');
+const btnDbgClose = $('btn-debug-close');
+const gameTitle   = $('game-title');
+const placeholder = $('placeholder');
+const loadingOvl  = $('loading-overlay');
+const loaderMsg   = $('loader-msg');
+const loaderSub   = $('loader-sub');
+const gameIframe  = $('game-iframe');
+const debugDrawer = $('debug-drawer');
+const unityHint   = $('unity-hint');
+const dbgFolder   = $('dbg-folder');
+const dbgPrefix   = $('dbg-prefix');
+const dbgIdx      = $('dbg-index-status');
+const dbgReqs     = $('dbg-requests');
+
+// ── Status helpers ───────────────────────────────────────────────────────────
+function setStatus(type, msg) {
+  // type: 'idle' | 'spin' | 'ok' | 'err'
+  statusDot.className = 'status-dot ' + (type === 'idle' ? '' : type);
+  statusText.textContent = msg;
+}
+
+function showLoading(msg, sub='') {
+  loaderMsg.textContent = msg;
+  loaderSub.textContent = sub;
+  loadingOvl.style.display = 'flex';
+  placeholder.style.display = 'none';
+}
+
+function hideLoading() {
+  loadingOvl.style.display = 'none';
+}
+
+// ── Debug log ────────────────────────────────────────────────────────────────
+function logRequest(url, status, type='ok') {
+  state.debugLog.unshift({ url, status, type });
+  if (state.debugLog.length > 20) state.debugLog.pop();
+  renderDebugLog();
+}
+
+function renderDebugLog() {
+  dbgReqs.innerHTML = state.debugLog.map(e => `
+    <div class="debug-log-item ${e.type}">
+      <span class="log-badge ${e.type}">${e.status}</span>
+      <span class="log-url">${escHtml(e.url)}</span>
+    </div>
+  `).join('');
+}
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+// ── Signed URL cache ─────────────────────────────────────────────────────────
+function getCachedUrl(key) {
+  const entry = state.urlCache[key];
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) { delete state.urlCache[key]; return null; }
+  return entry.url;
+}
+
+function cacheUrl(key, url) {
+  // Evict if over limit
+  const keys = Object.keys(state.urlCache);
+  if (keys.length >= CONFIG.maxCachedUrls) {
+    // Remove oldest 50
+    const sorted = keys.sort((a,b) => state.urlCache[a].expiresAt - state.urlCache[b].expiresAt);
+    sorted.slice(0, 50).forEach(k => delete state.urlCache[k]);
+  }
+  state.urlCache[key] = {
+    url,
+    expiresAt: Date.now() + CONFIG.signedUrlCacheTTL * 1000,
+  };
+}
+
+async function getSignedUrl(key) {
+  const cached = getCachedUrl(key);
+  if (cached) return cached;
+
+  return new Promise((resolve, reject) => {
+    s3.getSignedUrl('getObject', {
+      Bucket:  CONFIG.bucket,
+      Key:     key,
+      Expires: CONFIG.signedUrlTTL,
+    }, (err, url) => {
+      if (err) return reject(err);
+      cacheUrl(key, url);
+      resolve(url);
+    });
+  });
+}
+
+// ── Folder listing ────────────────────────────────────────────────────────────
+async function listFolders() {
+  setStatus('spin', 'Connecting to R2 bucket…');
+  const folders = [];
+  let token = undefined;
+
+  try {
+    do {
+      const params = {
+        Bucket:            CONFIG.bucket,
+        Delimiter:         '/',
+        Prefix:            '',
+        MaxKeys:           1000,
+        ContinuationToken: token,
+      };
+
+      const data = await new Promise((res, rej) => {
+        s3.listObjectsV2(params, (err, d) => err ? rej(err) : res(d));
+      });
+
+      // Primary: CommonPrefixes
+      if (data.CommonPrefixes && data.CommonPrefixes.length > 0) {
+        data.CommonPrefixes.forEach(cp => {
+          if (cp.Prefix) folders.push(cp.Prefix);
+        });
+      }
+
+      token = data.IsTruncated ? data.NextContinuationToken : undefined;
+    } while (token);
+
+    // Fallback: if no CommonPrefixes found, infer from object keys
+    if (folders.length === 0) {
+      setStatus('spin', 'No top-level folders found, scanning objects…');
+      const seen = new Set();
+      let tok2 = undefined;
+      do {
+        const p2 = {
+          Bucket:            CONFIG.bucket,
+          MaxKeys:           1000,
+          ContinuationToken: tok2,
+        };
+        const d2 = await new Promise((res, rej) => {
+          s3.listObjectsV2(p2, (err, d) => err ? rej(err) : res(d));
+        });
+        if (d2.Contents) {
+          d2.Contents.forEach(obj => {
+            const parts = obj.Key.split('/');
+            if (parts.length > 1 && parts[0]) {
+              const prefix = parts[0] + '/';
+              if (!seen.has(prefix)) { seen.add(prefix); folders.push(prefix); }
+            }
+          });
+        }
+        tok2 = d2.IsTruncated ? d2.NextContinuationToken : undefined;
+      } while (tok2);
+    }
+
+    setStatus('ok', `Connected to MN Games Secure 🔒 — ${folders.length} games found. Protected by Cloudflare 🛡️`);
+    // override the CSS that was forcing a max‑width/ellipsis
+    statusText.style.maxWidth   = 'none';
+    statusText.style.whiteSpace = 'normal';
+    return folders;
+  } catch (err) {
+    const msg = friendlyError(err);
+    setStatus('err', msg);
+    throw err;
+  }
+}
+
+function friendlyError(err) {
+  if (!err) return 'Unknown error';
+  const m = err.message || String(err);
+  if (/credentials|invalid access key|403/i.test(m)) return '🔐 Access denied — check credentials';
+  if (/cors/i.test(m)) {
+    return `🌐 CORS Error — Your R2 bucket blocks cross-origin requests.\n\n` +
+           `Fix: In Cloudflare R2 settings, allow requests from: ${window.location.origin}\n\n` +
+           `Or use a backend proxy:` +
+           `Set up a Cloudflare Worker that signs requests server-side` +
+           `(move AWS credentials to backend, never expose to browser)`;
+  }
+  if (/network|failed to fetch|ENOTFOUND|ERR_FAILED/i.test(m)) return '📡 Network error — check endpoint URL and CORS policy';
+  if (/NoSuchBucket/i.test(m))                        return '🪣 Bucket not found';
+  return m.slice(0, 120);
+}
+
+// ── Render game list ──────────────────────────────────────────────────────────
+const GAME_ICONS = ['🎮','🕹️','👾','🎯','🏆','⚔️','🚀','🌌','🐉','🔮','💎','🃏'];
+function folderIcon(name) {
+  let h = 0;
+  for (let i=0; i<name.length; i++) h = (h*31 + name.charCodeAt(i)) | 0;
+  return GAME_ICONS[Math.abs(h) % GAME_ICONS.length];
+}
+
+function renderGameList() {
+  const q = searchInput.value.trim().toLowerCase();
+  state.filtered = q
+    ? state.folders.filter(f => f.toLowerCase().includes(q))
+    : [...state.folders];
+
+  gameCount.textContent = `${state.filtered.length} game${state.filtered.length !== 1 ? 's' : ''}`;
+
+  if (state.filtered.length === 0) {
+    gameList.innerHTML = `
+      <div class="empty-state fadein">
+        <div class="empty-state-icon">${q ? '🔍' : '📂'}</div>
+        <div>${q ? 'No games match your search' : 'No games found in bucket'}</div>
+      </div>`;
+    return;
+  }
+
+  gameList.innerHTML = state.filtered.map((f, i) => {
+    const name = f.replace(/\/$/, '');
+    const sel  = f === state.selected;
+    return `
+      <div class="game-item fadein ${sel ? 'selected' : ''}"
+           data-folder="${escHtml(f)}"
+           style="animation-delay:${Math.min(i*0.03, 0.3)}s">
+        <div class="game-icon">${folderIcon(name)}</div>
+        <div class="game-item-meta">
+          <div class="game-name">${escHtml(name)}</div>
+          <div class="game-key">${escHtml(f)}</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  // Attach click handlers
+  gameList.querySelectorAll('.game-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const folder = el.dataset.folder;
+      selectFolder(folder);
+    });
+    el.addEventListener('dblclick', () => {
+      const folder = el.dataset.folder;
+      selectFolder(folder, true);
+    });
+  });
+}
+
+function selectFolder(folder, autoLaunch=false) {
+  state.selected = folder;
+  btnLaunch.disabled = false;
+  renderGameList();
+
+  // Update debug
+  const prefix = normalizePrefix(folder);
+  dbgFolder.textContent = folder;
+  dbgPrefix.textContent = prefix;
+  dbgIdx.textContent    = '—';
+
+  if (autoLaunch) launchGame();
+}
+
+// ── Normalize folder prefix ───────────────────────────────────────────────────
+function normalizePrefix(folder) {
+  // Ensure trailing slash
+  return folder.endsWith('/') ? folder : folder + '/';
+}
+
+// ── Fetch index.html from bucket ──────────────────────────────────────────────
+async function fetchIndexHtml(folder) {
+  const prefix = normalizePrefix(folder);
+  const key    = prefix + 'index.html';
+
+  if (state.indexCache[key]) return state.indexCache[key];
+
+  const data = await new Promise((res, rej) => {
+    s3.getObject({ Bucket: CONFIG.bucket, Key: key }, (err, d) => {
+      if (err) return rej(err);
+      res(d);
+    });
+  });
+
+  const html = typeof data.Body === 'string'
+    ? data.Body
+    : new TextDecoder('utf-8').decode(data.Body);
+
+  state.indexCache[key] = html;
+  return html;
+}
+
+// ── Asset resolution helpers ──────────────────────────────────────────────────
+function resolveKey(relPath, prefix) {
+  if (!relPath) return '';
+  let p = relPath.replace(/^\.\//, '');
+  if (p.startsWith('/')) p = p.slice(1);
+  return prefix + p;
+}
+
+function isRelative(url) {
+  if (!url) return false;
+  return !/^(https?:|data:|blob:|chrome-extension:|about:|javascript:)/i.test(url)
+      && !url.startsWith('//');
+}
+
+// ── R2 Diagnostic helper ───────────────────────────────────────────────────
+function showR2Diagnostics() {
+  console.group('%c[GameLoader] R2 Configuration Checklist', 'color: #ff9800; font-weight: bold; font-size: 14px');
+  console.log('%cISSUE: Images from R2 failing WebGL (cross-origin tainting)', 'color: #f44336; font-weight: bold');
+  console.log('');
+  console.log('%cSOLUTION: Enable CORS on your R2 bucket:', 'color: #4caf50; font-weight: bold');
+  console.log(`
+    1. Go to Cloudflare Dashboard → R2 → Your Bucket → Settings
+    2. Scroll to "CORS" section
+    3. Add this configuration:
+       
+       [
+         {
+           "allowedOrigins": ["https://polarisone.astroyds.com"],
+           "allowedMethods": ["GET", "HEAD"],
+           "allowedHeaders": ["*"],
+           "exposeHeaders": ["ETag", "Content-Length"],
+           "maxAgeSeconds": 86400
+         }
+       ]
+    
+    4. Save and wait ~1-2 minutes for propagation
+    
+    5. Test: Open browser DevTools → Application → Cookies → Check R2 domain has no CORS errors
+  `);
+  console.groupEnd();
+}
+
+function guessMime(path) {
+  const ext = (path.split('.').pop() || '').toLowerCase().split('?')[0];
+  const map = {
+    css: 'text/css', js: 'application/javascript',
+    png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
+    gif: 'image/gif', svg: 'image/svg+xml', ico: 'image/x-icon',
+    webp: 'image/webp', avif: 'image/avif',
+    woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf', otf: 'font/otf',
+    eot: 'application/vnd.ms-fontobject',
+    mp4: 'video/mp4', webm: 'video/webm',
+    ogg: 'audio/ogg', mp3: 'audio/mpeg', wav: 'audio/wav',
+    json: 'application/json', xml: 'application/xml',
+    wasm: 'application/wasm', data: 'application/octet-stream',
+    unityweb: 'application/octet-stream',
+  };
+  return map[ext] || 'application/octet-stream';
+}
+
+// Rewrite url(...) references inside CSS text to presigned R2 URLs
+async function rewriteCssUrls(cssText, cssDir) {
+  const urlRe = /url\(\s*(['"]?)([^)'"]+?)\1\s*\)/g;
+  const tasks = [];
+  let m;
+  while ((m = urlRe.exec(cssText)) !== null) {
+    const full = m[0], quote = m[1], href = m[2];
+    if (isRelative(href)) tasks.push({ full, quote, href });
+  }
+  if (!tasks.length) return cssText;
+  const results = await Promise.allSettled(tasks.map(async t => {
+    const key    = resolveKey(t.href, cssDir);
+    const signed = await getSignedUrl(key);
+    return { full: t.full, quote: t.quote, signed };
+  }));
+  results.forEach(r => {
+    if (r.status === 'fulfilled') {
+      const { full, quote, signed } = r.value;
+      cssText = cssText.split(full).join(`url(${quote}${signed}${quote})`);
+    }
+  });
+  return cssText;
+}
+
+/*
+  resolveAndInlineHtml — async, pre-fetches every static asset and inlines it.
+
+  WHY this approach:
+    Service Workers cannot be registered from blob: URLs (browser hard limit),
+    so the previous SW-interception strategy could never activate. Without an SW,
+    browser-parsed <script src> / <link href> tags fire real DNS lookups against
+    the fake "loader.local" hostname → ERR_NAME_NOT_RESOLVED.
+
+  SOLUTION:
+    1. Inline every <link rel="stylesheet"> → <style> (CSS url() → presigned URLs)
+    2. Inline every <script src>           → <script> with inlined JS text
+    3. Rewrite <img>, <source>, etc. src   → presigned R2 URLs directly
+    4. Inject monkeypatch as first <script> to handle DYNAMIC runtime loads
+       (Unity .data / .wasm / .js bundles that game code loads via fetch/XHR)
+*/
+async function resolveAndInlineHtml(html, prefix, onProgress) {
+  const parser = new DOMParser();
+  const doc    = parser.parseFromString(html, 'text/html');
+  const head   = doc.head || doc.documentElement;
+
+  // Remove any <base> tags (no fake origin needed anymore)
+  doc.querySelectorAll('base').forEach(b => b.remove());
+
+  // ── 1. Inline stylesheets ────────────────────────────────────────────────
+  const links = [...doc.querySelectorAll('link[rel="stylesheet"][href], link[href$=".css"]')];
+  for (const link of links) {
+    const href = link.getAttribute('href');
+    if (!href || !isRelative(href)) continue;
+    const key = resolveKey(href, prefix);
+    try {
+      onProgress?.(`Fetching ${href}`);
+      const signed = await getSignedUrl(key);
+      console.log('[GameLoader] CSS presign: ' + href + ' → R2 key: ' + key);
+      const resp   = await fetch(signed);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      let cssText = await resp.text();
+      // Rewrite url() inside the CSS to presigned R2 URLs
+      const cssDir = key.includes('/') ? key.slice(0, key.lastIndexOf('/') + 1) : prefix;
+      cssText = await rewriteCssUrls(cssText, cssDir);
+      const style = doc.createElement('style');
+      style.dataset.src = href;
+      style.textContent = cssText;
+      link.replaceWith(style);
+      logRequest(key, '200', 'ok');
+    } catch(e) {
+      const key = resolveKey(href, prefix);
+      console.warn('[GameLoader] CSS fetch failed: ' + href + ' at R2 key: ' + key + ' Error: ' + e.message);
+      console.warn('[GameLoader] R2 TROUBLESHOOTING: Expected CSS files should be in R2 at paths like:');
+      console.warn('  - ' + prefix + 'style.css');
+      console.warn('  - ' + prefix + 'css/game.css');
+      console.warn('  - ' + prefix + 'game.css');
+      console.warn('[GameLoader] Use AWS S3 CLI or Cloudflare dashboard to check your R2 bucket structure.');
+      showR2Diagnostics();
+      logRequest(key, 'ERR', 'err');
+      link.remove(); // remove so it doesn't fire a broken network request
+    }
+  }
+
+  // ── 2. Inline scripts ────────────────────────────────────────────────────
+  const scripts = [...doc.querySelectorAll('script[src]')];
+  for (const script of scripts) {
+    const src = script.getAttribute('src');
+    if (!src || !isRelative(src)) continue;
+    const key = resolveKey(src, prefix);
+    try {
+      onProgress?.(`Fetching ${src}`);
+      const signed = await getSignedUrl(key);
+      console.log('[GameLoader] JS presign: ' + src + ' → R2 key: ' + key);
+      const resp   = await fetch(signed);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const js = await resp.text();
+      const newScript = doc.createElement('script');
+      for (const attr of [...script.attributes]) {
+        if (attr.name !== 'src') newScript.setAttribute(attr.name, attr.value);
+      }
+      newScript.dataset.src = src;
+      newScript.textContent = js;
+      script.replaceWith(newScript);
+      logRequest(key, '200', 'ok');
+    } catch(e) {
+      const key = resolveKey(src, prefix);
+      console.warn('[GameLoader] JS fetch failed: ' + src + ' at R2 key: ' + key + ' Error: ' + e.message);
+      console.warn('[GameLoader] R2 TROUBLESHOOTING: Expected JS files should be in R2 at paths like:');
+      console.warn('  - ' + prefix + 'js/main.js');
+      console.warn('  - ' + prefix + 'main.js');
+      console.warn('  - ' + prefix + 'game.js');
+      console.warn('[GameLoader] Common issues:');
+      console.warn('  1. File not in R2 — check S3 bucket contents');
+      console.warn('  2. Wrong folder path — verify game folder name in R2');
+      console.warn('  3. R2 disabled or credentials wrong — check AWS config');
+      showR2Diagnostics();
+      logRequest(key, 'ERR', 'err');
+      script.remove();
+    }
+  }
+
+  // ── 3. Rewrite remaining static asset src/href to presigned URLs ─────────
+  const ATTR_MAP = [
+    ['img',    'src'],
+    ['source', 'src'],
+    ['video',  'src'],
+    ['audio',  'src'],
+    ['track',  'src'],
+    ['link',   'href'],  // remaining non-stylesheet links (favicons etc.)
+  ];
+  const presignTasks = [];
+  ATTR_MAP.forEach(([tag, attr]) => {
+    doc.querySelectorAll(`${tag}[${attr}]`).forEach(el => {
+      const val = el.getAttribute(attr);
+      if (val && isRelative(val)) {
+        presignTasks.push({ el, attr, val, tag });
+        // Add debug logging for audio/source elements
+        if (tag === 'audio' || tag === 'source') {
+          console.log('[GameLoader] Found ' + tag + ' element with ' + attr + '=' + val);
+        }
+      }
+    });
+  });
+  doc.querySelectorAll('[data-src]').forEach(el => {
+    const val = el.getAttribute('data-src');
+    if (val && isRelative(val)) presignTasks.push({ el, attr: 'data-src', val });
+  });
+
+  if (presignTasks.length) {
+    onProgress?.(`Signing ${presignTasks.length} asset URL(s)…`);
+    await Promise.allSettled(presignTasks.map(async ({ el, attr, val }) => {
+      const key = resolveKey(val, prefix);
+      try {
+        const signed = await getSignedUrl(key);
+        el.setAttribute(attr, signed);
+        
+        // ── Add CORS attributes for WebGL compatibility ────────────────────
+        // Images/videos from R2 need crossOrigin="anonymous" for WebGL texImage2D
+        if (attr === 'src' && ['IMG', 'AUDIO', 'VIDEO', 'SOURCE'].includes(el.tagName)) {
+          el.setAttribute('crossOrigin', 'anonymous');
+        }
+      } catch(e) {
+        console.warn('[GameLoader] Presign failed:', val, 'from R2 key:', key, 'Error:', e.message);
+      }
+    }));
+  }
+
+  // ── 4. Inject monkeypatch first in <head> (handles runtime dynamic loads) ─
+  // Compute page base in the PARENT where location.href is valid
+  // (inside srcdoc, location.href === 'about:srcdoc')
+  const pageBase = window.location.origin +
+    window.location.pathname.slice(0, window.location.pathname.lastIndexOf('/') + 1);
+  const patchEl = doc.createElement('script');
+  patchEl.textContent = buildMonkeyPatch(prefix, pageBase);
+  head.insertBefore(patchEl, head.firstChild);
+
+  return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+}
+
+// ── Monkeypatch template (runtime dynamic-load interception)
+/*
+  IMPORTANT — template literal backslash safety:
+  Inside a JS template literal (backticks), `\/` collapses to `/` and `\.`
+  collapses to `.`. This silently corrupts regex literals, causing a syntax
+  error that prevents the entire injected script from running. As a rule:
+    - NO regex with backslash-escapes inside the template literal.
+    - Use string methods (startsWith, slice) instead of regex for path ops.
+    - All `${}` interpolations evaluate in the parent context and are safe.
+*/
+function buildMonkeyPatch(prefix, pageBase) {
+  // These values are embedded as JSON strings — no backslash risk.
+  const PREFIX_JSON   = JSON.stringify(prefix);
+  const PAGE_BASE_JSON = JSON.stringify(pageBase);
+  const pageUrl        = new URL(pageBase);
+  // pageOrigin = e.g. "https://polarisone.astroyds.com"
+  const pageOrigin     = pageUrl.origin;
+  const PAGE_ORIGIN_JSON = JSON.stringify(pageOrigin);
+  // pagePath = e.g. "/security/"  — for root-relative URLs like /security/Build/foo.mp3
+  const pagePath       = pageUrl.pathname; // always ends with / because pageBase ends with /
+  const PAGE_PATH_JSON = JSON.stringify(pagePath);
+
+  return `
+/* ── GAME LOADER MONKEYPATCH ── injected by game loader (parent: ${pageBase}) ── */
+(function() {
+  'use strict';
+
+  var PREFIX      = ${PREFIX_JSON};
+  var PAGE_BASE   = ${PAGE_BASE_JSON};   // e.g. "https://host/security/"
+  var PAGE_ORIGIN = ${PAGE_ORIGIN_JSON}; // e.g. "https://host"
+  var PAGE_PATH   = ${PAGE_PATH_JSON};   // e.g. "/security/"
+  var PARENT      = window.parent;
+
+  // ── Presigned URL request via postMessage to parent ──────────────────────
+  var pending = new Map();
+  var reqId   = 0;
+
+  function requestPresignedUrl(key) {
+    return new Promise(function(resolve, reject) {
+      var id = ++reqId;
+      pending.set(id, { resolve: resolve, reject: reject });
+      PARENT.postMessage({ type: 'SIGN_REQUEST', id: id, key: key }, '*');
+      setTimeout(function() {
+        if (pending.has(id)) {
+          pending.delete(id);
+          reject(new Error('Presign timeout: ' + key));
+        }
+      }, 15000);
+    });
+  }
+
+  window.addEventListener('message', function(e) {
+    if (!e.data || e.data.type !== 'SIGN_RESPONSE') return;
+    var id = e.data.id, p = pending.get(id);
+    if (!p) return;
+    pending.delete(id);
+    if (e.data.error) p.reject(new Error(e.data.error));
+    else p.resolve(e.data.url);
+  });
+
+  // ── URL classification ────────────────────────────────────────────────────
+  // Returns the R2 key if this URL should be fetched from R2, null otherwise.
+  //
+  // Intercepts ALL of the following URL forms the game runtime may produce:
+  //  (a) Relative bare:          'Build/Stickman.loader.js', 'sounds/bg.mp3'
+  //  (b) Relative dot-slash:     './Build/game.wasm', './images/bg.png'
+  //  (c) Root-relative w/ path:  '/security/Build/foo.jpg'  (includes PAGE_PATH)
+  //  (d) Root-relative bare:     '/Build/foo.mp3'            (rare, Unity)
+  //  (e) Same-origin absolute:   'https://host/security/Build/foo.png'
+  //  (f) Same-origin no-path:    'https://host/Build/foo.json'
+  //  (g) Sentinel:               '__LOADER__/encodedKey'
+  //  (h) External / data / blob  → null (pass through unchanged)
+  //
+  // Asset types covered: .js .json .wasm .data .bundle .unityweb
+  //                       .css .html .svg
+  //                       .png .jpg .jpeg .gif .webp .avif .ico
+  //                       .mp3 .ogg .wav .m4a .mp4 .webm
+  //                       .woff .woff2 .ttf .otf .eot
+
+  function urlToKey(url) {
+    if (!url) return null;
+
+    // ── 1. Decode URL-encoded characters (file%3A=%3F%3D become file:=?=) ──────
+    try {
+      url = decodeURIComponent(url);
+    } catch(e) {
+      // Invalid URL encoding, pass through
+      return null;
+    }
+
+    // ── 2. Strip query strings and fragments ─────────────────────────────────
+    // URLs like "text.json?r=86" or "music.mp3#anchor" should have params removed
+    var hashIdx = url.indexOf('#');
+    if (hashIdx >= 0) url = url.slice(0, hashIdx);
+    var queryIdx = url.indexOf('?');
+    if (queryIdx >= 0) url = url.slice(0, queryIdx);
+
+    // fragment-only strings like '#stats1', '#tabs-1' are jQuery DOM selectors, not URLs
+    if (url.startsWith('#')) return null;
+    // empty or query-only
+    if (!url || url === '?' || url.startsWith('?')) return null;
+
+    // (g) explicit sentinel
+    if (url.startsWith('__LOADER__/')) {
+      try { return decodeURIComponent(url.slice(11)); } catch(e) { return null; }
+    }
+
+    // (h) skip non-interceptable schemes — use startsWith, never regex in template
+    if (url.startsWith('file:'))              return null;  // NEW: file:// protocol URLs
+    if (url.startsWith('data:'))              return null;
+    if (url.startsWith('blob:'))              return null;
+    if (url.startsWith('about:'))             return null;
+    if (url.startsWith('chrome-extension:'))  return null;
+    if (url.startsWith('javascript:'))        return null;
+    if (url.startsWith('//'))                 return null; // protocol-relative external
+
+    // (e) same-origin absolute, full path: https://host/security/Build/foo.mp3
+    if (url.startsWith(PAGE_BASE)) {
+      return PREFIX + url.slice(PAGE_BASE.length);
+    }
+
+    // (f) same-origin absolute, missing directory: https://host/Build/foo.mp3
+    if (PAGE_ORIGIN && url.startsWith(PAGE_ORIGIN + '/')) {
+      var afterOrigin = url.slice(PAGE_ORIGIN.length + 1); // 'Build/foo.mp3' or 'security/Build/foo.mp3'
+      // If it still starts with the page directory name, strip it too
+      var pageDirName = PAGE_PATH.length > 1 ? PAGE_PATH.slice(1) : ''; // 'security/'
+      if (pageDirName && afterOrigin.startsWith(pageDirName)) {
+        return PREFIX + afterOrigin.slice(pageDirName.length);
+      }
+      return PREFIX + afterOrigin;
+    }
+
+    // (h) different host — pass through
+    if (url.startsWith('http:') || url.startsWith('https:')) return null;
+
+    // (c) root-relative including page directory: /security/Build/foo.png
+    if (PAGE_PATH && PAGE_PATH.length > 1 && url.startsWith(PAGE_PATH)) {
+      return PREFIX + url.slice(PAGE_PATH.length);
+    }
+
+    // (d) root-relative bare: /Build/foo.mp3  or  /sounds/bg.ogg
+    if (url.startsWith('/')) return PREFIX + url.slice(1);
+
+    // (b) dot-slash relative: ./Build/foo.wasm
+    if (url.startsWith('./')) return PREFIX + url.slice(2);
+
+    // (a) bare relative: Build/foo.json  sounds/music.mp3  images/bg.jpg
+    return PREFIX + url;
+  }
+
+  // ── Fetch patch ──────────────────────────────────────────────────────────
+  var _fetch = window.fetch.bind(window);
+
+  window.fetch = async function(input, init) {
+    var rawUrl = (input instanceof Request) ? input.url : String(input);
+    
+    // ── Filter out file:// protocol URLs (engine debug artifacts) ──────────
+    if (rawUrl.startsWith('file:') || rawUrl.startsWith('file%')) {
+      // Pass through to browser—will fail with "Not allowed to load local resource" (expected)
+      return _fetch(input, init);
+    }
+    
+    var key = urlToKey(rawUrl);
+    
+    // Debug: log all fetch attempts
+    if (rawUrl.includes('.mp3') || rawUrl.includes('.ogg') || rawUrl.includes('sound')) {
+      PARENT.postMessage({ 
+        type: 'LOG_FETCH_DEBUG', 
+        url: rawUrl, 
+        key: key, 
+        prefix: PREFIX,
+        pageBase: PAGE_BASE,
+        pageOrigin: PAGE_ORIGIN,
+        pagePath: PAGE_PATH
+      }, '*');
+    }
+    
+    if (!key) return _fetch(input, init);
+    try {
+      var signed = await requestPresignedUrl(key);
+      PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: '200', ok: true }, '*');
+      return await _fetch(signed, {
+        method:  (init && init.method) || (input instanceof Request ? input.method : 'GET'),
+        headers: (init && init.headers),
+        cache:   'force-cache',
+      });
+    } catch(err) {
+      PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: 'ERR', ok: false, error: err.message }, '*');
+      throw err;
+    }
+  };
+
+  // ── XMLHttpRequest patch ─────────────────────────────────────────────────
+  var _XHROpen = XMLHttpRequest.prototype.open;
+  var _XHRSend = XMLHttpRequest.prototype.send;
+  var _setRH   = XMLHttpRequest.prototype.setRequestHeader;
+
+  XMLHttpRequest.prototype.open = function(method, url, async_, user, pass) {
+    // ── Filter out file:// protocol URLs (engine debug artifacts) ──────────
+    if ((url && (String(url).startsWith('file:') || String(url).startsWith('file%')))) {
+      // Pass through to browser—will fail with "Not allowed to load local resource" (expected)
+      _XHROpen.call(this, method, url, async_ !== false, user, pass);
+      return;
+    }
+    
+    // ── Skip patching for already-signed R2 URLs ───────────────────────────
+    // If the URL is already a presigned R2 URL (has X-Amz params), don't intercept
+    if (url && String(url).includes('r2.cloudflarestorage.com') && String(url).includes('X-Amz')) {
+      _XHROpen.call(this, method, url, async_ !== false, user, pass);
+      return;
+    }
+    
+    this._loaderKey    = urlToKey(String(url || ''));
+    this._loaderMethod = method;
+    this._loaderAsync  = async_ !== false;
+    this._loaderOrig   = url;
+    if (!this._loaderKey) {
+      _XHROpen.call(this, method, url, this._loaderAsync, user, pass);
+    }
+    // If loaderKey is set, defer open() until send() when we have the signed URL
+  };
+
+  XMLHttpRequest.prototype.send = function(body) {
+    if (!this._loaderKey) { _XHRSend.call(this, body); return; }
+    var self = this;
+    var key  = this._loaderKey;
+    requestPresignedUrl(key).then(function(signed) {
+      // Convert HEAD to GET to actually fetch the resource instead of just checking it
+      var method = self._loaderMethod === 'HEAD' ? 'GET' : self._loaderMethod;
+      _XHROpen.call(self, method, signed, self._loaderAsync);
+      if (self._loaderHeaders) {
+        self._loaderHeaders.forEach(function(pair) { self.setRequestHeader(pair[0], pair[1]); });
+      }
+      PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: '200', ok: true }, '*');
+      _XHRSend.call(self, body);
+    }).catch(function(err) {
+      PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: 'ERR', ok: false, error: err.message }, '*');
+      var ev = new ProgressEvent('error');
+      self.dispatchEvent(ev);
+      if (typeof self.onerror === 'function') self.onerror(ev);
+    });
+  };
+
+  XMLHttpRequest.prototype.setRequestHeader = function(h, v) {
+    if (this._loaderKey) {
+      this._loaderHeaders = this._loaderHeaders || [];
+      this._loaderHeaders.push([h, v]);
+      return;
+    }
+    _setRH.call(this, h, v);
+  };
+
+  // ── WebAssembly.instantiateStreaming patch ────────────────────────────────
+  // Falls back to ArrayBuffer if streaming fails (wrong MIME from R2 is common)
+  if (typeof WebAssembly !== 'undefined' && WebAssembly.instantiateStreaming) {
+    var _instStream = WebAssembly.instantiateStreaming;
+    WebAssembly.instantiateStreaming = async function(respOrPromise, imports) {
+      try {
+        return await _instStream(respOrPromise, imports);
+      } catch(e) {
+        var resp = await respOrPromise;
+        if (resp instanceof Response) {
+          return WebAssembly.instantiate(await resp.arrayBuffer(), imports);
+        }
+        throw e;
+      }
+    };
+  }
+
+  // ── Element src/srcset setter patches ─────────────────────────────────────
+  // fetch/XHR patches only cover programmatic requests. When game JS sets
+  // img.src, audio.src, etc. directly, the browser fires a native resource
+  // request that bypasses fetch/XHR entirely. We patch the prototype setters.
+
+  function patchSrcSetter(proto) {
+    var desc = Object.getOwnPropertyDescriptor(proto, 'src');
+    if (!desc || !desc.set) return; // early bailout if no setter
+    var origSet = desc.set;
+    var origGet = desc.get;
+    Object.defineProperty(proto, 'src', {
+      configurable: true,
+      enumerable: true,
+      get: function() { return origGet ? origGet.call(this) : this.getAttribute('src'); },
+      set: function(val) {
+        var strVal = String(val || '');
+        
+        // Filter out problematic protocols that shouldn't be loaded
+        if (strVal.startsWith('file:') || strVal.startsWith('file%')) {
+          // Silently ignore file:// URLs (engine debug artifacts)
+          return;
+        }
+        
+        var key = urlToKey(strVal);
+        if (!key) { origSet.call(this, val); return; }
+        var el = this;
+        // Add crossOrigin for WebGL compatibility with R2 images
+        if (el.tagName === 'IMG' || el.tagName === 'AUDIO' || el.tagName === 'VIDEO' || el.tagName === 'SOURCE') {
+          el.setAttribute('crossOrigin', 'anonymous');
+        }
+        requestPresignedUrl(key).then(function(signed) {
+          origSet.call(el, signed);
+          PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: '200', ok: true }, '*');
+        }).catch(function(err) {
+          origSet.call(el, val);
+          PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: 'ERR', ok: false, error: err.message }, '*');
+        });
+      }
+    });
+  }
+
+  // Fallback: patch setAttribute to catch any src assignments via setAttribute()
+  function patchSetAttribute(proto) {
+    var _setAttribute = proto.setAttribute;
+    if (!_setAttribute) return;
+    proto.setAttribute = function(name, val) {
+      if (name !== 'src') { _setAttribute.call(this, name, val); return; }
+      var strVal = String(val || '');
+      
+      // Filter out problematic protocols that shouldn't be loaded
+      if (strVal.startsWith('file:') || strVal.startsWith('file%')) {
+        // Silently ignore file:// URLs (engine debug artifacts)
+        return;
+      }
+      
+      var key = urlToKey(strVal);
+      if (!key) { _setAttribute.call(this, name, val); return; }
+      var el = this;
+      // Add crossOrigin for WebGL compatibility with R2 images
+      if (el.tagName === 'IMG' || el.tagName === 'AUDIO' || el.tagName === 'VIDEO' || el.tagName === 'SOURCE') {
+        _setAttribute.call(el, 'crossOrigin', 'anonymous');
+      }
+      requestPresignedUrl(key).then(function(signed) {
+        _setAttribute.call(el, name, signed);
+        PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: '200', ok: true }, '*');
+      }).catch(function(err) {
+        _setAttribute.call(el, name, val);
+        PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: 'ERR', ok: false, error: err.message }, '*');
+      });
+    };
+  }
+
+  // Patch Image (covers 'new Image()' and <img> elements)
+  if (typeof HTMLImageElement !== 'undefined')  { patchSrcSetter(HTMLImageElement.prototype);  patchSetAttribute(HTMLImageElement.prototype); }
+  if (typeof HTMLAudioElement !== 'undefined')  { patchSrcSetter(HTMLAudioElement.prototype);  patchSetAttribute(HTMLAudioElement.prototype); }
+  if (typeof HTMLVideoElement !== 'undefined')  { patchSrcSetter(HTMLVideoElement.prototype);  patchSetAttribute(HTMLVideoElement.prototype); }
+  if (typeof HTMLSourceElement !== 'undefined') { patchSrcSetter(HTMLSourceElement.prototype); patchSetAttribute(HTMLSourceElement.prototype); }
+  if (typeof HTMLScriptElement !== 'undefined') { patchSrcSetter(HTMLScriptElement.prototype); patchSetAttribute(HTMLScriptElement.prototype); }
+
+  // ── Patch Audio() constructor to intercept 'new Audio(url)' calls ────────
+  if (typeof Audio !== 'undefined') {
+    var _Audio = window.Audio;
+    window.Audio = function(src) {
+      // Create audio element WITHOUT src first, to avoid immediate loading
+      var audioEl = new _Audio();
+      if (src) {
+        var strSrc = String(src);
+        // Filter out problematic protocols
+        if (strSrc.startsWith('file:') || strSrc.startsWith('file%')) {
+          // Silently ignore file:// URLs
+          return audioEl;
+        }
+        var key = urlToKey(strSrc);
+        if (key) {
+          // Intercept: fetch presigned URL first, THEN set it
+          requestPresignedUrl(key).then(function(signed) {
+            audioEl.src = signed;
+            PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: '200', ok: true }, '*');
+          }).catch(function(err) {
+            audioEl.src = src;
+            PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: 'ERR', ok: false, error: err.message }, '*');
+          });
+        } else {
+          // Not a game asset, load normally
+          audioEl.src = src;
+        }
+      }
+      return audioEl;
+    };
+    window.Audio.prototype = _Audio.prototype;
+  }
+
+  // ── Patch HTMLMediaElement.load() to intercept dynamic audio/video loading ─
+  if (typeof HTMLMediaElement !== 'undefined') {
+    var _load = HTMLMediaElement.prototype.load;
+    if (_load) {
+      HTMLMediaElement.prototype.load = function() {
+        var el = this;
+        // Check if this media element has source children
+        var sourceEls = el.querySelectorAll('source');
+        if (sourceEls.length > 0) {
+          // Intercept each source element's src
+          sourceEls.forEach(function(sourceEl) {
+            var src = sourceEl.getAttribute('src');
+            if (src) {
+              // Filter out problematic protocols
+              if (src.startsWith('file:') || src.startsWith('file%')) return;
+              var key = urlToKey(src);
+              if (key) {
+                requestPresignedUrl(key).then(function(signed) {
+                  sourceEl.setAttribute('src', signed);
+                  PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: '200', ok: true }, '*');
+                }).catch(function(err) {
+                  PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: 'ERR', ok: false, error: err.message }, '*');
+                });
+              }
+            }
+          });
+        }
+        // Check if element itself has src attribute
+        var src = el.getAttribute('src');
+        if (src) {
+          // Filter out problematic protocols
+          if (!src.startsWith('file:') && !src.startsWith('file%')) {
+            var key = urlToKey(src);
+            if (key) {
+              requestPresignedUrl(key).then(function(signed) {
+                el.setAttribute('src', signed);
+                PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: '200', ok: true }, '*');
+              }).catch(function(err) {
+                PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: 'ERR', ok: false, error: err.message }, '*');
+              });
+              return;
+            }
+          }
+        }
+        // Call original load
+        return _load.call(el);
+      };
+    }
+  }
+
+  // ── Patch appendChild for source elements added dynamically ─────────────────
+  if (typeof HTMLElement !== 'undefined') {
+    var _appendChild = HTMLElement.prototype.appendChild;
+    HTMLElement.prototype.appendChild = function(node) {
+      // Safety: if this is null (document accessed before DOM is ready), recover
+      if (!this || !_appendChild) {
+        if (node && node.tagName === 'SOURCE') {
+          var src = node.getAttribute('src');
+          if (src) {
+            // Filter out problematic protocols
+            if (!src.startsWith('file:') && !src.startsWith('file%')) {
+              var key = urlToKey(src);
+              if (key) {
+                requestPresignedUrl(key).then(function(signed) {
+                  node.setAttribute('src', signed);
+                }).catch(function(err) {});
+              }
+            }
+          }
+        }
+        // If this is null, try to return node or queue for later
+        return node;
+      }
+      if (node && node.tagName === 'SOURCE') {
+        var src = node.getAttribute('src');
+        if (src) {
+          // Filter out problematic protocols
+          if (!src.startsWith('file:') && !src.startsWith('file%')) {
+            var key = urlToKey(src);
+            if (key) {
+              requestPresignedUrl(key).then(function(signed) {
+                node.setAttribute('src', signed);
+                PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: '200', ok: true }, '*');
+              }).catch(function(err) {
+                PARENT.postMessage({ type: 'LOG_REQUEST', url: key, status: 'ERR', ok: false, error: err.message }, '*');
+              });
+            }
+          }
+        }
+      }
+      return _appendChild.call(this, node);
+    };
+  }
+
+  // ── Defer monkeypatch activation until DOM ready ──────────────────────────
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      PARENT.postMessage({ type: 'PATCH_READY' }, '*');
+      console.log('[GameLoader] Monkeypatch active. PREFIX=' + PREFIX + ' PAGE_BASE=' + PAGE_BASE);
+    });
+  } else {
+    PARENT.postMessage({ type: 'PATCH_READY' }, '*');
+    console.log('[GameLoader] Monkeypatch active. PREFIX=' + PREFIX + ' PAGE_BASE=' + PAGE_BASE);
+  }
+})();
+/* ── END MONKEYPATCH ── */
+  `;
+}
+
+// ── Launch game ───────────────────────────────────────────────────────────────
+async function launchGame() {
+  if (!state.selected || state.loading) return;
+  state.loading = true;
+
+  const folder = state.selected;
+  const prefix = normalizePrefix(folder);
+  const name   = folder.replace(/\/$/, '');
+
+  // Update UI
+  gameTitle.textContent = name + " | To enter fullscreen, click the game frame.";
+  gameTitle.classList.remove('empty');
+  showLoading(`Loading ${name}…`, 'Fetching index.html');
+  gameIframe.style.display = 'none';
+  unityHint.style.display  = 'none';
+  if (state.unityTimer) { clearTimeout(state.unityTimer); state.unityTimer = null; }
+
+  // Update debug
+  dbgFolder.textContent = folder;
+  dbgPrefix.textContent = prefix;
+  dbgIdx.textContent    = 'Fetching…';
+
+  try {
+    // 1. Fetch index.html
+    setStatus('spin', `Fetching ${prefix}index.html…`);
+    let html;
+    try {
+      html = await fetchIndexHtml(folder);
+      dbgIdx.textContent = '✅ OK';
+      logRequest(prefix + 'index.html', '200', 'ok');
+    } catch(err) {
+      dbgIdx.textContent = '❌ ' + err.message;
+      logRequest(prefix + 'index.html', err.code || 'ERR', 'err');
+      const msg = err.code === 'NoSuchKey'
+        ? `No index.html found in "${name}". Make sure the game has an index.html at the root.`
+        : `Failed to load index.html: ${friendlyError(err)}`;
+      showError(msg);
+      state.loading = false;
+      return;
+    }
+
+    // 2. Pre-fetch and inline all static assets
+    setStatus('spin', `Fetching assets for ${name}…`);
+    loaderSub.textContent = 'Fetching assets…';
+    const rewritten = await resolveAndInlineHtml(html, prefix, (msg) => {
+      loaderSub.textContent = msg.length > 60 ? msg.slice(0, 57) + '…' : msg;
+    });
+
+    // 3. Write into iframe via srcdoc
+    loaderSub.textContent = 'Starting game…';
+    gameIframe.srcdoc = rewritten;
+    gameIframe.style.display = 'block';
+    hideLoading();
+    setStatus('ok', `Running: ${name}`);
+
+    // 4. Unity startup watchdog
+    state.unityTimer = setTimeout(() => {
+      const iframeDoc = gameIframe.contentDocument;
+      const hasCanvas = iframeDoc && iframeDoc.querySelector('canvas');
+      if (!hasCanvas) {
+        unityHint.style.display = 'block';
+        unityHint.innerHTML = `
+          ⏱ Game hasn't rendered a canvas after ${CONFIG.unityTimeoutMs/1000}s.<br>
+          If this is a Unity game, check: (1) All Build/* files are in the bucket,
+          (2) CORS is enabled on the R2 bucket, (3) Open the Debug drawer for errors.`;
+      }
+    }, CONFIG.unityTimeoutMs);
+
+  } catch(err) {
+    showError('Unexpected error: ' + friendlyError(err));
+  } finally {
+    state.loading = false;
+  }
+}
+
+function showError(msg) {
+  hideLoading();
+  placeholder.style.display = 'flex';
+  placeholder.innerHTML = `
+    <div class="placeholder-graphic" style="font-size:36px;border-color:var(--error);opacity:.8;">⚠️</div>
+    <div class="placeholder-text" style="color:var(--error);font-size:13px;text-align:center;max-width:400px;font-family:var(--font-body);">${escHtml(msg)}</div>
+    <div style="font-size:11px;color:var(--text3);font-family:var(--font-mono);">Open the Debug drawer for details</div>`;
+  setStatus('err', msg.slice(0, 80));
+  gameIframe.style.display = 'none';
+}
+
+// ── Parent ↔ iframe message handler ──────────────────────────────────────────
+/*
+  The iframe's monkeypatch sends messages to us asking for presigned URLs.
+  We sign the URL with the AWS SDK and reply.
+*/
+window.addEventListener('message', async (e) => {
+  if (!e.data) return;
+
+  switch (e.data.type) {
+    case 'SIGN_REQUEST': {
+      const { id, key } = e.data;
+      try {
+        const url = await getSignedUrl(key);
+        gameIframe.contentWindow.postMessage({ type: 'SIGN_RESPONSE', id, url }, '*');
+      } catch(err) {
+        gameIframe.contentWindow.postMessage({
+          type: 'SIGN_RESPONSE', id, error: err.message
+        }, '*');
+        logRequest(key, 'SIGN_ERR', 'err');
+      }
+      break;
+    }
+    case 'LOG_REQUEST': {
+      const { url, status, ok } = e.data;
+      logRequest(url, status, ok ? 'ok' : 'err');
+      break;
+    }
+    case 'LOG_FETCH_DEBUG': {
+      const { url, key, prefix, pageBase, pageOrigin, pagePath } = e.data;
+      console.group('%c[GameLoader] Audio Fetch Debug', 'color: #ff9800; font-weight: bold');
+      console.log('Raw URL:', url);
+      console.log('Resolved Key:', key);
+      console.log('---');
+      console.log('PREFIX:', prefix);
+      console.log('PAGE_BASE:', pageBase);
+      console.log('PAGE_ORIGIN:', pageOrigin);
+      console.log('PAGE_PATH:', pagePath);
+      console.groupEnd();
+      break;
+    }
+    case 'PATCH_READY': {
+      // Monkeypatch loaded successfully inside iframe
+      console.log('[GameLoader] Monkeypatch ready in iframe');
+      break;
+    }
+  }
+});
+
+// ── Initialization ────────────────────────────────────────────────────────────
+async function init() {
+  setStatus('spin', 'Connecting to R2 bucket…');
+  gameList.innerHTML = `
+    <div class="empty-state">
+      <div class="empty-state-icon" style="animation:float 4s ease-in-out infinite;display:inline-block;">🔄</div>
+      <div>Testing connection…</div>
+    </div>`;
+
+  try {
+    // Initialize AWS SDK before using it
+    initializeAWS();
+    state.folders = await listFolders();
+    renderGameList();
+  } catch(err) {
+    const errMsg = friendlyError(err);
+    gameList.innerHTML = `
+      <div class="empty-state fadein">
+        <div class="empty-state-icon">❌</div>
+        <div style="color:var(--error);white-space:pre-wrap;text-align:left;font-size:11px;font-family:var(--font-mono);line-height:1.6;">${escHtml(errMsg)}</div>
+        <div style="margin-top:12px;font-size:10px;color:var(--text3);">
+          <strong>Setup Required:</strong><br>
+          1. Configure CORS on R2 bucket to allow requests from this domain<br>
+          2. Or use a backend proxy (recommended for production)<br>
+          3. Check CloudFlare R2 console settings
+        </div>
+      </div>`;
+  }
+}
+
+// ── Event wiring ──────────────────────────────────────────────────────────────
+btnReload.addEventListener('click', () => {
+  state.folders = [];
+  state.filtered = [];
+  state.selected = null;
+  state.indexCache = {};
+  state.urlCache = {};
+  btnLaunch.disabled = true;
+  gameTitle.textContent = 'No game selected';
+  gameTitle.classList.add('empty');
+  placeholder.innerHTML = `
+    <div class="placeholder-graphic">🎮</div>
+    <div class="placeholder-text">Select a game to begin</div>`;
+  placeholder.style.display = 'flex';
+  gameIframe.style.display = 'none';
+  unityHint.style.display = 'none';
+  init();
+});
+
+btnLaunch.addEventListener('click', launchGame);
+
+searchInput.addEventListener('input', renderGameList);
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && state.filtered.length > 0) {
+    selectFolder(state.filtered[0], true);
+  }
+});
+
+btnDebug.addEventListener('click', () => debugDrawer.classList.toggle('open'));
+btnDbgClose.addEventListener('click', () => debugDrawer.classList.remove('open'));
+
+// ── Start ─────────────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>

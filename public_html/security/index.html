@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Age Verification Portal</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* PolarisONE Age Verification Styles */
+    .hero-section {
+      background: var(--color-paper);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8);
+    }
+
+    .hero-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-sepia-light);
+      border-radius: 12px;
+      box-shadow: var(--shadow-xl);
+      max-width: 600px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, var(--color-sepia) 0%, var(--color-sepia-light) 100%);
+      padding: var(--space-12) var(--space-8);
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--text-4xl);
+      font-weight: 700;
+      color: var(--color-paper);
+      margin-bottom: var(--space-4);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      color: rgba(245, 242, 235, 0.9);
+      line-height: 1.6;
+    }
+
+    .form-section {
+      padding: var(--space-8);
+    }
+
+    .form-group {
+      margin-bottom: var(--space-6);
+    }
+
+    .form-label {
+      font-family: var(--font-headline);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-charcoal);
+      margin-bottom: var(--space-2);
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: var(--space-4) var(--space-5);
+      border: 2px solid var(--color-sepia-light);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-charcoal);
+      background: var(--color-paper);
+      transition: all var(--transition-fast);
+      box-sizing: border-box;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+    }
+
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      padding: var(--space-4) var(--space-6);
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-headline);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: var(--space-4);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--color-sepia) 0%, var(--color-sepia-light) 100%);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      margin-top: var(--space-4);
+      padding: var(--space-4);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      text-align: center;
+    }
+
+    .error-message {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: var(--color-error);
+    }
+
+    .success-message {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      color: var(--color-success);
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: var(--space-2);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .link-button {
+      background: none;
+      border: none;
+      color: var(--color-accent);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      margin-top: var(--space-2);
+    }
+
+    .link-button:hover {
+      color: var(--color-accent-dark);
+    }
+
+    .form-help {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-charcoal-light);
+      margin-top: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-card">
+      <!-- Hero Header (dynamic) -->
+      <div class="hero-header" id="heroHeader">
+        <h1 class="hero-title" id="heroTitle">Age Verification Portal</h1>
+        <p class="hero-subtitle" id="heroSubtitle">Secure age verification system</p>
+      </div>
+
+      <!-- Client Authentication View -->
+      <div class="form-section" id="clientView">
+        <div class="form-group">
+          <button type="button" class="btn-primary" id="newUserBtn">
+            <i class="fas fa-user-plus"></i> New? Verify Your Age
+          </button>
+          <button type="button" class="btn-secondary" id="returningUserBtn">
+            <i class="fas fa-sign-in-alt"></i> Returning User? Use your password!
+          </button>
+        </div>
+        <div id="message" class="message hidden"></div>
+      </div>
+
+      <!-- Login Form (hidden by default) -->
+      <div class="form-section hidden" id="loginView">
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginUsername" class="form-label">Username</label>
+            <input
+              type="text"
+              id="loginUsername"
+              name="username"
+              class="form-input"
+              placeholder="Enter your username"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              class="form-input"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-primary" id="loginBtn">
+            <span id="loginBtnText"><i class="fas fa-sign-in-alt"></i> Login</span>
+          </button>
+          <button type="button" class="link-button" id="forgotPasswordBtn">
+            Forgot password? Reverify your age and set new credentials
+          </button>
+          <button type="button" class="btn-secondary" id="backFromLoginBtn">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+        </form>
+        <div id="loginMessage" class="message hidden"></div>
+      </div>
+
+      <!-- Default Manual Entry View (for non-client users) -->
+      <div class="form-section hidden" id="defaultView">
+        <form id="createForm">
+          <div class="form-group">
+            <label for="identifier" class="form-label">Verification Identifier</label>
+            <input
+              type="text"
+              id="identifier"
+              name="identifier"
+              class="form-input"
+              placeholder="Enter your name or identifier"
+              required
+              maxlength="100"
+            />
+            <p class="form-help">
+              This will be used to create your unique verification session
+            </p>
+          </div>
+          <button type="submit" id="createBtn" class="btn-primary">
+            <span id="btnText">
+              <i class="fas fa-magic"></i> Create Verification Session
+            </span>
+          </button>
+        </form>
+        <div id="defaultMessage" class="message hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Check for client credentials in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const clientId = urlParams.get('client_id');
+    const redirectUrl = urlParams.get('redirect_url');
+
+    let clientConfig = null;
+
+    // Initialize the page
+    async function init() {
+      if (clientId && redirectUrl) {
+        // Check if client credentials are valid
+        try {
+          const response = await fetch('check_client.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ client_id: clientId, redirect_url: redirectUrl })
+          });
+          const data = await response.json();
+          
+          if (data.success && data.client) {
+            // Valid client - show custom homepage
+            clientConfig = data.client;
+            document.getElementById('heroTitle').textContent = clientConfig.homepage.title;
+            document.getElementById('heroSubtitle').textContent = clientConfig.homepage.subtitle;
+            document.getElementById('clientView').classList.remove('hidden');
+            document.getElementById('defaultView').classList.add('hidden');
+            
+            // Store client info in sessionStorage
+            sessionStorage.setItem('clientId', clientId);
+            sessionStorage.setItem('redirectUrl', redirectUrl);
+          } else {
+            // Invalid client - show default view
+            showDefaultView();
+          }
+        } catch (error) {
+          console.error('Error checking client:', error);
+          showDefaultView();
+        }
+      } else {
+        // No client credentials - show default view
+        showDefaultView();
+      }
+    }
+
+    function showDefaultView() {
+      document.getElementById('clientView').classList.add('hidden');
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('defaultView').classList.remove('hidden');
+    }
+
+    // New user button - redirect to age verification
+    document.getElementById('newUserBtn').addEventListener('click', function() {
+      const clientId = sessionStorage.getItem('clientId');
+      window.location.href = `estimate.html?client_id=${clientId}&mode=new`;
+    });
+
+    // Returning user button - show login form
+    document.getElementById('returningUserBtn').addEventListener('click', function() {
+      document.getElementById('clientView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    });
+
+    // Back from login button
+    document.getElementById('backFromLoginBtn').addEventListener('click', function() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('clientView').classList.remove('hidden');
+      document.getElementById('loginForm').reset();
+      hideMessage('loginMessage');
+    });
+
+    // Forgot password button
+    document.getElementById('forgotPasswordBtn').addEventListener('click', function() {
+      const clientId = sessionStorage.getItem('clientId');
+      window.location.href = `estimate.html?client_id=${clientId}&mode=reset`;
+    });
+
+    // Login form submission
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const clientId = sessionStorage.getItem('clientId');
+
+      if (!username || !password) {
+        showMessage('Please enter both username and password', 'error', 'loginMessage');
+        return;
+      }
+
+      const btn = document.getElementById('loginBtn');
+      const btnText = document.getElementById('loginBtnText');
+
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="loading-spinner"></span>Logging in...';
+      hideMessage('loginMessage');
+
+      try {
+        const response = await fetch('login_user.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password, client_id: clientId })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // Redirect to processing page
+          window.location.href = `redirect_handler.php?auth_type=login&username=${encodeURIComponent(username)}`;
+        } else {
+          showMessage(data.error || 'Invalid credentials', 'error', 'loginMessage');
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        showMessage('An error occurred during login', 'error', 'loginMessage');
+      } finally {
+        btn.disabled = false;
+        btnText.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+      }
+    });
+
+    // Default form submission (for non-client users)
+    document.getElementById('createForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const identifier = document.getElementById('identifier').value.trim();
+
+      if (!identifier) {
+        showMessage('Please enter a valid identifier', 'error', 'defaultMessage');
+        return;
+      }
+
+      const btn = document.getElementById('createBtn');
+      const btnText = document.getElementById('btnText');
+
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="loading-spinner"></span>Creating Session...';
+      hideMessage('defaultMessage');
+
+      try {
+        const response = await fetch('create_session.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          window.location.href = `estimate.html?${data.verification_url}`;
+        } else {
+          throw new Error(data.error || 'Failed to create session');
+        }
+      } catch (error) {
+        console.error('Session creation error:', error);
+        showMessage(error.message || 'An error occurred while creating the session', 'error', 'defaultMessage');
+      } finally {
+        btn.disabled = false;
+        btnText.innerHTML = '<i class="fas fa-magic"></i> Create Verification Session';
+      }
+    });
+
+    function showMessage(text, type, elementId = 'message') {
+      const message = document.getElementById(elementId);
+      message.textContent = text;
+      message.className = `message ${type}-message`;
+    }
+
+    function hideMessage(elementId = 'message') {
+      const message = document.getElementById(elementId);
+      message.className = 'message hidden';
+    }
+
+    // Initialize on page load
+    init();
+  </script>
+</body>
+</html>

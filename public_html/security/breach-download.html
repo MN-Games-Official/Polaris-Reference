@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Breach by Astroyds - Download</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .content {
+            margin: 40px 0;
+        }
+
+        .description {
+            color: #333;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .features {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-size: 12px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-open {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            font-weight: 600;
+        }
+
+        .btn-open:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-open.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .status-message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+            min-height: 20px;
+        }
+
+        .status-message.success {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .status-message.error {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            .logo {
+                font-size: 36px;
+            }
+
+            .buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .button {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #667eea;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">BREACH</div>
+            <div class="tagline">by Astroyds</div>
+        </div>
+
+        <div class="content">
+            <p class="description">
+                Access powerful tools designed for your digital experience. Download and run Breach locally on your device.
+            </p>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Fully local - works offline after download</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Dynamic content from JSDelivr CDN</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Safe for Chromebook</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>No installation required</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="button btn-download" onclick="downloadFile(event)">
+                ⬇ Download
+            </button>
+            <button class="button btn-open disabled" id="openBtn" onclick="openFile()">
+                ▶ Open
+            </button>
+        </div>
+
+        <div class="status-message" id="statusMessage"></div>
+    </div>
+
+    <script>
+        // Generate random string for cache busting
+        function generateRandomString(length = 64) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+        function downloadFile(event) {
+            const btn = (event && event.currentTarget) || (event && event.target) || document.querySelector('.btn-download');
+            const status = document.getElementById('statusMessage');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Generating...';
+
+            // Create the launcher HTML content with JSDelivr CDN configuration
+            const launcherContent = generateLauncherHTML();
+
+            // Create blob and download
+            const blob = new Blob([launcherContent], { type: 'text/html' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Breach.html';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+
+            // Save file path to localStorage and update UI
+            localStorage.setItem('breachFileDownloaded', 'true');
+            localStorage.setItem('breachFileName', 'Breach.html');
+            
+            status.textContent = '✓ Downloaded! Click "Open" to launch.';
+            status.classList.add('success');
+            
+            // Enable open button
+            document.getElementById('openBtn').classList.remove('disabled');
+            document.getElementById('openBtn').disabled = false;
+
+            btn.disabled = false;
+            btn.innerHTML = '⬇ Download';
+        }
+
+        // Generate the complete launcher HTML with JSDelivr CDN URLs
+        function generateLauncherHTML(domain = 'https://cf1w16p8-3005.use2.devtunnels.ms/?client_id=j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf&redirect_url=https://local.it/callback') {
+            return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Breach - Welcome</title>
+    <script>
+        // Generate random cache buster (64 characters)
+        const CACHE_BUSTER = Math.random().toString(36).substring(2) + Math.random().toString(36).substring(2);
+        // JSDelivr CDN configuration - UPDATE WITH YOUR GITHUB REPO
+        const CDN_BASE = 'https://cdn.jsdelivr.net/gh/FoundationINCCorporateTeam/BREACH-ASSETS/';
+        const BREACH_DOMAIN = '${domain}';
+    </scr` + `ipt>
+    <link rel="stylesheet" id="breach-styles" href="">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        #app-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            z-index: 100;
+        }
+
+        .content-wrapper {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 28px;
+            box-shadow: 0 25px 100px rgba(0, 0, 0, 0.25), 0 0 100px rgba(102, 126, 234, 0.1);
+            padding: 50px 45px;
+            max-width: 700px;
+            width: 100%;
+            backdrop-filter: blur(20px);
+            animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Logo & Headers */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .main-logo {
+            font-size: 54px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .service-name {
+            color: #999;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .welcome-content h2,
+        .passcode-container h2,
+        .instructions-container h2 {
+            font-size: 28px;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: linear-gradient(135deg, rgba(245, 247, 250, 0.8) 0%, rgba(232, 236, 243, 0.8) 100%);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .info-section {
+            margin-bottom: 22px;
+        }
+
+        .info-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-section h3 {
+            font-size: 16px;
+            color: #222;
+            margin-bottom: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-section p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .continue-button,
+        .copy-button,
+        .submit-button,
+        .back-button {
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            outline: none;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-size: 14px;
+        }
+
+        .continue-button {
+            width: 100%;
+            padding: 18px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.35);
+            font-size: 15px;
+        }
+
+        .continue-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 48px rgba(102, 126, 234, 0.45);
+        }
+
+        .continue-button:active {
+            transform: translateY(-1px);
+        }
+
+        .copy-button {
+            width: 100%;
+            padding: 12px 20px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .copy-button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .copy-button:active {
+            transform: translateY(0);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 28px rgba(102, 126, 234, 0.3);
+            font-size: 15px;
+            margin-top: 16px;
+        }
+
+        .submit-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .submit-button:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .back-button {
+            width: 100%;
+            padding: 12px 24px;
+            background: #f5f5f5;
+            color: #667eea;
+            margin-top: 12px;
+            font-size: 14px;
+            border: 2px solid transparent;
+        }
+
+        .back-button:hover {
+            background: #efefef;
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        /* Instruction Box */
+        .instruction-box {
+            background: linear-gradient(135deg, rgba(245, 247, 250, 0.9) 0%, rgba(232, 236, 243, 0.9) 100%);
+            border-radius: 18px;
+            padding: 36px;
+            margin-bottom: 35px;
+            border-left: 5px solid #667eea;
+            text-align: center;
+        }
+
+        .instruction-text {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 16px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .instruction-text:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .passcode-display {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            margin: 28px 0;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.12);
+            border: 2px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .passcode-display code {
+            font-size: 26px;
+            font-weight: 900;
+            color: #667eea;
+            letter-spacing: 3px;
+            font-family: 'Courier New', 'Monaco', monospace;
+        }
+
+        /* Passcode Screen */
+        .passcode-container {
+            width: 100%;
+        }
+
+        .passcode-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 28px;
+            font-weight: 600;
+        }
+
+        .passcode-box {
+            background: linear-gradient(135deg, rgba(245, 247, 250, 0.8) 0%, rgba(232, 236, 243, 0.8) 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 28px;
+            border: 2px solid rgba(102, 126, 234, 0.15);
+            text-align: center;
+        }
+
+        .passcode-text {
+            font-size: 28px;
+            font-weight: 900;
+            color: #667eea;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+            display: block;
+            margin-bottom: 0;
+        }
+
+        .confirmation-container {
+            margin-top: 28px;
+        }
+
+        .confirmation-text {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 14px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .passcode-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .passcode-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .status-feedback {
+            font-size: 13px;
+            font-weight: 700;
+            margin: 12px 0;
+            min-height: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Loading Screen */
+        .loading-container {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner-large {
+            width: 90px;
+            height: 90px;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spinLarge 1.2s linear infinite;
+            margin: 0 auto 32px;
+        }
+
+        @keyframes spinLarge {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-container p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        /* Instructions Container */
+        .instructions-container {
+            width: 100%;
+        }
+
+        .instructions-container h2 {
+            margin-bottom: 32px;
+        }
+
+        /* Responsive */
+        @media (max-width: 650px) {
+            .content-wrapper {
+                padding: 40px 28px;
+                border-radius: 24px;
+            }
+
+            .main-logo {
+                font-size: 42px;
+            }
+
+            .welcome-content h2,
+            .passcode-container h2,
+            .instructions-container h2 {
+                font-size: 24px;
+            }
+
+            .info-card {
+                padding: 22px;
+                margin-bottom: 25px;
+            }
+
+            .instruction-box {
+                padding: 28px;
+            }
+
+            .continue-button,
+            .submit-button {
+                padding: 15px 24px;
+                font-size: 14px;
+            }
+
+            .passcode-display code {
+                font-size: 20px;
+                letter-spacing: 2px;
+            }
+
+            .passcode-text {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content-wrapper {
+                padding: 32px 20px;
+            }
+
+            .main-logo {
+                font-size: 36px;
+            }
+
+            .welcome-content h2,
+            .passcode-container h2,
+            .instructions-container h2 {
+                font-size: 20px;
+            }
+
+            .info-section h3 {
+                font-size: 15px;
+            }
+
+            .info-section p {
+                font-size: 13px;
+            }
+
+            .instruction-text {
+                font-size: 14px;
+            }
+
+            .passcode-display code {
+                font-size: 18px;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+    <script>
+        // Load CSS from JSDelivr
+        document.getElementById('breach-styles').href = 
+            CDN_BASE + 'breach-styles.css?v=' + CACHE_BUSTER;
+    </scr` + `ipt>
+</head>
+<body>
+    <div id="app-container">
+        <div id="welcome-screen" class="screen active">
+            <div class="content-wrapper">
+                <div class="logo-section">
+                    <h1 class="main-logo">BREACH</h1>
+                    <p class="service-name">An Astroyds Service</p>
+                </div>
+
+                <div class="welcome-content">
+                    <h2>Welcome to Breach</h2>
+                    <p class="subtitle">Unlock your digital potential</p>
+
+                    <div class="info-card">
+                        <div class="info-section">
+                            <h3>🔐 Security & Verification</h3>
+                            <p>Breach utilizes advanced <strong>facial recognition</strong> technology for age verification to ensure a safe environment for all users.</p>
+                        </div>
+
+                        <div class="info-section">
+                            <h3>👥 Age Requirements</h3>
+                            <p>Only users ages <strong>10-18</strong> are permitted to use this service. Our age verification system uses facial recognition to confirm eligibility.</p>
+                        </div>
+
+                        <div class="info-section">
+                            <h3>⚡ What is Breach?</h3>
+                            <p>Breach is a premium service designed to provide you with tools and features tailored specifically for your needs and interests.</p>
+                        </div>
+                    </div>
+
+                    <button class="continue-button" onclick="proceedToInstructions()">
+                        Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div id="loading-screen" class="screen">
+            <div class="content-wrapper">
+                <div class="loading-container">
+                    <div class="spinner-large"></div>
+                    <p>Loading Breach...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="instructions-screen" class="screen">
+            <div class="content-wrapper">
+                <div class="instructions-container">
+                    <h2>Ready to Launch</h2>
+                    <div class="instruction-box">
+                        <p class="instruction-text">Click "Launch Now" to open the application in a new window.</p>
+                    </div>
+                    <button class="continue-button" onclick="launchBreach()">
+                        Launch Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Launcher JavaScript functions
+        function proceedToInstructions() {
+            document.getElementById('welcome-screen').classList.remove('active');
+            document.getElementById('instructions-screen').classList.add('active');
+        }
+
+        function backToWelcome() {
+            document.getElementById('instructions-screen').classList.remove('active');
+            document.getElementById('welcome-screen').classList.add('active');
+        }
+
+        function launchBreach() {
+            const newWindow = window.open('about:blank', '_blank');
+            if (newWindow) {
+                newWindow.document.write(\`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <title>Breach</title>
+                        <style>
+                            * { margin: 0; padding: 0; box-sizing: border-box; }
+                            html, body { width: 100%; height: 100%; overflow: hidden; }
+                            iframe { width: 100%; height: 100%; border: none; display: block; }
+                        </style>
+                    </head>
+                    <body>
+                        <iframe src="\${BREACH_DOMAIN}" allowfullscreen></iframe>
+                    </body>
+                    </html>
+                \`);
+                newWindow.document.close();
+            }
+        }
+    </scr` + `ipt>
+</body>
+</html>`;
+        }
+
+        // Open the downloaded file
+        function openFile() {
+            try {
+                const downloaded = localStorage.getItem('breachFileDownloaded');
+                
+                if (!downloaded) {
+                    alert('Please download the file first!');
+                    return;
+                }
+
+                // Generate launcher HTML content
+                const launcherContent = generateLauncherHTML();
+                
+                // Create blob and open in new window
+                const blob = new Blob([launcherContent], { type: 'text/html' });
+                const url = window.URL.createObjectURL(blob);
+                
+                window.open(url, 'breach-launcher', 'width=1200,height=800');
+                
+            } catch (error) {
+                console.error('Open error:', error);
+                alert('Unable to open file. Please ensure you have downloaded it first.');
+            }
+        }
+
+        // Check if file was downloaded on page load
+        function checkDownloadStatus() {
+            const downloaded = localStorage.getItem('breachFileDownloaded');
+            if (downloaded) {
+                document.getElementById('openBtn').classList.remove('disabled');
+                document.getElementById('openBtn').disabled = false;
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('load', checkDownloadStatus);
+    </script>
+</body>
+</html>

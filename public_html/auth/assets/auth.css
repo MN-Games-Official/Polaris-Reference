@@ -1,0 +1,28 @@
+/* Auth styles: animated gradient, cards, inputs, toasts */
+:root{--accent-from:#06b6d4;--accent-to:#7c3aed;--card-bg:rgba(255,255,255,0.03)}
+html,body{height:100%}
+body.auth-bg{
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(6,182,212,0.08), transparent 8%),
+              radial-gradient(900px 400px at 90% 90%, rgba(124,58,237,0.08), transparent 8%),
+              linear-gradient(180deg,#071428,#0b1220);
+  color:var(--color,#e6eef8);
+}
+.auth-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.04); padding:2rem; border-radius:1rem; backdrop-filter: blur(6px);
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6); transform:translateY(8px); opacity:0; animation:cardIn .5s ease forwards;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+.auth-hero{position:relative;overflow:hidden;border-radius:.75rem}
+.accent-btn{background:linear-gradient(90deg,var(--accent-from),var(--accent-to));color:#041124}
+.field{position:relative}
+.field input[type="text"], .field input[type="email"], .field input[type="password"]{transition:box-shadow .15s ease, transform .12s ease}
+.field input:focus{box-shadow:0 6px 18px rgba(0,0,0,0.5), 0 0 0 4px rgba(99,102,241,0.08); transform:translateY(-1px)}
+.floating-label{position:absolute;left:14px;top:11px;pointer-events:none;transition:all .18s ease;color:rgba(255,255,255,0.6)}
+.field input:not(:placeholder-shown)+.floating-label,
+.field input:focus+.floating-label{transform:translateY(-22px) scale(.85);color:rgba(255,255,255,0.9)}
+.pw-strength{height:6px;border-radius:999px}
+.toast{position:fixed;right:1rem;bottom:1rem;background:linear-gradient(90deg,var(--accent-from),var(--accent-to));color:#041124;padding:.75rem 1rem;border-radius:999px;box-shadow:0 8px 30px rgba(2,6,23,0.6);display:flex;gap:.75rem;align-items:center}
+.vfx-blob{position:absolute;right:-40px;top:-40px;width:320px;height:320px;filter:blur(60px);opacity:.6;background:radial-gradient(circle at 30% 30%, rgba(6,182,212,0.35), transparent 20%), radial-gradient(circle at 70% 70%, rgba(124,58,237,0.35), transparent 20%);transform:rotate(0deg);animation:blob 12s linear infinite}
+@keyframes blob{0%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(-12px,8px) rotate(8deg)}66%{transform:translate(6px,-10px) rotate(-6deg)}100%{transform:translate(0,0) rotate(0deg)}}
+.subtle-icon{opacity:.9}
+.small-muted{color:rgba(255,255,255,0.6)}

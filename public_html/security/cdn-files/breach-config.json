@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "targetUrl": "https://deiufhsfneibnxsidk.loca.lt/",
+  "cacheBuster": true,
+  "updateFrequency": "real-time",
+  "description": "Breach Configuration File - Update targetUrl as needed"
+}

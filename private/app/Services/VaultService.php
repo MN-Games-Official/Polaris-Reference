@@ -9,7 +9,7 @@ namespace App\Services;
 
 /* --- TEST / DEV hard-coded Vault config (do NOT commit to VCS) --- */
 $TEST_VAULT_ADDR = 'https://secure.bulletproof.astroyds.com:8200';
-$TEST_VAULT_AUTH_TOKEN = '[REDACTED_VAULT_TOKEN]'; // Replace with actual token in .env
+$TEST_VAULT_AUTH_TOKEN = '[REDACTED_VAULT_TOKEN]';
 $TEST_VAULT_TIMEOUT = 10;
 /* ---------------------------------------------------------------- */
 

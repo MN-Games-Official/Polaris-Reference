@@ -1,0 +1,1248 @@
+[2025-12-20 07:09:03] === SESSION CREATION STARTED ===
+[2025-12-20 07:09:03] Request method - "POST"
+[2025-12-20 07:09:03] Raw input - "{\"identifier\":\"Nolan Idle\"}"
+[2025-12-20 07:09:03] Decoded input - {"identifier":"Nolan Idle"}
+[2025-12-20 07:09:03] Identifier after trim - "Nolan Idle"
+[2025-12-20 07:09:03] Generated verification ID - "w2B+bWppw+2,o5px3#dt)DNGpemVg(]]]BFMjqeIT|.IDuvDDF..."
+[2025-12-20 07:09:03] Generated session token - "4fde2bd20df22e9b24248c4bf49d8fbc"
+[2025-12-20 07:09:03] Generated security params - {"ts":1766214543,"nonce":"2ec04229506e39b836ce665fad2e3e5e","hash":"c15cc603860ec2fc18032ff35ba63d79ab8cb501","sig":"8bca5fbc09f5cb48289a8908","token":"0a6d1813089f5c3f","seq":627931,"ver":"v2.1.7"}
+[2025-12-20 07:09:03] Created session data - {"id":"w2B+bWppw+2,o5px3#dt)DNGpemVg(]]]BFMjqeIT|.IDuvDDFQKHp48dt]7_@;aT,Pnk3$;?]w&?4M!ZW]3SUfbLyKkb_fm-L|tq@}NiVVnRXJoen6VBeEhEQo|ErJUB@oepE:-%@[SDUhRd7}.;IK:q7S_M|5n^Z}-","token":"4fde2bd20df22e9b24248c4bf49d8fbc","identifier":"Nolan Idle","created_at":1766214543,"expires_at":1766215443,"security":{"ts":1766214543,"nonce":"2ec04229506e39b836ce665fad2e3e5e","hash":"c15cc603860ec2fc18032ff35ba63d79ab8cb501","sig":"8bca5fbc09f5cb48289a8908","token":"0a6d1813089f5c3f","seq":627931,"ver":"v2.1.7"},"status":"active","used":false}
+[2025-12-20 07:09:03] Generated verification URL - "token=4fde2bd20df22e9b24248c4bf49d8fbc"
+[2025-12-20 07:09:03] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:09:03] Sessions file exists - true
+[2025-12-20 07:09:03] Sessions file writable - true
+[2025-12-20 07:09:03] Directory writable - true
+[2025-12-20 07:09:03] Existing file content length - 10311
+[2025-12-20 07:09:03] Loaded existing sessions count - 13
+[2025-12-20 07:09:03] Added session to array, total sessions - 14
+[2025-12-20 07:09:03] Attempting to save sessions.json
+[2025-12-20 07:09:03] file_put_contents result - 11208
+[2025-12-20 07:09:03] Successfully wrote sessions.json, bytes written - 11208
+[2025-12-20 07:09:03] Verification: read back file, length - 11208
+[2025-12-20 07:09:03] Verification: JSON decode result - "success"
+[2025-12-20 07:09:03] Session verification successful
+[2025-12-20 07:09:03] Sending success response
+[2025-12-20 07:09:06] === SESSION CREATION STARTED ===
+[2025-12-20 07:09:06] Request method - "POST"
+[2025-12-20 07:09:06] Raw input - "{\"identifier\":\"Final Test User\"}"
+[2025-12-20 07:09:06] Decoded input - {"identifier":"Final Test User"}
+[2025-12-20 07:09:06] Identifier after trim - "Final Test User"
+[2025-12-20 07:09:06] Generated verification ID - "8>(HpIBW#-{E)yQ_%E;])AA87o+=$nH>W^s2_(*TFF*{692v6[..."
+[2025-12-20 07:09:06] Generated session token - "b44a02d3a845071d903e6d29e6ffcc0c"
+[2025-12-20 07:09:06] Generated security params - {"ts":1766214546,"nonce":"a6a12aaa49dd57a2b181dcd7f001efd6","hash":"d966cdd27ddef8a92936f207701fb261bc684d94","sig":"f2767d7e896056c25c922999","token":"c6a5f4b87f66622d","seq":328161,"ver":"v8.3.7"}
+[2025-12-20 07:09:06] Created session data - {"id":"8>(HpIBW#-{E)yQ_%E;])AA87o+=$nH>W^s2_(*TFF*{692v6[gzr9H,9Gid>ewv%QfRt_e%xnkI?EDcE4mmH]+lb$[:mN6<BaJIG:s0W8@{J9g!V((An65JcROFJ&Z#6kwhK,zFaY{c^f!0.Z|hvQ;qcy3yh-57_)h9","token":"b44a02d3a845071d903e6d29e6ffcc0c","identifier":"Final Test User","created_at":1766214546,"expires_at":1766215446,"security":{"ts":1766214546,"nonce":"a6a12aaa49dd57a2b181dcd7f001efd6","hash":"d966cdd27ddef8a92936f207701fb261bc684d94","sig":"f2767d7e896056c25c922999","token":"c6a5f4b87f66622d","seq":328161,"ver":"v8.3.7"},"status":"active","used":false}
+[2025-12-20 07:09:06] Generated verification URL - "token=b44a02d3a845071d903e6d29e6ffcc0c"
+[2025-12-20 07:09:06] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:09:06] Sessions file exists - true
+[2025-12-20 07:09:06] Sessions file writable - true
+[2025-12-20 07:09:06] Directory writable - true
+[2025-12-20 07:09:06] Existing file content length - 11208
+[2025-12-20 07:09:06] Loaded existing sessions count - 14
+[2025-12-20 07:09:06] Added session to array, total sessions - 15
+[2025-12-20 07:09:06] Attempting to save sessions.json
+[2025-12-20 07:09:06] file_put_contents result - 12110
+[2025-12-20 07:09:06] Successfully wrote sessions.json, bytes written - 12110
+[2025-12-20 07:09:06] Verification: read back file, length - 12110
+[2025-12-20 07:09:06] Verification: JSON decode result - "success"
+[2025-12-20 07:09:06] Session verification successful
+[2025-12-20 07:09:06] Sending success response
+[2025-12-20 07:09:51] === SESSION CREATION STARTED ===
+[2025-12-20 07:09:51] Request method - "POST"
+[2025-12-20 07:09:51] Raw input - "{\"identifier\":\"Estimate Test User\"}"
+[2025-12-20 07:09:51] Decoded input - {"identifier":"Estimate Test User"}
+[2025-12-20 07:09:51] Identifier after trim - "Estimate Test User"
+[2025-12-20 07:09:51] Generated verification ID - "bMDG]IwQZhD|0J&Oyn6b<(A|;<6MG+$M|E47q4Y#tkc[1jRa,o..."
+[2025-12-20 07:09:51] Generated session token - "1e5d1a1d5fc2c19c8c2ea6163851dd67"
+[2025-12-20 07:09:51] Generated security params - {"ts":1766214591,"nonce":"bbd755f8d3f85e57dcbeede1e1323ebc","hash":"38b2d745a6f2bd35af503037e32de93544656164","sig":"818e1e9ce4f9364d3b477203","token":"4a15a1ec988b9ec0","seq":745818,"ver":"v4.9.9"}
+[2025-12-20 07:09:51] Created session data - {"id":"bMDG]IwQZhD|0J&Oyn6b<(A|;<6MG+$M|E47q4Y#tkc[1jRa,o<]zI#ML*pB:+]zbU[bBYap>{inRibCv_)2T]0r9sK6|U1npOR$V<u5yh;ngJ|nl5]F*nSwKAdH4r75$xz$T1Z-.02G|raCa<7F;0[*6[G@bYLFs6Oe","token":"1e5d1a1d5fc2c19c8c2ea6163851dd67","identifier":"Estimate Test User","created_at":1766214591,"expires_at":1766215491,"security":{"ts":1766214591,"nonce":"bbd755f8d3f85e57dcbeede1e1323ebc","hash":"38b2d745a6f2bd35af503037e32de93544656164","sig":"818e1e9ce4f9364d3b477203","token":"4a15a1ec988b9ec0","seq":745818,"ver":"v4.9.9"},"status":"active","used":false}
+[2025-12-20 07:09:51] Generated verification URL - "token=1e5d1a1d5fc2c19c8c2ea6163851dd67"
+[2025-12-20 07:09:51] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:09:51] Sessions file exists - true
+[2025-12-20 07:09:51] Sessions file writable - true
+[2025-12-20 07:09:51] Directory writable - true
+[2025-12-20 07:09:51] Existing file content length - 12110
+[2025-12-20 07:09:51] Loaded existing sessions count - 15
+[2025-12-20 07:09:51] Added session to array, total sessions - 16
+[2025-12-20 07:09:51] Attempting to save sessions.json
+[2025-12-20 07:09:51] file_put_contents result - 13015
+[2025-12-20 07:09:51] Successfully wrote sessions.json, bytes written - 13015
+[2025-12-20 07:09:51] Verification: read back file, length - 13015
+[2025-12-20 07:09:51] Verification: JSON decode result - "success"
+[2025-12-20 07:09:51] Session verification successful
+[2025-12-20 07:09:51] Sending success response
+[2025-12-20 07:10:42] === SESSION CREATION STARTED ===
+[2025-12-20 07:10:42] Request method - "POST"
+[2025-12-20 07:10:42] Raw input - "{\"identifier\":\"Final Verification Test\"}"
+[2025-12-20 07:10:42] Decoded input - {"identifier":"Final Verification Test"}
+[2025-12-20 07:10:42] Identifier after trim - "Final Verification Test"
+[2025-12-20 07:10:42] Generated verification ID - "h2NLpqex5qJ[G|]<<b2dZ<m9+8bIAtesv8H1xmQmb5oimC.th+..."
+[2025-12-20 07:10:42] Generated session token - "e4ee1b23a79247c6278f1dc6780537c7"
+[2025-12-20 07:10:42] Generated security params - {"ts":1766214642,"nonce":"3f09657cd695275a01220831d57cb818","hash":"672bed51295fa56c8e334001264415ef6ad069a1","sig":"ae8f5c989a26007cbf1a8493","token":"ce0a4be59e7b9ebf","seq":740113,"ver":"v4.6.9"}
+[2025-12-20 07:10:42] Created session data - {"id":"h2NLpqex5qJ[G|]<<b2dZ<m9+8bIAtesv8H1xmQmb5oimC.th+hgHPZ4GJV:m)^e7Cz3v@2jGAF3P2.vo<F-3qf*a#%eB@[@*)hD1|Xv(+z(*D=A4ONto&WTpe{H+iY*AhK:)5yLmg6aS$(AuFL|&V:7H#Il$Xk:@lMI","token":"e4ee1b23a79247c6278f1dc6780537c7","identifier":"Final Verification Test","created_at":1766214642,"expires_at":1766215542,"security":{"ts":1766214642,"nonce":"3f09657cd695275a01220831d57cb818","hash":"672bed51295fa56c8e334001264415ef6ad069a1","sig":"ae8f5c989a26007cbf1a8493","token":"ce0a4be59e7b9ebf","seq":740113,"ver":"v4.6.9"},"status":"active","used":false}
+[2025-12-20 07:10:42] Generated verification URL - "token=e4ee1b23a79247c6278f1dc6780537c7"
+[2025-12-20 07:10:42] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:10:42] Sessions file exists - true
+[2025-12-20 07:10:42] Sessions file writable - true
+[2025-12-20 07:10:42] Directory writable - true
+[2025-12-20 07:10:42] Existing file content length - 13015
+[2025-12-20 07:10:42] Loaded existing sessions count - 16
+[2025-12-20 07:10:42] Added session to array, total sessions - 17
+[2025-12-20 07:10:42] Attempting to save sessions.json
+[2025-12-20 07:10:42] file_put_contents result - 13925
+[2025-12-20 07:10:42] Successfully wrote sessions.json, bytes written - 13925
+[2025-12-20 07:10:42] Verification: read back file, length - 13925
+[2025-12-20 07:10:42] Verification: JSON decode result - "success"
+[2025-12-20 07:10:42] Session verification successful
+[2025-12-20 07:10:42] Sending success response
+[2025-12-20 07:13:05] === SESSION CREATION STARTED ===
+[2025-12-20 07:13:05] Request method - "POST"
+[2025-12-20 07:13:05] Raw input - "{\"identifier\":\"Nolan\"}"
+[2025-12-20 07:13:05] Decoded input - {"identifier":"Nolan"}
+[2025-12-20 07:13:05] Identifier after trim - "Nolan"
+[2025-12-20 07:13:05] Generated verification ID - ")NnnCF#6QC,Fw0TsNJ_0rTwr{3EI$3IH#lgC)xP|a6(*>15+fy..."
+[2025-12-20 07:13:05] Generated session token - "8a4c88b1659dd429b0b0bc217767356e"
+[2025-12-20 07:13:05] Generated security params - {"ts":1766214785,"nonce":"ef5d623165c6ba7c3f0180aaa843ee2c","hash":"45d9ab9380d2e375f3406530e766667bfc6cf18b","sig":"d88d2d9d2e0d9dd2dfe5032d","token":"0a9b86012bf1e323","seq":211458,"ver":"v5.4.9"}
+[2025-12-20 07:13:05] Created session data - {"id":")NnnCF#6QC,Fw0TsNJ_0rTwr{3EI$3IH#lgC)xP|a6(*>15+fyOV>,b(MLPVww!sJfu;A.(:(n^7wn]G}N^Wc>ygMCxHz>rSF-TT1kLx!^C8AYCIN--;i2)W^*lsIiBPayHW<7k}^_|&Ky56!1H*7hs;IH)}kE:owfl?","token":"8a4c88b1659dd429b0b0bc217767356e","identifier":"Nolan","created_at":1766214785,"expires_at":1766215685,"security":{"ts":1766214785,"nonce":"ef5d623165c6ba7c3f0180aaa843ee2c","hash":"45d9ab9380d2e375f3406530e766667bfc6cf18b","sig":"d88d2d9d2e0d9dd2dfe5032d","token":"0a9b86012bf1e323","seq":211458,"ver":"v5.4.9"},"status":"active","used":false}
+[2025-12-20 07:13:05] Generated verification URL - "token=8a4c88b1659dd429b0b0bc217767356e"
+[2025-12-20 07:13:05] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:13:05] Sessions file exists - true
+[2025-12-20 07:13:05] Sessions file writable - true
+[2025-12-20 07:13:05] Directory writable - true
+[2025-12-20 07:13:05] Existing file content length - 13925
+[2025-12-20 07:13:05] Loaded existing sessions count - 17
+[2025-12-20 07:13:05] Added session to array, total sessions - 18
+[2025-12-20 07:13:05] Attempting to save sessions.json
+[2025-12-20 07:13:05] file_put_contents result - 14817
+[2025-12-20 07:13:05] Successfully wrote sessions.json, bytes written - 14817
+[2025-12-20 07:13:05] Verification: read back file, length - 14817
+[2025-12-20 07:13:05] Verification: JSON decode result - "success"
+[2025-12-20 07:13:05] Session verification successful
+[2025-12-20 07:13:05] Sending success response
+[2025-12-20 07:14:54] === SESSION CREATION STARTED ===
+[2025-12-20 07:14:54] Request method - "POST"
+[2025-12-20 07:14:54] Raw input - "{\"identifier\":\"Camera Test\"}"
+[2025-12-20 07:14:54] Decoded input - {"identifier":"Camera Test"}
+[2025-12-20 07:14:54] Identifier after trim - "Camera Test"
+[2025-12-20 07:14:54] Generated verification ID - "no+v[gv(TiX{Ug@ez>oqWq|?ZLDkyq?S{0}0Ltju(Hn.C{#uKW..."
+[2025-12-20 07:14:54] Generated session token - "d7a78b56fa45f4f9b8cc43cfc9d942fe"
+[2025-12-20 07:14:54] Generated security params - {"ts":1766214894,"nonce":"46b0095e9a58ec6b1a13f64cf1f4561c","hash":"e2c9a2ee562656aa68137e2f888201462b01daed","sig":"4ea61f69bc8de7be15c0607f","token":"c675afc91dbaff94","seq":710341,"ver":"v3.5.9"}
+[2025-12-20 07:14:54] Created session data - {"id":"no+v[gv(TiX{Ug@ez>oqWq|?ZLDkyq?S{0}0Ltju(Hn.C{#uKWn0]N#t7QwOqM:])Rvw&ke1!yq8?@X*{<,jyJE!OL?q_F2^8C#.GB1!?HqSQick){rOgHkr2UZB,J*b$Svpb3uJiBw[P@7PN,]P0.Z;]38vSceR3o^G","token":"d7a78b56fa45f4f9b8cc43cfc9d942fe","identifier":"Camera Test","created_at":1766214894,"expires_at":1766215794,"security":{"ts":1766214894,"nonce":"46b0095e9a58ec6b1a13f64cf1f4561c","hash":"e2c9a2ee562656aa68137e2f888201462b01daed","sig":"4ea61f69bc8de7be15c0607f","token":"c675afc91dbaff94","seq":710341,"ver":"v3.5.9"},"status":"active","used":false}
+[2025-12-20 07:14:54] Generated verification URL - "token=d7a78b56fa45f4f9b8cc43cfc9d942fe"
+[2025-12-20 07:14:54] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:14:54] Sessions file exists - true
+[2025-12-20 07:14:54] Sessions file writable - true
+[2025-12-20 07:14:54] Directory writable - true
+[2025-12-20 07:14:54] Existing file content length - 14817
+[2025-12-20 07:14:54] Loaded existing sessions count - 18
+[2025-12-20 07:14:54] Added session to array, total sessions - 19
+[2025-12-20 07:14:54] Attempting to save sessions.json
+[2025-12-20 07:14:54] file_put_contents result - 15715
+[2025-12-20 07:14:54] Successfully wrote sessions.json, bytes written - 15715
+[2025-12-20 07:14:54] Verification: read back file, length - 15715
+[2025-12-20 07:14:54] Verification: JSON decode result - "success"
+[2025-12-20 07:14:54] Session verification successful
+[2025-12-20 07:14:54] Sending success response
+[2025-12-20 07:15:10] === SESSION CREATION STARTED ===
+[2025-12-20 07:15:10] Request method - "POST"
+[2025-12-20 07:15:10] Raw input - "{\"identifier\":\"Camera Test\"}"
+[2025-12-20 07:15:10] Decoded input - {"identifier":"Camera Test"}
+[2025-12-20 07:15:10] Identifier after trim - "Camera Test"
+[2025-12-20 07:15:10] Generated verification ID - "c0|oF08#]h]ojBu<;HTC9Z?rz,xHdV|wfkqlwuFIt2Qz}%6jUl..."
+[2025-12-20 07:15:10] Generated session token - "0365b1953f41827b56d8bada22b93fe0"
+[2025-12-20 07:15:10] Generated security params - {"ts":1766214910,"nonce":"6fb9a35354f0f14fe4858a78abf46a94","hash":"12acb3a51c54fd82f3f48935d650655cf90e365e","sig":"4b468c915374289615434068","token":"5acd9593bea92685","seq":469548,"ver":"v6.8.8"}
+[2025-12-20 07:15:10] Created session data - {"id":"c0|oF08#]h]ojBu<;HTC9Z?rz,xHdV|wfkqlwuFIt2Qz}%6jUl(qhR!:I8+-UgU+IPtZRF7ut%Wb<.4Ems2PZ)Pd;TPeG|-yt^gv(.f#)BH^lGki{3m.Pmdq%5h+nL=jn;%6j<dt$@96RLWzWzFEU1weWn><^S=;7@-y","token":"0365b1953f41827b56d8bada22b93fe0","identifier":"Camera Test","created_at":1766214910,"expires_at":1766215810,"security":{"ts":1766214910,"nonce":"6fb9a35354f0f14fe4858a78abf46a94","hash":"12acb3a51c54fd82f3f48935d650655cf90e365e","sig":"4b468c915374289615434068","token":"5acd9593bea92685","seq":469548,"ver":"v6.8.8"},"status":"active","used":false}
+[2025-12-20 07:15:10] Generated verification URL - "token=0365b1953f41827b56d8bada22b93fe0"
+[2025-12-20 07:15:10] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:15:10] Sessions file exists - true
+[2025-12-20 07:15:10] Sessions file writable - true
+[2025-12-20 07:15:10] Directory writable - true
+[2025-12-20 07:15:10] Existing file content length - 15715
+[2025-12-20 07:15:10] Loaded existing sessions count - 19
+[2025-12-20 07:15:10] Added session to array, total sessions - 20
+[2025-12-20 07:15:10] Attempting to save sessions.json
+[2025-12-20 07:15:10] file_put_contents result - 16613
+[2025-12-20 07:15:10] Successfully wrote sessions.json, bytes written - 16613
+[2025-12-20 07:15:10] Verification: read back file, length - 16613
+[2025-12-20 07:15:10] Verification: JSON decode result - "success"
+[2025-12-20 07:15:10] Session verification successful
+[2025-12-20 07:15:10] Sending success response
+[2025-12-20 07:16:29] === SESSION CREATION STARTED ===
+[2025-12-20 07:16:29] Request method - "POST"
+[2025-12-20 07:16:29] Raw input - "{\"identifier\":\"1\"}"
+[2025-12-20 07:16:29] Decoded input - {"identifier":"1"}
+[2025-12-20 07:16:29] Identifier after trim - "1"
+[2025-12-20 07:16:29] Generated verification ID - "Ok*9QC6+)tKL;L=$qte.53pU!#AU((VLn1@kiI}b_Q+$g_g(k?..."
+[2025-12-20 07:16:29] Generated session token - "bdf4fc77d44672423c016ecaac0f4e2b"
+[2025-12-20 07:16:29] Generated security params - {"ts":1766214989,"nonce":"9306cce65d4d369ea0852f0a80454ebe","hash":"3a442b40f3475be155cdd882eabf30c585c6ea1f","sig":"35c3921103495637ca9ae95e","token":"376749316ec942c6","seq":724782,"ver":"v3.7.4"}
+[2025-12-20 07:16:29] Created session data - {"id":"Ok*9QC6+)tKL;L=$qte.53pU!#AU((VLn1@kiI}b_Q+$g_g(k?p+^spZX)O(_zJNH8I0S5d^9|V3-IoK[G8^QPu^8|N2K^ba@)<YF[HX|#iPYAkr;:HnDot?uDZSI?R]aB&N[^<D:.}7|yQWku0IFKu.HP=.Xx*wySIj","token":"bdf4fc77d44672423c016ecaac0f4e2b","identifier":"1","created_at":1766214989,"expires_at":1766215889,"security":{"ts":1766214989,"nonce":"9306cce65d4d369ea0852f0a80454ebe","hash":"3a442b40f3475be155cdd882eabf30c585c6ea1f","sig":"35c3921103495637ca9ae95e","token":"376749316ec942c6","seq":724782,"ver":"v3.7.4"},"status":"active","used":false}
+[2025-12-20 07:16:29] Generated verification URL - "token=bdf4fc77d44672423c016ecaac0f4e2b"
+[2025-12-20 07:16:29] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:16:29] Sessions file exists - true
+[2025-12-20 07:16:29] Sessions file writable - true
+[2025-12-20 07:16:29] Directory writable - true
+[2025-12-20 07:16:29] Existing file content length - 16613
+[2025-12-20 07:16:29] Loaded existing sessions count - 20
+[2025-12-20 07:16:29] Added session to array, total sessions - 21
+[2025-12-20 07:16:29] Attempting to save sessions.json
+[2025-12-20 07:16:29] file_put_contents result - 17501
+[2025-12-20 07:16:29] Successfully wrote sessions.json, bytes written - 17501
+[2025-12-20 07:16:29] Verification: read back file, length - 17501
+[2025-12-20 07:16:29] Verification: JSON decode result - "success"
+[2025-12-20 07:16:29] Session verification successful
+[2025-12-20 07:16:29] Sending success response
+[2025-12-20 07:16:48] === SESSION CREATION STARTED ===
+[2025-12-20 07:16:48] Request method - "POST"
+[2025-12-20 07:16:48] Raw input - "{\"identifier\":\"Camera Test 2\"}"
+[2025-12-20 07:16:48] Decoded input - {"identifier":"Camera Test 2"}
+[2025-12-20 07:16:48] Identifier after trim - "Camera Test 2"
+[2025-12-20 07:16:48] Generated verification ID - "T!}+R&fr.R]8rX6ZIW6t(YJ^UB5|WWXef]]4&!w.Op9>tIX=J]..."
+[2025-12-20 07:16:48] Generated session token - "d008ef8634006282d48c3340d581fa4c"
+[2025-12-20 07:16:48] Generated security params - {"ts":1766215008,"nonce":"28aa757cad1a8976c6078c4413359f45","hash":"bbcf1a0c0582ecb358bcabf7e94cb02a80abff54","sig":"1fe5cca380ca3a8553fbbe98","token":"61aa3fb57c98545e","seq":674664,"ver":"v3.7.4"}
+[2025-12-20 07:16:48] Created session data - {"id":"T!}+R&fr.R]8rX6ZIW6t(YJ^UB5|WWXef]]4&!w.Op9>tIX=J]uYiekoaJv.:t!!EZOU^@I+7Hw47GGE#+oMg-BbzEEesaTA<=J%XdFf,pRaM<uGIKBE1Zs$9(p%q9?}YN#]n^dt.P35*#V)!y.7XBDb,=!n=OL9Hb7;","token":"d008ef8634006282d48c3340d581fa4c","identifier":"Camera Test 2","created_at":1766215008,"expires_at":1766215908,"security":{"ts":1766215008,"nonce":"28aa757cad1a8976c6078c4413359f45","hash":"bbcf1a0c0582ecb358bcabf7e94cb02a80abff54","sig":"1fe5cca380ca3a8553fbbe98","token":"61aa3fb57c98545e","seq":674664,"ver":"v3.7.4"},"status":"active","used":false}
+[2025-12-20 07:16:48] Generated verification URL - "token=d008ef8634006282d48c3340d581fa4c"
+[2025-12-20 07:16:48] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:16:48] Sessions file exists - true
+[2025-12-20 07:16:48] Sessions file writable - true
+[2025-12-20 07:16:48] Directory writable - true
+[2025-12-20 07:16:48] Existing file content length - 17531
+[2025-12-20 07:16:48] Loaded existing sessions count - 21
+[2025-12-20 07:16:48] Added session to array, total sessions - 22
+[2025-12-20 07:16:48] Attempting to save sessions.json
+[2025-12-20 07:16:48] file_put_contents result - 18431
+[2025-12-20 07:16:48] Successfully wrote sessions.json, bytes written - 18431
+[2025-12-20 07:16:48] Verification: read back file, length - 18431
+[2025-12-20 07:16:48] Verification: JSON decode result - "success"
+[2025-12-20 07:16:48] Session verification successful
+[2025-12-20 07:16:48] Sending success response
+[2025-12-20 07:17:28] === SESSION CREATION STARTED ===
+[2025-12-20 07:17:28] Request method - "POST"
+[2025-12-20 07:17:28] Raw input - "{\"identifier\":\"2\"}"
+[2025-12-20 07:17:28] Decoded input - {"identifier":"2"}
+[2025-12-20 07:17:28] Identifier after trim - "2"
+[2025-12-20 07:17:28] Generated verification ID - "*3jY;mt<OS|kE?y*Jz;LGRyHg,#ZHCG2*h2jpY5hfy}A_Si+q0..."
+[2025-12-20 07:17:28] Generated session token - "25e05e59ff9c51b70d9df2e8964cf298"
+[2025-12-20 07:17:28] Generated security params - {"ts":1766215048,"nonce":"831d29f8070dca8090628b92c7113aeb","hash":"04d03450bcb67460ab6f95333b8ca824f002046c","sig":"d8b485513f2d7bb2231cc090","token":"14752de28ffaff81","seq":917930,"ver":"v1.4.8"}
+[2025-12-20 07:17:28] Created session data - {"id":"*3jY;mt<OS|kE?y*Jz;LGRyHg,#ZHCG2*h2jpY5hfy}A_Si+q0Ik$9vtD^qBA&xW_WsV-Ju*?g72W;UDQS-E[2;+xP==*r#TkBZk5o*#2l;HCI2M;1a6(,v4KuydIU^E[YlPU.k?djy,-87?yr>[l+{U:V_@6hPYr=sg","token":"25e05e59ff9c51b70d9df2e8964cf298","identifier":"2","created_at":1766215048,"expires_at":1766215948,"security":{"ts":1766215048,"nonce":"831d29f8070dca8090628b92c7113aeb","hash":"04d03450bcb67460ab6f95333b8ca824f002046c","sig":"d8b485513f2d7bb2231cc090","token":"14752de28ffaff81","seq":917930,"ver":"v1.4.8"},"status":"active","used":false}
+[2025-12-20 07:17:28] Generated verification URL - "token=25e05e59ff9c51b70d9df2e8964cf298"
+[2025-12-20 07:17:28] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:17:28] Sessions file exists - true
+[2025-12-20 07:17:28] Sessions file writable - true
+[2025-12-20 07:17:28] Directory writable - true
+[2025-12-20 07:17:28] Existing file content length - 18431
+[2025-12-20 07:17:28] Loaded existing sessions count - 22
+[2025-12-20 07:17:28] Added session to array, total sessions - 23
+[2025-12-20 07:17:28] Attempting to save sessions.json
+[2025-12-20 07:17:28] file_put_contents result - 19319
+[2025-12-20 07:17:28] Successfully wrote sessions.json, bytes written - 19319
+[2025-12-20 07:17:28] Verification: read back file, length - 19319
+[2025-12-20 07:17:28] Verification: JSON decode result - "success"
+[2025-12-20 07:17:28] Session verification successful
+[2025-12-20 07:17:28] Sending success response
+[2025-12-20 07:19:27] === SESSION CREATION STARTED ===
+[2025-12-20 07:19:27] Request method - "POST"
+[2025-12-20 07:19:27] Raw input - "{\"identifier\":\"Real Processing Test\"}"
+[2025-12-20 07:19:27] Decoded input - {"identifier":"Real Processing Test"}
+[2025-12-20 07:19:27] Identifier after trim - "Real Processing Test"
+[2025-12-20 07:19:27] Generated verification ID - "rW%ttuglD.]e@kq,V9c-3[kf@?$1=ujO5cN<Nn0E7wnE$HU3.R..."
+[2025-12-20 07:19:27] Generated session token - "062f52f088b08a0827bf6f4d2cf85a18"
+[2025-12-20 07:19:27] Generated security params - {"ts":1766215167,"nonce":"c117addafde7070fbcc9ef1c20a8244f","hash":"26144b7746afae72555efc9b78c92a0e1ae18ccb","sig":"fa381005fc22f19130f66e14","token":"c07735540b294bd8","seq":400562,"ver":"v2.2.6"}
+[2025-12-20 07:19:27] Created session data - {"id":"rW%ttuglD.]e@kq,V9c-3[kf@?$1=ujO5cN<Nn0E7wnE$HU3.Ro^[6<x$N5_C&QU5v}Zq%o@-Z$,a-4miet2m:GxEAs*pTz*][&g;vx,Ue>bfiU5EJ]9q;GAn_x,2+rZvkp+N}3Ez1uLtlxsi1VVppM^sByFcrvd7T*$","token":"062f52f088b08a0827bf6f4d2cf85a18","identifier":"Real Processing Test","created_at":1766215167,"expires_at":1766216067,"security":{"ts":1766215167,"nonce":"c117addafde7070fbcc9ef1c20a8244f","hash":"26144b7746afae72555efc9b78c92a0e1ae18ccb","sig":"fa381005fc22f19130f66e14","token":"c07735540b294bd8","seq":400562,"ver":"v2.2.6"},"status":"active","used":false}
+[2025-12-20 07:19:27] Generated verification URL - "token=062f52f088b08a0827bf6f4d2cf85a18"
+[2025-12-20 07:19:27] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:19:27] Sessions file exists - true
+[2025-12-20 07:19:27] Sessions file writable - true
+[2025-12-20 07:19:27] Directory writable - true
+[2025-12-20 07:19:27] Existing file content length - 19349
+[2025-12-20 07:19:27] Loaded existing sessions count - 23
+[2025-12-20 07:19:27] Added session to array, total sessions - 24
+[2025-12-20 07:19:27] Attempting to save sessions.json
+[2025-12-20 07:19:27] file_put_contents result - 20256
+[2025-12-20 07:19:27] Successfully wrote sessions.json, bytes written - 20256
+[2025-12-20 07:19:27] Verification: read back file, length - 20256
+[2025-12-20 07:19:27] Verification: JSON decode result - "success"
+[2025-12-20 07:19:27] Session verification successful
+[2025-12-20 07:19:27] Sending success response
+[2025-12-20 07:19:28] === SESSION CREATION STARTED ===
+[2025-12-20 07:19:28] Request method - "POST"
+[2025-12-20 07:19:28] Raw input - "{\"identifier\":\"Real Processing Test\"}"
+[2025-12-20 07:19:28] Decoded input - {"identifier":"Real Processing Test"}
+[2025-12-20 07:19:28] Identifier after trim - "Real Processing Test"
+[2025-12-20 07:19:28] Generated verification ID - "4TVu(kDTtDyR.mABqbq$h[HfnTsiNhdEgT*t*IqB?k7KYV.IAY..."
+[2025-12-20 07:19:28] Generated session token - "21ccf142ee47e3c1e286538cd0f1f88d"
+[2025-12-20 07:19:28] Generated security params - {"ts":1766215168,"nonce":"712b2b692b6dd3195873ab21881d7eff","hash":"8d191d15624f307a13a0d0a64ac4b0e3c2a8276e","sig":"7a5a92f3e8aa7f5bac294a9a","token":"f3381a681bfeb43a","seq":781441,"ver":"v1.9.2"}
+[2025-12-20 07:19:28] Created session data - {"id":"4TVu(kDTtDyR.mABqbq$h[HfnTsiNhdEgT*t*IqB?k7KYV.IAYR?_ARPwpp#ff=DxBe#KlRH[V6q3o6)f5^nvtX#cD7_OGd4c,XstH[q3m76Ktv[oODBP*|dDMvKW5_IHVv,IHrr06o(d&6V0^}xsFjqenE>NV>]{C<k","token":"21ccf142ee47e3c1e286538cd0f1f88d","identifier":"Real Processing Test","created_at":1766215168,"expires_at":1766216068,"security":{"ts":1766215168,"nonce":"712b2b692b6dd3195873ab21881d7eff","hash":"8d191d15624f307a13a0d0a64ac4b0e3c2a8276e","sig":"7a5a92f3e8aa7f5bac294a9a","token":"f3381a681bfeb43a","seq":781441,"ver":"v1.9.2"},"status":"active","used":false}
+[2025-12-20 07:19:28] Generated verification URL - "token=21ccf142ee47e3c1e286538cd0f1f88d"
+[2025-12-20 07:19:28] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:19:28] Sessions file exists - true
+[2025-12-20 07:19:28] Sessions file writable - true
+[2025-12-20 07:19:28] Directory writable - true
+[2025-12-20 07:19:28] Existing file content length - 20256
+[2025-12-20 07:19:28] Loaded existing sessions count - 24
+[2025-12-20 07:19:28] Added session to array, total sessions - 25
+[2025-12-20 07:19:28] Attempting to save sessions.json
+[2025-12-20 07:19:28] file_put_contents result - 21163
+[2025-12-20 07:19:28] Successfully wrote sessions.json, bytes written - 21163
+[2025-12-20 07:19:28] Verification: read back file, length - 21163
+[2025-12-20 07:19:28] Verification: JSON decode result - "success"
+[2025-12-20 07:19:28] Session verification successful
+[2025-12-20 07:19:28] Sending success response
+[2025-12-20 07:22:07] === SESSION CREATION STARTED ===
+[2025-12-20 07:22:07] Request method - "POST"
+[2025-12-20 07:22:07] Raw input - "{\"identifier\":\"3\"}"
+[2025-12-20 07:22:07] Decoded input - {"identifier":"3"}
+[2025-12-20 07:22:07] Identifier after trim - "3"
+[2025-12-20 07:22:07] Generated verification ID - "7;J6=l{ALdM%!eWzRz7.NIDNgYsq{:u76}5R-3^kfwOyEgp@@4..."
+[2025-12-20 07:22:07] Generated session token - "09272e6ea75e31574b9f75e95854a266"
+[2025-12-20 07:22:07] Generated security params - {"ts":1766215327,"nonce":"3d47f2a22e596059f1886172623ba771","hash":"907803c522a3d84beb073f333c58b22fd6fd3788","sig":"76f7605b9b4b719cc3f520f4","token":"a0d3e380e4000348","seq":579863,"ver":"v9.3.5"}
+[2025-12-20 07:22:07] Created session data - {"id":"7;J6=l{ALdM%!eWzRz7.NIDNgYsq{:u76}5R-3^kfwOyEgp@@4VV@Grdasqg{%d<E0Gb^#cH4S>}]#wmD2?Hb5CQKo7:Osl;CuQoG5xig54k}lY:N<JYpR3tN+:#GF|Uxf*4mY}(wLy?QtNb7*tSti@-zSBO_Al$+4Jv","token":"09272e6ea75e31574b9f75e95854a266","identifier":"3","created_at":1766215327,"expires_at":1766216227,"security":{"ts":1766215327,"nonce":"3d47f2a22e596059f1886172623ba771","hash":"907803c522a3d84beb073f333c58b22fd6fd3788","sig":"76f7605b9b4b719cc3f520f4","token":"a0d3e380e4000348","seq":579863,"ver":"v9.3.5"},"status":"active","used":false}
+[2025-12-20 07:22:07] Generated verification URL - "token=09272e6ea75e31574b9f75e95854a266"
+[2025-12-20 07:22:07] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:22:07] Sessions file exists - true
+[2025-12-20 07:22:07] Sessions file writable - true
+[2025-12-20 07:22:07] Directory writable - true
+[2025-12-20 07:22:07] Existing file content length - 21163
+[2025-12-20 07:22:07] Loaded existing sessions count - 25
+[2025-12-20 07:22:07] Added session to array, total sessions - 26
+[2025-12-20 07:22:07] Attempting to save sessions.json
+[2025-12-20 07:22:07] file_put_contents result - 22051
+[2025-12-20 07:22:07] Successfully wrote sessions.json, bytes written - 22051
+[2025-12-20 07:22:07] Verification: read back file, length - 22051
+[2025-12-20 07:22:07] Verification: JSON decode result - "success"
+[2025-12-20 07:22:07] Session verification successful
+[2025-12-20 07:22:07] Sending success response
+[2025-12-20 07:23:10] === SESSION CREATION STARTED ===
+[2025-12-20 07:23:10] Request method - "POST"
+[2025-12-20 07:23:10] Raw input - "{\"identifier\":\"Fixed Image Test\"}"
+[2025-12-20 07:23:10] Decoded input - {"identifier":"Fixed Image Test"}
+[2025-12-20 07:23:10] Identifier after trim - "Fixed Image Test"
+[2025-12-20 07:23:10] Generated verification ID - "J3a0gdiZ,I6T*E(jR,g?p$cvfNl#lR=A$(<}KTfBTLaL$k>xU!..."
+[2025-12-20 07:23:10] Generated session token - "bd7e1d2359bea211d2d54d3899a70e41"
+[2025-12-20 07:23:10] Generated security params - {"ts":1766215390,"nonce":"be4a8ec5eb75c2bfd730c49ea37f5420","hash":"24ceaa8a8b50a1fe49155c35f81de53cdb044546","sig":"4611f0ae69743a3ee263372a","token":"c7a95b4fc8cb8c2f","seq":936082,"ver":"v7.1.4"}
+[2025-12-20 07:23:10] Created session data - {"id":"J3a0gdiZ,I6T*E(jR,g?p$cvfNl#lR=A$(<}KTfBTLaL$k>xU!^p:v)p{W<C_s?m,Oi[gOJ#LYMcsT>V+%wy{04Sc%dBab)k:|<Cz=r}L>,d2j_;F1pPYxTPp!g!|GdJJ}dAHz[@*PQ=B$miEZU(c);yR@cp>,c;s.em","token":"bd7e1d2359bea211d2d54d3899a70e41","identifier":"Fixed Image Test","created_at":1766215390,"expires_at":1766216290,"security":{"ts":1766215390,"nonce":"be4a8ec5eb75c2bfd730c49ea37f5420","hash":"24ceaa8a8b50a1fe49155c35f81de53cdb044546","sig":"4611f0ae69743a3ee263372a","token":"c7a95b4fc8cb8c2f","seq":936082,"ver":"v7.1.4"},"status":"active","used":false}
+[2025-12-20 07:23:10] Generated verification URL - "token=bd7e1d2359bea211d2d54d3899a70e41"
+[2025-12-20 07:23:10] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:23:10] Sessions file exists - true
+[2025-12-20 07:23:10] Sessions file writable - true
+[2025-12-20 07:23:10] Directory writable - true
+[2025-12-20 07:23:10] Existing file content length - 22051
+[2025-12-20 07:23:10] Loaded existing sessions count - 26
+[2025-12-20 07:23:10] Added session to array, total sessions - 27
+[2025-12-20 07:23:10] Attempting to save sessions.json
+[2025-12-20 07:23:10] file_put_contents result - 22954
+[2025-12-20 07:23:10] Successfully wrote sessions.json, bytes written - 22954
+[2025-12-20 07:23:10] Verification: read back file, length - 22954
+[2025-12-20 07:23:10] Verification: JSON decode result - "success"
+[2025-12-20 07:23:10] Session verification successful
+[2025-12-20 07:23:10] Sending success response
+[2025-12-20 07:25:04] === SESSION CREATION STARTED ===
+[2025-12-20 07:25:04] Request method - "POST"
+[2025-12-20 07:25:04] Raw input - "{\"identifier\":\"Permission Fix Test 3\"}"
+[2025-12-20 07:25:04] Decoded input - {"identifier":"Permission Fix Test 3"}
+[2025-12-20 07:25:04] Identifier after trim - "Permission Fix Test 3"
+[2025-12-20 07:25:04] Generated verification ID - "0w]avP*^xCbOQ*!oRx}zJcp]W<dmzU!yCey9Z7u[-ERC0NyiBC..."
+[2025-12-20 07:25:04] Generated session token - "5cc52edd0dd87eadad0ab8952f659f35"
+[2025-12-20 07:25:04] Generated security params - {"ts":1766215504,"nonce":"f9701d98ef4fab07633f6c002a499fe7","hash":"84589ace76d98aa9535f1027246e1e5e7b0312ea","sig":"dd315017b19691d2970c163c","token":"344f01a5b5d166cd","seq":723405,"ver":"v3.3.7"}
+[2025-12-20 07:25:04] Created session data - {"id":"0w]avP*^xCbOQ*!oRx}zJcp]W<dmzU!yCey9Z7u[-ERC0NyiBCee1HaJ.2[?QYDP>2NfBZ@^{YDi[d3:v(nUg%y{H{#;da@vlk7HhHzKFgp%&^HR9x|q1u&CIhD#0ZBLZR8_MCCG,tyLKe8bkKb9BDsbp>c5dJ.1p:0=","token":"5cc52edd0dd87eadad0ab8952f659f35","identifier":"Permission Fix Test 3","created_at":1766215504,"expires_at":1766216404,"security":{"ts":1766215504,"nonce":"f9701d98ef4fab07633f6c002a499fe7","hash":"84589ace76d98aa9535f1027246e1e5e7b0312ea","sig":"dd315017b19691d2970c163c","token":"344f01a5b5d166cd","seq":723405,"ver":"v3.3.7"},"status":"active","used":false}
+[2025-12-20 07:25:04] Generated verification URL - "token=5cc52edd0dd87eadad0ab8952f659f35"
+[2025-12-20 07:25:04] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:25:04] Sessions file exists - true
+[2025-12-20 07:25:04] Sessions file writable - true
+[2025-12-20 07:25:04] Directory writable - false
+[2025-12-20 07:25:04] Existing file content length - 22954
+[2025-12-20 07:25:04] Loaded existing sessions count - 27
+[2025-12-20 07:25:04] Added session to array, total sessions - 28
+[2025-12-20 07:25:04] Attempting to save sessions.json
+[2025-12-20 07:25:04] file_put_contents result - 23862
+[2025-12-20 07:25:04] Successfully wrote sessions.json, bytes written - 23862
+[2025-12-20 07:25:04] Verification: read back file, length - 23862
+[2025-12-20 07:25:04] Verification: JSON decode result - "success"
+[2025-12-20 07:25:04] Session verification successful
+[2025-12-20 07:25:04] Sending success response
+[2025-12-20 07:25:06] === SESSION CREATION STARTED ===
+[2025-12-20 07:25:06] Request method - "POST"
+[2025-12-20 07:25:06] Raw input - "{\"identifier\":\"Image Processing Test\"}"
+[2025-12-20 07:25:06] Decoded input - {"identifier":"Image Processing Test"}
+[2025-12-20 07:25:06] Identifier after trim - "Image Processing Test"
+[2025-12-20 07:25:06] Generated verification ID - "G>]%82es}9+B9{p4ZkPWIYDbf+A-VIfpxTw>vI!-[r$)#0Z+=;..."
+[2025-12-20 07:25:06] Generated session token - "e58cccc1060a497cc92eb4b3576c34e2"
+[2025-12-20 07:25:06] Generated security params - {"ts":1766215506,"nonce":"8985319d33dec0b0230bef49cfd12f38","hash":"deb1fd4da9161621f2d102046f27151dddd8affc","sig":"c5bfa51cc6c30a6b26d7e072","token":"e57c07db8af51068","seq":375739,"ver":"v4.0.5"}
+[2025-12-20 07:25:06] Created session data - {"id":"G>]%82es}9+B9{p4ZkPWIYDbf+A-VIfpxTw>vI!-[r$)#0Z+=;L#UH||YD;jj_1W?0px!wB|m=t(,VF5co7&6]&NQDG!,6ES?nFHNIUe@w0n^BGQ_qBB0-;2Xp[Mt48T##MKEUzIQPn+HADvK**c4m>TBMi$BESn>G:6","token":"e58cccc1060a497cc92eb4b3576c34e2","identifier":"Image Processing Test","created_at":1766215506,"expires_at":1766216406,"security":{"ts":1766215506,"nonce":"8985319d33dec0b0230bef49cfd12f38","hash":"deb1fd4da9161621f2d102046f27151dddd8affc","sig":"c5bfa51cc6c30a6b26d7e072","token":"e57c07db8af51068","seq":375739,"ver":"v4.0.5"},"status":"active","used":false}
+[2025-12-20 07:25:06] Generated verification URL - "token=e58cccc1060a497cc92eb4b3576c34e2"
+[2025-12-20 07:25:06] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:25:06] Sessions file exists - true
+[2025-12-20 07:25:06] Sessions file writable - true
+[2025-12-20 07:25:06] Directory writable - false
+[2025-12-20 07:25:06] Existing file content length - 23862
+[2025-12-20 07:25:06] Loaded existing sessions count - 28
+[2025-12-20 07:25:06] Added session to array, total sessions - 29
+[2025-12-20 07:25:06] Attempting to save sessions.json
+[2025-12-20 07:25:06] file_put_contents result - 24770
+[2025-12-20 07:25:06] Successfully wrote sessions.json, bytes written - 24770
+[2025-12-20 07:25:06] Verification: read back file, length - 24770
+[2025-12-20 07:25:06] Verification: JSON decode result - "success"
+[2025-12-20 07:25:06] Session verification successful
+[2025-12-20 07:25:06] Sending success response
+[2025-12-20 07:25:07] === SESSION CREATION STARTED ===
+[2025-12-20 07:25:07] Request method - "POST"
+[2025-12-20 07:25:07] Raw input - "{\"identifier\":\"Image Processing Test\"}"
+[2025-12-20 07:25:07] Decoded input - {"identifier":"Image Processing Test"}
+[2025-12-20 07:25:07] Identifier after trim - "Image Processing Test"
+[2025-12-20 07:25:07] Generated verification ID - "B,Yr$jV.#dT?XBD4>B&FrLl:Io6W9K@^{_u4HeQN7CYlq:]b,b..."
+[2025-12-20 07:25:07] Generated session token - "ca8dd2a5014333f36ee3bc3c822d9b60"
+[2025-12-20 07:25:07] Generated security params - {"ts":1766215507,"nonce":"fd0eb35fdd49925999eaa95034a94eb8","hash":"419fbfa97f0c69e4f9c7673750250b49ae51212e","sig":"755d9ffffdca671c55b2c784","token":"b273fde8e69be86f","seq":506999,"ver":"v8.4.1"}
+[2025-12-20 07:25:07] Created session data - {"id":"B,Yr$jV.#dT?XBD4>B&FrLl:Io6W9K@^{_u4HeQN7CYlq:]b,bwmj5wyqpHJSREdFONm]eUBEt2Y-M.&!([[V]_79n^|NiEgcbkgcVDbl]=LfyyNh]-aw*y-kRrFBxIfIaRrRkF}xaoR1QVT%FJ<?42hxTCZ4K7)5^8J","token":"ca8dd2a5014333f36ee3bc3c822d9b60","identifier":"Image Processing Test","created_at":1766215507,"expires_at":1766216407,"security":{"ts":1766215507,"nonce":"fd0eb35fdd49925999eaa95034a94eb8","hash":"419fbfa97f0c69e4f9c7673750250b49ae51212e","sig":"755d9ffffdca671c55b2c784","token":"b273fde8e69be86f","seq":506999,"ver":"v8.4.1"},"status":"active","used":false}
+[2025-12-20 07:25:07] Generated verification URL - "token=ca8dd2a5014333f36ee3bc3c822d9b60"
+[2025-12-20 07:25:07] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:25:07] Sessions file exists - true
+[2025-12-20 07:25:07] Sessions file writable - true
+[2025-12-20 07:25:07] Directory writable - false
+[2025-12-20 07:25:07] Existing file content length - 24770
+[2025-12-20 07:25:07] Loaded existing sessions count - 29
+[2025-12-20 07:25:07] Added session to array, total sessions - 30
+[2025-12-20 07:25:07] Attempting to save sessions.json
+[2025-12-20 07:25:07] file_put_contents result - 25678
+[2025-12-20 07:25:07] Successfully wrote sessions.json, bytes written - 25678
+[2025-12-20 07:25:07] Verification: read back file, length - 25678
+[2025-12-20 07:25:07] Verification: JSON decode result - "success"
+[2025-12-20 07:25:07] Session verification successful
+[2025-12-20 07:25:07] Sending success response
+[2025-12-20 07:26:59] === SESSION CREATION STARTED ===
+[2025-12-20 07:26:59] Request method - "POST"
+[2025-12-20 07:26:59] Raw input - "{\"identifier\":\"4\"}"
+[2025-12-20 07:26:59] Decoded input - {"identifier":"4"}
+[2025-12-20 07:26:59] Identifier after trim - "4"
+[2025-12-20 07:26:59] Generated verification ID - "p9|+,yelwR_hzxKF9A+dO6$-O{gZ)|wuqrv3cS]&2ut|Mbq@VW..."
+[2025-12-20 07:26:59] Generated session token - "a97b03928ccab632086518a3001604db"
+[2025-12-20 07:26:59] Generated security params - {"ts":1766215619,"nonce":"791471ad63f19ce9a8ab5b38729e90db","hash":"be80240cbc58988ebaf86ed579f87f4098a9ba95","sig":"d190e0c5d724c6d1c0ebc504","token":"616a9864c4d95203","seq":898096,"ver":"v9.2.9"}
+[2025-12-20 07:26:59] Created session data - {"id":"p9|+,yelwR_hzxKF9A+dO6$-O{gZ)|wuqrv3cS]&2ut|Mbq@VW]}yv}WFNfI6o?*};BjpIz&;t9-o^Vz+x^L@1DdB!HmAk|CaS>}kryFPD*#dIGg#fugG.&99c1%*2]LR?70MJM4wr4R]k=T5dbr,5QvCi+}$we6YN=N","token":"a97b03928ccab632086518a3001604db","identifier":"4","created_at":1766215619,"expires_at":1766216519,"security":{"ts":1766215619,"nonce":"791471ad63f19ce9a8ab5b38729e90db","hash":"be80240cbc58988ebaf86ed579f87f4098a9ba95","sig":"d190e0c5d724c6d1c0ebc504","token":"616a9864c4d95203","seq":898096,"ver":"v9.2.9"},"status":"active","used":false}
+[2025-12-20 07:26:59] Generated verification URL - "token=a97b03928ccab632086518a3001604db"
+[2025-12-20 07:26:59] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:26:59] Sessions file exists - true
+[2025-12-20 07:26:59] Sessions file writable - true
+[2025-12-20 07:26:59] Directory writable - false
+[2025-12-20 07:26:59] Existing file content length - 25708
+[2025-12-20 07:26:59] Loaded existing sessions count - 30
+[2025-12-20 07:26:59] Added session to array, total sessions - 31
+[2025-12-20 07:26:59] Attempting to save sessions.json
+[2025-12-20 07:26:59] file_put_contents result - 26596
+[2025-12-20 07:26:59] Successfully wrote sessions.json, bytes written - 26596
+[2025-12-20 07:26:59] Verification: read back file, length - 26596
+[2025-12-20 07:26:59] Verification: JSON decode result - "success"
+[2025-12-20 07:26:59] Session verification successful
+[2025-12-20 07:26:59] Sending success response
+[2025-12-20 07:28:50] === SESSION CREATION STARTED ===
+[2025-12-20 07:28:50] Request method - "POST"
+[2025-12-20 07:28:50] Raw input - "{\"identifier\":\"36\"}"
+[2025-12-20 07:28:50] Decoded input - {"identifier":"36"}
+[2025-12-20 07:28:50] Identifier after trim - "36"
+[2025-12-20 07:28:50] Generated verification ID - "lBt9}KeS*bdT{dyo7UAW^UV}mQrgWhQn*V,[6yD,B-H!!Gneuc..."
+[2025-12-20 07:28:50] Generated session token - "3a7301dbd04de2e8e3e553d00a81bb28"
+[2025-12-20 07:28:50] Generated security params - {"ts":1766215730,"nonce":"66548da6e004e778f2b15434e5856b0b","hash":"47dd59e8c94d4dfa8dde3ccef3bccf64246db598","sig":"a9b58a7bbcf380896bd2e1b4","token":"63a6077ab8d9df2d","seq":986448,"ver":"v4.2.8"}
+[2025-12-20 07:28:50] Created session data - {"id":"lBt9}KeS*bdT{dyo7UAW^UV}mQrgWhQn*V,[6yD,B-H!!Gneuc(7fv-y{UJ}}8w6U98MRA_A)B_nc=95X?0jiPh6tE*|JSy6IMhew6V?:{o-D=aX]NP.3=B&Ws43#DKi7U]}g2?qv:)4G{wCZlDE;b4xf170R;-9Rw+2","token":"3a7301dbd04de2e8e3e553d00a81bb28","identifier":"36","created_at":1766215730,"expires_at":1766216630,"security":{"ts":1766215730,"nonce":"66548da6e004e778f2b15434e5856b0b","hash":"47dd59e8c94d4dfa8dde3ccef3bccf64246db598","sig":"a9b58a7bbcf380896bd2e1b4","token":"63a6077ab8d9df2d","seq":986448,"ver":"v4.2.8"},"status":"active","used":false}
+[2025-12-20 07:28:50] Generated verification URL - "token=3a7301dbd04de2e8e3e553d00a81bb28"
+[2025-12-20 07:28:50] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:28:50] Sessions file exists - true
+[2025-12-20 07:28:50] Sessions file writable - true
+[2025-12-20 07:28:50] Directory writable - false
+[2025-12-20 07:28:50] Existing file content length - 26626
+[2025-12-20 07:28:50] Loaded existing sessions count - 31
+[2025-12-20 07:28:50] Added session to array, total sessions - 32
+[2025-12-20 07:28:50] Attempting to save sessions.json
+[2025-12-20 07:28:50] file_put_contents result - 27515
+[2025-12-20 07:28:50] Successfully wrote sessions.json, bytes written - 27515
+[2025-12-20 07:28:50] Verification: read back file, length - 27515
+[2025-12-20 07:28:50] Verification: JSON decode result - "success"
+[2025-12-20 07:28:50] Session verification successful
+[2025-12-20 07:28:50] Sending success response
+[2025-12-20 07:33:38] === SESSION CREATION STARTED ===
+[2025-12-20 07:33:38] Request method - "POST"
+[2025-12-20 07:33:38] Raw input - "{\"identifier\":\"57234809\"}"
+[2025-12-20 07:33:38] Decoded input - {"identifier":"57234809"}
+[2025-12-20 07:33:38] Identifier after trim - "57234809"
+[2025-12-20 07:33:38] Generated verification ID - "NHw&(1MQhY^9s%t7!C&%hXWt*0F4842hxO[ilmS.A^B6?MONBv..."
+[2025-12-20 07:33:38] Generated session token - "4086d2dd65eca0c9fd0a7d7a75570b7d"
+[2025-12-20 07:33:38] Generated security params - {"ts":1766216018,"nonce":"d97e3e20ac0cd3692d006c8672c9414f","hash":"2384c6ac0bb98bb9eb3fc24d5f7818f4ac1447ec","sig":"c7074e460dd9d8b9b0e55935","token":"4a38d6be4eb7b81b","seq":689555,"ver":"v9.7.2"}
+[2025-12-20 07:33:38] Created session data - {"id":"NHw&(1MQhY^9s%t7!C&%hXWt*0F4842hxO[ilmS.A^B6?MONBv%keFA23>L&>oEkkIe_--2IWerRbnDfn2193WVS@i7HWR3h3)^Qd9op[v{G<vwScAMYQ(^l?qzjz!<Q@m3a3FOHNIJv5bp<;Kw7(3>)}^a,>4A*lgLB","token":"4086d2dd65eca0c9fd0a7d7a75570b7d","identifier":"57234809","created_at":1766216018,"expires_at":1766216918,"security":{"ts":1766216018,"nonce":"d97e3e20ac0cd3692d006c8672c9414f","hash":"2384c6ac0bb98bb9eb3fc24d5f7818f4ac1447ec","sig":"c7074e460dd9d8b9b0e55935","token":"4a38d6be4eb7b81b","seq":689555,"ver":"v9.7.2"},"status":"active","used":false}
+[2025-12-20 07:33:38] Generated verification URL - "token=4086d2dd65eca0c9fd0a7d7a75570b7d"
+[2025-12-20 07:33:38] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:33:38] Sessions file exists - true
+[2025-12-20 07:33:38] Sessions file writable - true
+[2025-12-20 07:33:38] Directory writable - false
+[2025-12-20 07:33:38] Existing file content length - 27545
+[2025-12-20 07:33:38] Loaded existing sessions count - 32
+[2025-12-20 07:33:38] Added session to array, total sessions - 33
+[2025-12-20 07:33:38] Attempting to save sessions.json
+[2025-12-20 07:33:38] file_put_contents result - 28440
+[2025-12-20 07:33:38] Successfully wrote sessions.json, bytes written - 28440
+[2025-12-20 07:33:38] Verification: read back file, length - 28440
+[2025-12-20 07:33:38] Verification: JSON decode result - "success"
+[2025-12-20 07:33:38] Session verification successful
+[2025-12-20 07:33:38] Sending success response
+[2025-12-20 07:39:49] === SESSION CREATION STARTED ===
+[2025-12-20 07:39:49] Request method - "POST"
+[2025-12-20 07:39:49] Raw input - "{\"identifier\":\"547y\"}"
+[2025-12-20 07:39:49] Decoded input - {"identifier":"547y"}
+[2025-12-20 07:39:49] Identifier after trim - "547y"
+[2025-12-20 07:39:49] Generated verification ID - "@Z-9wB|i%D*Rs0Z@+{WnLB;tJDeQfiB{k)D)44iSYJ|vzK)mdZ..."
+[2025-12-20 07:39:49] Generated session token - "6987b9c60535fa8170db5527550979ff"
+[2025-12-20 07:39:49] Generated security params - {"ts":1766216389,"nonce":"9765916fd85d4cf0bfdaeaf69c4f8d16","hash":"00308a8e904ecf8341eeeaaf2866fc8cbf95f3c3","sig":"893e4406696ea04f455ee48f","token":"ba2387936b99c8f1","seq":772760,"ver":"v3.8.1"}
+[2025-12-20 07:39:49] Created session data - {"id":"@Z-9wB|i%D*Rs0Z@+{WnLB;tJDeQfiB{k)D)44iSYJ|vzK)mdZGJ)zWh3g3Jvy%ay}Y:s|@8RRrs:0k<71De0*c{7}}!>vN.Uz?<gk]uHiul{T,L}oVrF?Ni%C=xkP2)so56GXY-KLqznMOB=nV_YQclBJ7oWZb_AN@>","token":"6987b9c60535fa8170db5527550979ff","identifier":"547y","created_at":1766216389,"expires_at":1766217289,"security":{"ts":1766216389,"nonce":"9765916fd85d4cf0bfdaeaf69c4f8d16","hash":"00308a8e904ecf8341eeeaaf2866fc8cbf95f3c3","sig":"893e4406696ea04f455ee48f","token":"ba2387936b99c8f1","seq":772760,"ver":"v3.8.1"},"status":"active","used":false}
+[2025-12-20 07:39:49] Generated verification URL - "token=6987b9c60535fa8170db5527550979ff"
+[2025-12-20 07:39:49] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 07:39:49] Sessions file exists - true
+[2025-12-20 07:39:49] Sessions file writable - true
+[2025-12-20 07:39:49] Directory writable - false
+[2025-12-20 07:39:49] Existing file content length - 28470
+[2025-12-20 07:39:49] Loaded existing sessions count - 33
+[2025-12-20 07:39:49] Added session to array, total sessions - 34
+[2025-12-20 07:39:49] Attempting to save sessions.json
+[2025-12-20 07:39:49] file_put_contents result - 29361
+[2025-12-20 07:39:49] Successfully wrote sessions.json, bytes written - 29361
+[2025-12-20 07:39:49] Verification: read back file, length - 29361
+[2025-12-20 07:39:49] Verification: JSON decode result - "success"
+[2025-12-20 07:39:49] Session verification successful
+[2025-12-20 07:39:49] Sending success response
+[2025-12-20 23:12:25] === SESSION CREATION STARTED ===
+[2025-12-20 23:12:25] Request method - "POST"
+[2025-12-20 23:12:25] Raw input - "{\"identifier\":\"Irj\"}"
+[2025-12-20 23:12:25] Decoded input - {"identifier":"Irj"}
+[2025-12-20 23:12:25] Identifier after trim - "Irj"
+[2025-12-20 23:12:25] Generated verification ID - "[Wpr5OdH.I5Ua9ZMO9BTfE{xwJRNC%>eoqIKE$q,zoLxTP<3?B..."
+[2025-12-20 23:12:25] Generated session token - "feeb8d2b39f643fbd27f4ebbe05b3fd5"
+[2025-12-20 23:12:25] Generated security params - {"ts":1766272345,"nonce":"260bfd40b45488ede8047b6a477cfc3e","hash":"a420e08e13d0e0670091707c327e4a8470a4c14f","sig":"325b71a514fa97eb7600d8c2","token":"bc85672c383edfc7","seq":386525,"ver":"v9.5.5"}
+[2025-12-20 23:12:25] Created session data - {"id":"[Wpr5OdH.I5Ua9ZMO9BTfE{xwJRNC%>eoqIKE$q,zoLxTP<3?Bzcm)>+v<Om#[l{eMl!}-(@HOysf)NTd&W4Hqt,Wh-U4|GQjJC{@Da]Py^Mfn,w<6J{5yh]ypukI61UM0.{?jB^@E9>=yV&oK-gS%({kFLzEFo_#kIp","token":"feeb8d2b39f643fbd27f4ebbe05b3fd5","identifier":"Irj","created_at":1766272345,"expires_at":1766273245,"security":{"ts":1766272345,"nonce":"260bfd40b45488ede8047b6a477cfc3e","hash":"a420e08e13d0e0670091707c327e4a8470a4c14f","sig":"325b71a514fa97eb7600d8c2","token":"bc85672c383edfc7","seq":386525,"ver":"v9.5.5"},"status":"active","used":false}
+[2025-12-20 23:12:25] Generated verification URL - "token=feeb8d2b39f643fbd27f4ebbe05b3fd5"
+[2025-12-20 23:12:25] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 23:12:25] Sessions file exists - true
+[2025-12-20 23:12:25] Sessions file writable - true
+[2025-12-20 23:12:25] Directory writable - false
+[2025-12-20 23:12:25] Existing file content length - 29391
+[2025-12-20 23:12:25] Loaded existing sessions count - 34
+[2025-12-20 23:12:25] Added session to array, total sessions - 35
+[2025-12-20 23:12:25] Attempting to save sessions.json
+[2025-12-20 23:12:25] file_put_contents result - 30281
+[2025-12-20 23:12:25] Successfully wrote sessions.json, bytes written - 30281
+[2025-12-20 23:12:25] Verification: read back file, length - 30281
+[2025-12-20 23:12:25] Verification: JSON decode result - "success"
+[2025-12-20 23:12:25] Session verification successful
+[2025-12-20 23:12:25] Sending success response
+[2025-12-20 23:15:23] === SESSION CREATION STARTED ===
+[2025-12-20 23:15:23] Request method - "POST"
+[2025-12-20 23:15:23] Raw input - "{\"identifier\":\"Jensbu\"}"
+[2025-12-20 23:15:23] Decoded input - {"identifier":"Jensbu"}
+[2025-12-20 23:15:23] Identifier after trim - "Jensbu"
+[2025-12-20 23:15:23] Generated verification ID - "$TL2co0RiofatBVeN:+)qfA1vR5Yxk2,sTQ|Q|t;71#j2x&@C,..."
+[2025-12-20 23:15:23] Generated session token - "b62de911d5209b998bc1a23b8940ff2b"
+[2025-12-20 23:15:23] Generated security params - {"ts":1766272523,"nonce":"346d9b2568461220206ca53e7221d126","hash":"019277f9e8af5758dfe14991efff6940d3225de5","sig":"f768062573b6c632ed2343e8","token":"61927943d7a58dd0","seq":384301,"ver":"v8.2.0"}
+[2025-12-20 23:15:23] Created session data - {"id":"$TL2co0RiofatBVeN:+)qfA1vR5Yxk2,sTQ|Q|t;71#j2x&@C,}d_n<Z***7oJ]+Nvu[rfzjWMyQ{GAgw7[Q%Jz|xRxYq:T)CUBxpc&F;Z:;m0LTAD(PKNQWy5yfF;kHN)vyt|xYfa{WN+7^UF#M)3#@,I>ujn@u|2OH","token":"b62de911d5209b998bc1a23b8940ff2b","identifier":"Jensbu","created_at":1766272523,"expires_at":1766273423,"security":{"ts":1766272523,"nonce":"346d9b2568461220206ca53e7221d126","hash":"019277f9e8af5758dfe14991efff6940d3225de5","sig":"f768062573b6c632ed2343e8","token":"61927943d7a58dd0","seq":384301,"ver":"v8.2.0"},"status":"active","used":false}
+[2025-12-20 23:15:23] Generated verification URL - "token=b62de911d5209b998bc1a23b8940ff2b"
+[2025-12-20 23:15:23] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 23:15:23] Sessions file exists - true
+[2025-12-20 23:15:23] Sessions file writable - true
+[2025-12-20 23:15:23] Directory writable - false
+[2025-12-20 23:15:23] Existing file content length - 30311
+[2025-12-20 23:15:23] Loaded existing sessions count - 35
+[2025-12-20 23:15:23] Added session to array, total sessions - 36
+[2025-12-20 23:15:23] Attempting to save sessions.json
+[2025-12-20 23:15:23] file_put_contents result - 31204
+[2025-12-20 23:15:23] Successfully wrote sessions.json, bytes written - 31204
+[2025-12-20 23:15:23] Verification: read back file, length - 31204
+[2025-12-20 23:15:23] Verification: JSON decode result - "success"
+[2025-12-20 23:15:23] Session verification successful
+[2025-12-20 23:15:23] Sending success response
+[2025-12-20 23:17:28] === SESSION CREATION STARTED ===
+[2025-12-20 23:17:28] Request method - "POST"
+[2025-12-20 23:17:28] Raw input - "{\"identifier\":\"Mom\"}"
+[2025-12-20 23:17:28] Decoded input - {"identifier":"Mom"}
+[2025-12-20 23:17:28] Identifier after trim - "Mom"
+[2025-12-20 23:17:28] Generated verification ID - "mp=722ATpgI?a*yBO)BZ)wWB0F9^ea0pctBu5;t,!0*F3}^U%$..."
+[2025-12-20 23:17:28] Generated session token - "22d6d7ddb5ced609c14c7647a0308757"
+[2025-12-20 23:17:28] Generated security params - {"ts":1766272648,"nonce":"5c2c36bbef774e04b76161c5d6ea64f7","hash":"843e0a66bfe6ea6bbf25abeab1ee2232fabcd78e","sig":"633060040854cb1e6127766f","token":"d6eccb3c35a08ca8","seq":669102,"ver":"v2.6.1"}
+[2025-12-20 23:17:28] Created session data - {"id":"mp=722ATpgI?a*yBO)BZ)wWB0F9^ea0pctBu5;t,!0*F3}^U%$c+R,!j8X9uVYppjJt-Hte-F)ESi:>h}DB:K=,Tt|!zor||*n=jb-l,W=)lv2p(et)s(70TVR2Wgt(Y5-g${to9$.Q6@;N]t3|gL+wd0>CcmufuwH++","token":"22d6d7ddb5ced609c14c7647a0308757","identifier":"Mom","created_at":1766272648,"expires_at":1766273548,"security":{"ts":1766272648,"nonce":"5c2c36bbef774e04b76161c5d6ea64f7","hash":"843e0a66bfe6ea6bbf25abeab1ee2232fabcd78e","sig":"633060040854cb1e6127766f","token":"d6eccb3c35a08ca8","seq":669102,"ver":"v2.6.1"},"status":"active","used":false}
+[2025-12-20 23:17:28] Generated verification URL - "token=22d6d7ddb5ced609c14c7647a0308757"
+[2025-12-20 23:17:28] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 23:17:28] Sessions file exists - true
+[2025-12-20 23:17:28] Sessions file writable - true
+[2025-12-20 23:17:28] Directory writable - false
+[2025-12-20 23:17:28] Existing file content length - 31234
+[2025-12-20 23:17:28] Loaded existing sessions count - 36
+[2025-12-20 23:17:28] Added session to array, total sessions - 37
+[2025-12-20 23:17:28] Attempting to save sessions.json
+[2025-12-20 23:17:28] file_put_contents result - 32124
+[2025-12-20 23:17:28] Successfully wrote sessions.json, bytes written - 32124
+[2025-12-20 23:17:28] Verification: read back file, length - 32124
+[2025-12-20 23:17:28] Verification: JSON decode result - "success"
+[2025-12-20 23:17:28] Session verification successful
+[2025-12-20 23:17:28] Sending success response
+[2025-12-20 23:18:38] === SESSION CREATION STARTED ===
+[2025-12-20 23:18:38] Request method - "POST"
+[2025-12-20 23:18:38] Raw input - "{\"identifier\":\"Jeneisubw\"}"
+[2025-12-20 23:18:38] Decoded input - {"identifier":"Jeneisubw"}
+[2025-12-20 23:18:38] Identifier after trim - "Jeneisubw"
+[2025-12-20 23:18:38] Generated verification ID - "]ZPrALizH[.(A,s.ti:Q2G,H0GKB!d*.D%-&D4|$4@(>b=+N-f..."
+[2025-12-20 23:18:38] Generated session token - "f9386bacdd41d3575ca5bf47b8732e21"
+[2025-12-20 23:18:38] Generated security params - {"ts":1766272718,"nonce":"4339b13d32e66cc8624cf8eb8b126f86","hash":"ae23de04093ce6159097ac0fda7fa09efb86daee","sig":"cc8dd8e1fbafb0ad20e0fbe8","token":"65a3ed2c4163d087","seq":790714,"ver":"v4.3.6"}
+[2025-12-20 23:18:38] Created session data - {"id":"]ZPrALizH[.(A,s.ti:Q2G,H0GKB!d*.D%-&D4|$4@(>b=+N-flhi?I$&Y+a+O)4I:b.KP8d:dbSSSt<5=,uI6}4g20N+g8z4K0wPhn,.9KQ6sA>$g9+@W<HvAeTK()[q8(U8KE0{SBCRh%6Gpzb$8GZ[B;l.{F01<V*","token":"f9386bacdd41d3575ca5bf47b8732e21","identifier":"Jeneisubw","created_at":1766272718,"expires_at":1766273618,"security":{"ts":1766272718,"nonce":"4339b13d32e66cc8624cf8eb8b126f86","hash":"ae23de04093ce6159097ac0fda7fa09efb86daee","sig":"cc8dd8e1fbafb0ad20e0fbe8","token":"65a3ed2c4163d087","seq":790714,"ver":"v4.3.6"},"status":"active","used":false}
+[2025-12-20 23:18:38] Generated verification URL - "token=f9386bacdd41d3575ca5bf47b8732e21"
+[2025-12-20 23:18:38] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-20 23:18:38] Sessions file exists - true
+[2025-12-20 23:18:38] Sessions file writable - true
+[2025-12-20 23:18:38] Directory writable - false
+[2025-12-20 23:18:38] Existing file content length - 32154
+[2025-12-20 23:18:38] Loaded existing sessions count - 37
+[2025-12-20 23:18:38] Added session to array, total sessions - 38
+[2025-12-20 23:18:38] Attempting to save sessions.json
+[2025-12-20 23:18:38] file_put_contents result - 33050
+[2025-12-20 23:18:38] Successfully wrote sessions.json, bytes written - 33050
+[2025-12-20 23:18:38] Verification: read back file, length - 33050
+[2025-12-20 23:18:38] Verification: JSON decode result - "success"
+[2025-12-20 23:18:38] Session verification successful
+[2025-12-20 23:18:38] Sending success response
+[2025-12-21 00:35:25] === SESSION CREATION STARTED ===
+[2025-12-21 00:35:25] Request method - "POST"
+[2025-12-21 00:35:25] Raw input - "{\"identifier\":\"Henrheuwnevr\"}"
+[2025-12-21 00:35:25] Decoded input - {"identifier":"Henrheuwnevr"}
+[2025-12-21 00:35:25] Identifier after trim - "Henrheuwnevr"
+[2025-12-21 00:35:25] Generated verification ID - "dnOVC5jg8IGak*m&msOJc2LMsm<d$NMPlVA(ZtV]SXWW2lLt(4..."
+[2025-12-21 00:35:25] Generated session token - "0122a1ba8a12b5bf5df8b27c7b440093"
+[2025-12-21 00:35:25] Generated security params - {"ts":1766277325,"nonce":"3b6f9c69fb3f814853094c89b0014a95","hash":"958a52380ce3dd1f26a47b65776ccfbdcc58e954","sig":"9938f20655229fcaad2f26ff","token":"9ddcd20c526bae56","seq":543764,"ver":"v6.2.2"}
+[2025-12-21 00:35:25] Created session data - {"id":"dnOVC5jg8IGak*m&msOJc2LMsm<d$NMPlVA(ZtV]SXWW2lLt(4F6rmZK%@8W}[TfcY#;q@=1d#T35k0@f}q%a1,E]X?]RQELJ:+)w=g)oL!q9oE5v=8a%sq5P>q&Qq6trOf>>SR!8oODR:h+DKDld:CyHI>pVONT$>l9","token":"0122a1ba8a12b5bf5df8b27c7b440093","identifier":"Henrheuwnevr","created_at":1766277325,"expires_at":1766278225,"security":{"ts":1766277325,"nonce":"3b6f9c69fb3f814853094c89b0014a95","hash":"958a52380ce3dd1f26a47b65776ccfbdcc58e954","sig":"9938f20655229fcaad2f26ff","token":"9ddcd20c526bae56","seq":543764,"ver":"v6.2.2"},"status":"active","used":false}
+[2025-12-21 00:35:25] Generated verification URL - "token=0122a1ba8a12b5bf5df8b27c7b440093"
+[2025-12-21 00:35:25] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-21 00:35:25] Sessions file exists - true
+[2025-12-21 00:35:25] Sessions file writable - true
+[2025-12-21 00:35:25] Directory writable - false
+[2025-12-21 00:35:26] Existing file content length - 33080
+[2025-12-21 00:35:26] Loaded existing sessions count - 38
+[2025-12-21 00:35:26] Added session to array, total sessions - 39
+[2025-12-21 00:35:26] Attempting to save sessions.json
+[2025-12-21 00:35:26] file_put_contents result - 33979
+[2025-12-21 00:35:26] Successfully wrote sessions.json, bytes written - 33979
+[2025-12-21 00:35:26] Verification: read back file, length - 33979
+[2025-12-21 00:35:26] Verification: JSON decode result - "success"
+[2025-12-21 00:35:26] Session verification successful
+[2025-12-21 00:35:26] Sending success response
+[2025-12-21 00:37:30] === SESSION CREATION STARTED ===
+[2025-12-21 00:37:30] Request method - "POST"
+[2025-12-21 00:37:30] Raw input - "{\"identifier\":\"Ienwvrlac\"}"
+[2025-12-21 00:37:30] Decoded input - {"identifier":"Ienwvrlac"}
+[2025-12-21 00:37:30] Identifier after trim - "Ienwvrlac"
+[2025-12-21 00:37:30] Generated verification ID - "SNT$2wMjiZig(zu<hL=^A540CjWD|dhk3?Lv].cr@>=uY_.4nI..."
+[2025-12-21 00:37:30] Generated session token - "628130e384e3d9c354092d1ac4cc8f23"
+[2025-12-21 00:37:30] Generated security params - {"ts":1766277450,"nonce":"2eb5339dc7542a62985ffe9c1a1eac49","hash":"8c82a2ecaf6eb64a231b45766838f82ea1c1cf66","sig":"727a0bbfbbe4a3d6603dbf51","token":"799e8749816739ea","seq":358758,"ver":"v2.2.8"}
+[2025-12-21 00:37:30] Created session data - {"id":"SNT$2wMjiZig(zu<hL=^A540CjWD|dhk3?Lv].cr@>=uY_.4nI$#V8Z:$?9.U]Nkg-?=&8y,#uRTSJujzD1EzzqXn[q,H0+2Zk8OB+Ib7ClGls,Qo!p0g{7Y_3P=7IVivhUSK|]@kk:A.wTt6!tBsosLG:KifmA+_+IE","token":"628130e384e3d9c354092d1ac4cc8f23","identifier":"Ienwvrlac","created_at":1766277450,"expires_at":1766278350,"security":{"ts":1766277450,"nonce":"2eb5339dc7542a62985ffe9c1a1eac49","hash":"8c82a2ecaf6eb64a231b45766838f82ea1c1cf66","sig":"727a0bbfbbe4a3d6603dbf51","token":"799e8749816739ea","seq":358758,"ver":"v2.2.8"},"status":"active","used":false}
+[2025-12-21 00:37:30] Generated verification URL - "token=628130e384e3d9c354092d1ac4cc8f23"
+[2025-12-21 00:37:30] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-21 00:37:30] Sessions file exists - true
+[2025-12-21 00:37:30] Sessions file writable - true
+[2025-12-21 00:37:30] Directory writable - false
+[2025-12-21 00:37:30] Existing file content length - 34009
+[2025-12-21 00:37:30] Loaded existing sessions count - 39
+[2025-12-21 00:37:30] Added session to array, total sessions - 40
+[2025-12-21 00:37:30] Attempting to save sessions.json
+[2025-12-21 00:37:30] file_put_contents result - 34905
+[2025-12-21 00:37:30] Successfully wrote sessions.json, bytes written - 34905
+[2025-12-21 00:37:30] Verification: read back file, length - 34905
+[2025-12-21 00:37:30] Verification: JSON decode result - "success"
+[2025-12-21 00:37:30] Session verification successful
+[2025-12-21 00:37:30] Sending success response
+[2025-12-21 00:38:39] === SESSION CREATION STARTED ===
+[2025-12-21 00:38:39] Request method - "POST"
+[2025-12-21 00:38:39] Raw input - "{\"identifier\":\"Jwnrurhen\"}"
+[2025-12-21 00:38:39] Decoded input - {"identifier":"Jwnrurhen"}
+[2025-12-21 00:38:39] Identifier after trim - "Jwnrurhen"
+[2025-12-21 00:38:39] Generated verification ID - "OEoouxmiS}53Iu*fKG73I+#6PO^6W}Mr*,{=WT?D3l_E#,RX@U..."
+[2025-12-21 00:38:39] Generated session token - "d41dcc067e287878a44171e003964651"
+[2025-12-21 00:38:39] Generated security params - {"ts":1766277519,"nonce":"d62752cf700b1dfaac1fe1e919852dcf","hash":"ae3cc9312c374afae11d21ce971551ee636d0793","sig":"e8880efded5c04a509825c83","token":"0540e1b5ef74838c","seq":749454,"ver":"v5.9.7"}
+[2025-12-21 00:38:39] Created session data - {"id":"OEoouxmiS}53Iu*fKG73I+#6PO^6W}Mr*,{=WT?D3l_E#,RX@U9>#o,#yQjjEY:Obz:?R1s{3NKduN:uh+]>+pi5rK?3ddtbvn|X3,Fsb-=[lI}YaA.p}=?<A&?+8VMI!?8$]DL9z<Vs2OX%w53U2S$n0mNrXX$Aqj0*","token":"d41dcc067e287878a44171e003964651","identifier":"Jwnrurhen","created_at":1766277519,"expires_at":1766278419,"security":{"ts":1766277519,"nonce":"d62752cf700b1dfaac1fe1e919852dcf","hash":"ae3cc9312c374afae11d21ce971551ee636d0793","sig":"e8880efded5c04a509825c83","token":"0540e1b5ef74838c","seq":749454,"ver":"v5.9.7"},"status":"active","used":false}
+[2025-12-21 00:38:39] Generated verification URL - "token=d41dcc067e287878a44171e003964651"
+[2025-12-21 00:38:39] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-21 00:38:39] Sessions file exists - true
+[2025-12-21 00:38:39] Sessions file writable - true
+[2025-12-21 00:38:39] Directory writable - false
+[2025-12-21 00:38:39] Existing file content length - 34935
+[2025-12-21 00:38:39] Loaded existing sessions count - 40
+[2025-12-21 00:38:39] Added session to array, total sessions - 41
+[2025-12-21 00:38:39] Attempting to save sessions.json
+[2025-12-21 00:38:39] file_put_contents result - 35831
+[2025-12-21 00:38:39] Successfully wrote sessions.json, bytes written - 35831
+[2025-12-21 00:38:39] Verification: read back file, length - 35831
+[2025-12-21 00:38:39] Verification: JSON decode result - "success"
+[2025-12-21 00:38:39] Session verification successful
+[2025-12-21 00:38:39] Sending success response
+[2025-12-21 22:15:56] === SESSION CREATION STARTED ===
+[2025-12-21 22:15:56] Request method - "POST"
+[2025-12-21 22:15:56] Raw input - "{\"identifier\":\"Eheehdhdhdhdbejeos\"}"
+[2025-12-21 22:15:56] Decoded input - {"identifier":"Eheehdhdhdhdbejeos"}
+[2025-12-21 22:15:56] Identifier after trim - "Eheehdhdhdhdbejeos"
+[2025-12-21 22:15:56] Generated verification ID - "YXVni&FF+g&@izO%$NXFPe>DuV2$7A)G5p_w,7<mU>,5=Kl3eD..."
+[2025-12-21 22:15:56] Generated session token - "54d77cf3c78455b75b93f1bac2978153"
+[2025-12-21 22:15:56] Generated security params - {"ts":1766355356,"nonce":"fd7ac6054f9ef00a2089d7c1be77271a","hash":"32cb6c0e0ca79e67ae14847f560a200de22d69fe","sig":"cf2f4a46385437245e6e79a0","token":"61640e6db93f1c5e","seq":119212,"ver":"v3.5.2"}
+[2025-12-21 22:15:56] Created session data - {"id":"YXVni&FF+g&@izO%$NXFPe>DuV2$7A)G5p_w,7<mU>,5=Kl3eD|Z0W;y.Np4^G{F1g}G1N]98H6PHd<[c6q928EZ13!Y43ENP2&EkW}G8J6nui#.WvpZy#>{23Tt:Ud(39NV+d9HHs^:(nC.*dxwK-nL#]P&RsNn2H;C","token":"54d77cf3c78455b75b93f1bac2978153","identifier":"Eheehdhdhdhdbejeos","created_at":1766355356,"expires_at":1766356256,"security":{"ts":1766355356,"nonce":"fd7ac6054f9ef00a2089d7c1be77271a","hash":"32cb6c0e0ca79e67ae14847f560a200de22d69fe","sig":"cf2f4a46385437245e6e79a0","token":"61640e6db93f1c5e","seq":119212,"ver":"v3.5.2"},"status":"active","used":false}
+[2025-12-21 22:15:56] Generated verification URL - "token=54d77cf3c78455b75b93f1bac2978153"
+[2025-12-21 22:15:56] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2025-12-21 22:15:56] Sessions file exists - true
+[2025-12-21 22:15:56] Sessions file writable - true
+[2025-12-21 22:15:56] Directory writable - false
+[2025-12-21 22:15:56] Existing file content length - 35861
+[2025-12-21 22:15:56] Loaded existing sessions count - 41
+[2025-12-21 22:15:56] Added session to array, total sessions - 42
+[2025-12-21 22:15:56] Attempting to save sessions.json
+[2025-12-21 22:15:56] file_put_contents result - 36766
+[2025-12-21 22:15:56] Successfully wrote sessions.json, bytes written - 36766
+[2025-12-21 22:15:56] Verification: read back file, length - 36766
+[2025-12-21 22:15:56] Verification: JSON decode result - "success"
+[2025-12-21 22:15:56] Session verification successful
+[2025-12-21 22:15:56] Sending success response
+[2026-01-29 23:25:21] === SESSION CREATION STARTED ===
+[2026-01-29 23:25:21] Request method - "POST"
+[2026-01-29 23:25:21] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-29 23:25:21] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-29 23:25:21] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-29 23:25:21] ERROR: Invalid identifier - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","length":62}
+[2026-01-29 23:25:27] === SESSION CREATION STARTED ===
+[2026-01-29 23:25:27] Request method - "POST"
+[2026-01-29 23:25:27] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-29 23:25:27] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-29 23:25:27] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-29 23:25:27] ERROR: Invalid identifier - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","length":62}
+[2026-01-29 23:26:48] === SESSION CREATION STARTED ===
+[2026-01-29 23:26:48] Request method - "POST"
+[2026-01-29 23:26:48] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-29 23:26:48] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-29 23:26:48] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-29 23:26:48] ERROR: Invalid identifier - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","length":62}
+[2026-01-29 23:26:48] === SESSION CREATION STARTED ===
+[2026-01-29 23:26:48] Request method - "POST"
+[2026-01-29 23:26:48] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-29 23:26:48] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-29 23:26:48] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-29 23:26:48] ERROR: Invalid identifier - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","length":62}
+[2026-01-29 23:27:15] === SESSION CREATION STARTED ===
+[2026-01-29 23:27:15] Request method - "POST"
+[2026-01-29 23:27:15] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-29 23:27:15] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-29 23:27:15] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-29 23:27:15] ERROR: Invalid identifier - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","length":62}
+[2026-01-29 23:27:17] === SESSION CREATION STARTED ===
+[2026-01-29 23:27:17] Request method - "POST"
+[2026-01-29 23:27:17] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-29 23:27:17] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-29 23:27:17] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-29 23:27:17] ERROR: Invalid identifier - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","length":62}
+[2026-01-29 23:27:44] === SESSION CREATION STARTED ===
+[2026-01-29 23:27:44] Request method - "POST"
+[2026-01-29 23:27:44] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-29 23:27:44] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-29 23:27:44] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-29 23:27:44] ERROR: Invalid identifier - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","length":62}
+[2026-01-29 23:27:46] === SESSION CREATION STARTED ===
+[2026-01-29 23:27:46] Request method - "POST"
+[2026-01-29 23:27:46] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-29 23:27:46] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-29 23:27:46] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-29 23:27:46] ERROR: Invalid identifier - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","length":62}
+[2026-01-29 23:28:22] === SESSION CREATION STARTED ===
+[2026-01-29 23:28:22] Request method - "POST"
+[2026-01-29 23:28:22] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-29 23:28:22] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-29 23:28:22] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-29 23:28:22] Generated verification ID - "W4GIb*VuEvzKal###:#Ss(.JMP,taG$OYHD{6N:Xl]WtToE]s1..."
+[2026-01-29 23:28:22] Generated session token - "f40b4b4a10dea9af3f3e00783a123b38"
+[2026-01-29 23:28:23] Generated security params - {"ts":1769729302,"nonce":"ca7f3d4ca805d4aec0e05829f48b39b3","hash":"7eb8c994911177b504bfb8bf2caecff38e34de6f","sig":"2a51a9660cc763423c3ab136","token":"eb8006addcd34617","seq":216879,"ver":"v1.8.1"}
+[2026-01-29 23:28:23] Created session data - {"id":"W4GIb*VuEvzKal###:#Ss(.JMP,taG$OYHD{6N:Xl]WtToE]s1Q74O_^bf[7AF,aD5y.=a,-.MHM,w:aD24V((.>UV)tsfyi$n<]y-S[E^XoISF0JFd(ZNHUD)4HXQ)hKQAe:Ljob7$]KTNMS_a};@0:,O3R[ia5}^1%","token":"f40b4b4a10dea9af3f3e00783a123b38","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1769729303,"expires_at":1769730203,"security":{"ts":1769729302,"nonce":"ca7f3d4ca805d4aec0e05829f48b39b3","hash":"7eb8c994911177b504bfb8bf2caecff38e34de6f","sig":"2a51a9660cc763423c3ab136","token":"eb8006addcd34617","seq":216879,"ver":"v1.8.1"},"status":"active","used":false}
+[2026-01-29 23:28:23] Generated verification URL - "token=f40b4b4a10dea9af3f3e00783a123b38"
+[2026-01-29 23:28:23] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-29 23:28:23] Sessions file exists - true
+[2026-01-29 23:28:23] Sessions file writable - true
+[2026-01-29 23:28:23] Directory writable - false
+[2026-01-29 23:28:23] Existing file content length - 36796
+[2026-01-29 23:28:23] Loaded existing sessions count - 42
+[2026-01-29 23:28:23] Added session to array, total sessions - 43
+[2026-01-29 23:28:23] Attempting to save sessions.json
+[2026-01-29 23:28:23] file_put_contents result - 37745
+[2026-01-29 23:28:23] Successfully wrote sessions.json, bytes written - 37745
+[2026-01-29 23:28:23] Verification: read back file, length - 37745
+[2026-01-29 23:28:23] Verification: JSON decode result - "success"
+[2026-01-29 23:28:23] Session verification successful
+[2026-01-29 23:28:23] Sending success response
+[2026-01-29 23:28:24] === SESSION CREATION STARTED ===
+[2026-01-29 23:28:24] Request method - "POST"
+[2026-01-29 23:28:24] Raw input - "{\"identifier\":\"client_verify\"}"
+[2026-01-29 23:28:24] Decoded input - {"identifier":"client_verify"}
+[2026-01-29 23:28:24] Identifier after trim - "client_verify"
+[2026-01-29 23:28:24] Generated verification ID - "P#UEm?[F9f9+Pr+])W}!2(FP0jzqem2{fV3*w8F!ZtE#d,$g-O..."
+[2026-01-29 23:28:24] Generated session token - "02ac69ea8cd595dcc703dc495f731e40"
+[2026-01-29 23:28:24] Generated security params - {"ts":1769729304,"nonce":"f73b9f9a90e284c35a05d282e969c85e","hash":"e976cbf6d80e3071b648bd7bd087a4ba8e571fe6","sig":"b68c9de891d0fe9e133b8853","token":"c594b1afbf6316ce","seq":617902,"ver":"v6.1.7"}
+[2026-01-29 23:28:24] Created session data - {"id":"P#UEm?[F9f9+Pr+])W}!2(FP0jzqem2{fV3*w8F!ZtE#d,$g-O3v,O_A?RCT*Ke(tUjzv?$2.<ZktbYsQ5}rqC(PkXn3dg05,|rN2|VnTe{&xqN8{9|zi2{o3yfm,Sf0E*O[So|OKyY+9L?{j=*]l{9KzkOy(w-]UPO<","token":"02ac69ea8cd595dcc703dc495f731e40","identifier":"client_verify","created_at":1769729304,"expires_at":1769730204,"security":{"ts":1769729304,"nonce":"f73b9f9a90e284c35a05d282e969c85e","hash":"e976cbf6d80e3071b648bd7bd087a4ba8e571fe6","sig":"b68c9de891d0fe9e133b8853","token":"c594b1afbf6316ce","seq":617902,"ver":"v6.1.7"},"status":"active","used":false}
+[2026-01-29 23:28:24] Generated verification URL - "token=02ac69ea8cd595dcc703dc495f731e40"
+[2026-01-29 23:28:24] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-29 23:28:24] Sessions file exists - true
+[2026-01-29 23:28:24] Sessions file writable - true
+[2026-01-29 23:28:24] Directory writable - false
+[2026-01-29 23:28:24] Existing file content length - 37745
+[2026-01-29 23:28:24] Loaded existing sessions count - 43
+[2026-01-29 23:28:24] Added session to array, total sessions - 44
+[2026-01-29 23:28:24] Attempting to save sessions.json
+[2026-01-29 23:28:24] file_put_contents result - 38645
+[2026-01-29 23:28:24] Successfully wrote sessions.json, bytes written - 38645
+[2026-01-29 23:28:24] Verification: read back file, length - 38645
+[2026-01-29 23:28:24] Verification: JSON decode result - "success"
+[2026-01-29 23:28:24] Session verification successful
+[2026-01-29 23:28:24] Sending success response
+[2026-01-30 02:11:26] === SESSION CREATION STARTED ===
+[2026-01-30 02:11:26] Request method - "POST"
+[2026-01-30 02:11:26] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-30 02:11:26] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-30 02:11:26] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-30 02:11:26] Generated verification ID - "IZLlBIO:8YSCb=]SuR$bF3WbsSZ.OVu6{TMJ7IZ$$eB!k<=mNc..."
+[2026-01-30 02:11:26] Generated session token - "f6025735069131248fa1732dce8de89f"
+[2026-01-30 02:11:26] Generated security params - {"ts":1769739086,"nonce":"2c17c00afff46b0a8f8779401c90469a","hash":"28f0d5ff74a4d98363aea08cf8bf9e06df8d51d0","sig":"d11b2c5b6c1e8a6b7f57bc13","token":"318fe0d98d15291c","seq":683259,"ver":"v3.9.8"}
+[2026-01-30 02:11:26] Created session data - {"id":"IZLlBIO:8YSCb=]SuR$bF3WbsSZ.OVu6{TMJ7IZ$$eB!k<=mNcsq7Py^VtfE;b=]1CkS1KA-hEzy&FEhZ=.)pUABN[O}s*y?Ta[*sWX3!(#p[kI.u:}gf7%:W-Ji@zJO[,H$z&Py4L1A=]z0!SsecvbOZ?C{2RX2#a^a","token":"f6025735069131248fa1732dce8de89f","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1769739086,"expires_at":1769739986,"security":{"ts":1769739086,"nonce":"2c17c00afff46b0a8f8779401c90469a","hash":"28f0d5ff74a4d98363aea08cf8bf9e06df8d51d0","sig":"d11b2c5b6c1e8a6b7f57bc13","token":"318fe0d98d15291c","seq":683259,"ver":"v3.9.8"},"status":"active","used":false}
+[2026-01-30 02:11:26] Generated verification URL - "token=f6025735069131248fa1732dce8de89f"
+[2026-01-30 02:11:26] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-30 02:11:26] Sessions file exists - true
+[2026-01-30 02:11:26] Sessions file writable - true
+[2026-01-30 02:11:26] Directory writable - false
+[2026-01-30 02:11:26] Existing file content length - 38675
+[2026-01-30 02:11:26] Loaded existing sessions count - 44
+[2026-01-30 02:11:26] Added session to array, total sessions - 45
+[2026-01-30 02:11:26] Attempting to save sessions.json
+[2026-01-30 02:11:26] file_put_contents result - 39624
+[2026-01-30 02:11:26] Successfully wrote sessions.json, bytes written - 39624
+[2026-01-30 02:11:26] Verification: read back file, length - 39624
+[2026-01-30 02:11:26] Verification: JSON decode result - "success"
+[2026-01-30 02:11:26] Session verification successful
+[2026-01-30 02:11:26] Sending success response
+[2026-01-30 02:11:26] === SESSION CREATION STARTED ===
+[2026-01-30 02:11:26] Request method - "POST"
+[2026-01-30 02:11:26] Raw input - "{\"identifier\":\"client_verify\"}"
+[2026-01-30 02:11:26] Decoded input - {"identifier":"client_verify"}
+[2026-01-30 02:11:26] Identifier after trim - "client_verify"
+[2026-01-30 02:11:26] Generated verification ID - "c[%%h#=-It!U=+rYdE|>eXGCSFr2|bVP9,#R2-97{&}]:VIqDm..."
+[2026-01-30 02:11:26] Generated session token - "3cd1958f9efbad6c654ace5505860e95"
+[2026-01-30 02:11:26] Generated security params - {"ts":1769739086,"nonce":"8db7d4fd811bc132fefc820166037b9b","hash":"4f34686a562885fa918106d32fd9d1fe7b257cc7","sig":"559d97f0e5a6dbc9f5680727","token":"541bdd26a9e9e0a8","seq":200535,"ver":"v5.9.1"}
+[2026-01-30 02:11:26] Created session data - {"id":"c[%%h#=-It!U=+rYdE|>eXGCSFr2|bVP9,#R2-97{&}]:VIqDmMv!guEaK[>it5CzKtJrTx<g@-|I9d5jFZu=*tpqcR&{ll5iQ]K{o6|7FcIDn40e=i7;u2J%4mhPMPiHQB)(U<i8Q)r-px5=S>$#4$5w<=Cor9P33@|","token":"3cd1958f9efbad6c654ace5505860e95","identifier":"client_verify","created_at":1769739086,"expires_at":1769739986,"security":{"ts":1769739086,"nonce":"8db7d4fd811bc132fefc820166037b9b","hash":"4f34686a562885fa918106d32fd9d1fe7b257cc7","sig":"559d97f0e5a6dbc9f5680727","token":"541bdd26a9e9e0a8","seq":200535,"ver":"v5.9.1"},"status":"active","used":false}
+[2026-01-30 02:11:26] Generated verification URL - "token=3cd1958f9efbad6c654ace5505860e95"
+[2026-01-30 02:11:26] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-30 02:11:26] Sessions file exists - true
+[2026-01-30 02:11:26] Sessions file writable - true
+[2026-01-30 02:11:26] Directory writable - false
+[2026-01-30 02:11:26] Existing file content length - 39624
+[2026-01-30 02:11:26] Loaded existing sessions count - 45
+[2026-01-30 02:11:26] Added session to array, total sessions - 46
+[2026-01-30 02:11:26] Attempting to save sessions.json
+[2026-01-30 02:11:26] file_put_contents result - 40524
+[2026-01-30 02:11:26] Successfully wrote sessions.json, bytes written - 40524
+[2026-01-30 02:11:26] Verification: read back file, length - 40524
+[2026-01-30 02:11:26] Verification: JSON decode result - "success"
+[2026-01-30 02:11:26] Session verification successful
+[2026-01-30 02:11:26] Sending success response
+[2026-01-30 02:16:42] === SESSION CREATION STARTED ===
+[2026-01-30 02:16:42] Request method - "POST"
+[2026-01-30 02:16:42] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-30 02:16:42] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-30 02:16:42] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-30 02:16:42] Generated verification ID - "7c=pe>P4O6LU$O=qe%JNuNg7!qF-XxN7pu7?b-.0;iG2aGrGx@..."
+[2026-01-30 02:16:42] Generated session token - "5f2f5d5f06c7693c96cfa512781ad0bd"
+[2026-01-30 02:16:42] Generated security params - {"ts":1769739402,"nonce":"3a1d15b2dc48db9480ed78a8c64fa174","hash":"7ea4534b5017a6c402670dba3f67f7c6409c9837","sig":"2202ff2890b5960eeb64b400","token":"e86e1390a931c696","seq":178327,"ver":"v4.9.4"}
+[2026-01-30 02:16:42] Created session data - {"id":"7c=pe>P4O6LU$O=qe%JNuNg7!qF-XxN7pu7?b-.0;iG2aGrGx@)u0{WO]o1R=^sLuBK4Zn2-o<jys+_:-cjO!8Zm|Angfe?USZP--@&#<=Fq9SWY<VM72K+7#=|bHp[G10NY3D?#!MqBd-xnD{kt8#*CM2]5tSP&bR5{","token":"5f2f5d5f06c7693c96cfa512781ad0bd","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1769739402,"expires_at":1769740302,"security":{"ts":1769739402,"nonce":"3a1d15b2dc48db9480ed78a8c64fa174","hash":"7ea4534b5017a6c402670dba3f67f7c6409c9837","sig":"2202ff2890b5960eeb64b400","token":"e86e1390a931c696","seq":178327,"ver":"v4.9.4"},"status":"active","used":false}
+[2026-01-30 02:16:42] Generated verification URL - "token=5f2f5d5f06c7693c96cfa512781ad0bd"
+[2026-01-30 02:16:42] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-30 02:16:42] Sessions file exists - true
+[2026-01-30 02:16:42] Sessions file writable - true
+[2026-01-30 02:16:42] Directory writable - false
+[2026-01-30 02:16:42] Existing file content length - 40554
+[2026-01-30 02:16:42] Loaded existing sessions count - 46
+[2026-01-30 02:16:42] Added session to array, total sessions - 47
+[2026-01-30 02:16:42] Attempting to save sessions.json
+[2026-01-30 02:16:42] file_put_contents result - 41503
+[2026-01-30 02:16:42] Successfully wrote sessions.json, bytes written - 41503
+[2026-01-30 02:16:42] Verification: read back file, length - 41503
+[2026-01-30 02:16:42] Verification: JSON decode result - "success"
+[2026-01-30 02:16:42] Session verification successful
+[2026-01-30 02:16:42] Sending success response
+[2026-01-30 02:18:20] === SESSION CREATION STARTED ===
+[2026-01-30 02:18:20] Request method - "POST"
+[2026-01-30 02:18:20] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-30 02:18:20] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-30 02:18:20] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-30 02:18:20] Generated verification ID - "}t)q(W1,7[qS}Z3cN0B[yu%90z7|,FFhdOA-zI_@vd4KGrO>PR..."
+[2026-01-30 02:18:20] Generated session token - "a701fd8123e81b1e9d6b23f08bfb57bb"
+[2026-01-30 02:18:20] Generated security params - {"ts":1769739500,"nonce":"25c91a7fb0b136672b47818b81ad2c31","hash":"ab20f3295f51ebae02fb5241c06dd00fc3bfd0f6","sig":"fbd55c275dbdca74ecc0e779","token":"b1b1248242f47c77","seq":567715,"ver":"v8.4.7"}
+[2026-01-30 02:18:20] Created session data - {"id":"}t)q(W1,7[qS}Z3cN0B[yu%90z7|,FFhdOA-zI_@vd4KGrO>PRldnZ$_*ZJZ^=^+quVCtvJg.{T51hO4s{(Z{Z(EsK}yu=K3^g1v<I]d5&rx5FK8BT2b?(kc4V%ss(k{iB2OX4TSE,W*kO8K)6S%beg6L*I9WO(>6t][","token":"a701fd8123e81b1e9d6b23f08bfb57bb","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1769739500,"expires_at":1769740400,"security":{"ts":1769739500,"nonce":"25c91a7fb0b136672b47818b81ad2c31","hash":"ab20f3295f51ebae02fb5241c06dd00fc3bfd0f6","sig":"fbd55c275dbdca74ecc0e779","token":"b1b1248242f47c77","seq":567715,"ver":"v8.4.7"},"status":"active","used":false}
+[2026-01-30 02:18:20] Generated verification URL - "token=a701fd8123e81b1e9d6b23f08bfb57bb"
+[2026-01-30 02:18:20] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-30 02:18:20] Sessions file exists - true
+[2026-01-30 02:18:20] Sessions file writable - true
+[2026-01-30 02:18:20] Directory writable - false
+[2026-01-30 02:18:20] Existing file content length - 41533
+[2026-01-30 02:18:20] Loaded existing sessions count - 47
+[2026-01-30 02:18:20] Added session to array, total sessions - 48
+[2026-01-30 02:18:20] Attempting to save sessions.json
+[2026-01-30 02:18:20] file_put_contents result - 42482
+[2026-01-30 02:18:20] Successfully wrote sessions.json, bytes written - 42482
+[2026-01-30 02:18:20] Verification: read back file, length - 42482
+[2026-01-30 02:18:20] Verification: JSON decode result - "success"
+[2026-01-30 02:18:20] Session verification successful
+[2026-01-30 02:18:20] Sending success response
+[2026-01-30 02:34:57] === SESSION CREATION STARTED ===
+[2026-01-30 02:34:57] Request method - "POST"
+[2026-01-30 02:34:57] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-30 02:34:57] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-30 02:34:57] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-30 02:34:57] Generated verification ID - "wP:>u}]A4_MC!w,T|-*L.$O^eN$D%I8cRG;X&{saUdA:7qee^j..."
+[2026-01-30 02:34:57] Generated session token - "f6dd20f334e807367fb39119efa47e9f"
+[2026-01-30 02:34:57] Generated security params - {"ts":1769740497,"nonce":"855567e340d8812b876b1f828cecbb12","hash":"22bbd260e55dcffe893fc85ccfa636715a17be86","sig":"83bdc036cf8e11e7bad5178c","token":"d422d49e59e96d0a","seq":852006,"ver":"v4.2.6"}
+[2026-01-30 02:34:57] Created session data - {"id":"wP:>u}]A4_MC!w,T|-*L.$O^eN$D%I8cRG;X&{saUdA:7qee^jA$am!c&s;]sQlSipbI(7FGdd]iI?#HuZ3Y{$=|V{M^rJ+RAP)kyjU;pFSHm(9lr,PO:QS:PvsqH#6U4_-=$7f6s&L$G%,)s#<4;!Gw5{;%KbX3LQ4;","token":"f6dd20f334e807367fb39119efa47e9f","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1769740497,"expires_at":1769741397,"security":{"ts":1769740497,"nonce":"855567e340d8812b876b1f828cecbb12","hash":"22bbd260e55dcffe893fc85ccfa636715a17be86","sig":"83bdc036cf8e11e7bad5178c","token":"d422d49e59e96d0a","seq":852006,"ver":"v4.2.6"},"status":"active","used":false}
+[2026-01-30 02:34:57] Generated verification URL - "token=f6dd20f334e807367fb39119efa47e9f"
+[2026-01-30 02:34:57] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-30 02:34:57] Sessions file exists - true
+[2026-01-30 02:34:57] Sessions file writable - true
+[2026-01-30 02:34:57] Directory writable - true
+[2026-01-30 02:34:57] Existing file content length - 42512
+[2026-01-30 02:34:57] Loaded existing sessions count - 48
+[2026-01-30 02:34:57] Added session to array, total sessions - 49
+[2026-01-30 02:34:57] Attempting to save sessions.json
+[2026-01-30 02:34:57] file_put_contents result - 43461
+[2026-01-30 02:34:57] Successfully wrote sessions.json, bytes written - 43461
+[2026-01-30 02:34:57] Verification: read back file, length - 43461
+[2026-01-30 02:34:57] Verification: JSON decode result - "success"
+[2026-01-30 02:34:57] Session verification successful
+[2026-01-30 02:34:57] Sending success response
+[2026-01-30 02:42:42] === SESSION CREATION STARTED ===
+[2026-01-30 02:42:42] Request method - "POST"
+[2026-01-30 02:42:42] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-30 02:42:42] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-30 02:42:42] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-30 02:42:42] Generated verification ID - "d3.=G9;aH-@hW%1*y}AX][+bZ,:.{M6#-a%Okt;8$nJ>z{[[s9..."
+[2026-01-30 02:42:42] Generated session token - "1048d67d1bc1e4ca831e5a84c5b2f575"
+[2026-01-30 02:42:42] Generated security params - {"ts":1769740962,"nonce":"938a26f7063b37341e5c9c3f6563fec1","hash":"6cc14373c47a6b74febfb2dc91e66affbd048bdb","sig":"01918cbbb05099bd01d242c8","token":"047dd7fe6d74b698","seq":834137,"ver":"v8.6.3"}
+[2026-01-30 02:42:42] Created session data - {"id":"d3.=G9;aH-@hW%1*y}AX][+bZ,:.{M6#-a%Okt;8$nJ>z{[[s9JTvJGI8#87A<yNd^[wTxt6h}1XdT*2,R]&4[_%)LF]f+TaX+d%LQHDim8RhE2I}j!ckPd2=%qZPjie+uvGoZz.!.xtSP[Y+Kf!pLmS$rOo0:@n&3Xs","token":"1048d67d1bc1e4ca831e5a84c5b2f575","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1769740962,"expires_at":1769741862,"security":{"ts":1769740962,"nonce":"938a26f7063b37341e5c9c3f6563fec1","hash":"6cc14373c47a6b74febfb2dc91e66affbd048bdb","sig":"01918cbbb05099bd01d242c8","token":"047dd7fe6d74b698","seq":834137,"ver":"v8.6.3"},"status":"active","used":false}
+[2026-01-30 02:42:42] Generated verification URL - "token=1048d67d1bc1e4ca831e5a84c5b2f575"
+[2026-01-30 02:42:42] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-30 02:42:42] Sessions file exists - true
+[2026-01-30 02:42:42] Sessions file writable - true
+[2026-01-30 02:42:42] Directory writable - true
+[2026-01-30 02:42:42] Existing file content length - 43461
+[2026-01-30 02:42:42] Loaded existing sessions count - 49
+[2026-01-30 02:42:42] Added session to array, total sessions - 50
+[2026-01-30 02:42:42] Attempting to save sessions.json
+[2026-01-30 02:42:42] file_put_contents result - 44410
+[2026-01-30 02:42:42] Successfully wrote sessions.json, bytes written - 44410
+[2026-01-30 02:42:42] Verification: read back file, length - 44410
+[2026-01-30 02:42:42] Verification: JSON decode result - "success"
+[2026-01-30 02:42:42] Session verification successful
+[2026-01-30 02:42:42] Sending success response
+[2026-01-30 02:44:59] === SESSION CREATION STARTED ===
+[2026-01-30 02:44:59] Request method - "POST"
+[2026-01-30 02:44:59] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-30 02:44:59] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-30 02:44:59] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-30 02:44:59] Generated verification ID - "i8,iUwl:ow9cF=w}uA89o5C{DPG,8=;qdubrXyamoj_]5F3e|V..."
+[2026-01-30 02:44:59] Generated session token - "2f0d8ec62adcb4df057e30c8196723c9"
+[2026-01-30 02:44:59] Generated security params - {"ts":1769741099,"nonce":"8d0149dcc8d823dfc7d0a0d52bd026b7","hash":"2dfda7460177b33c0b56454d5e47270a8d59df71","sig":"35c12f1e27507f4594c6d66c","token":"a9dfc6bebd47c179","seq":729419,"ver":"v5.3.6"}
+[2026-01-30 02:44:59] Created session data - {"id":"i8,iUwl:ow9cF=w}uA89o5C{DPG,8=;qdubrXyamoj_]5F3e|Vr_kK:,M%EkhwmdC@!IOeH0vcg|8[DK-n_X(Q1MHg2K3aXB^?hvo{:2nb0h99L?$L7cyNQRey1iY)linE!(L-7@.}uY4nVa)yt9EHg|$9E3Z|#<(.:8","token":"2f0d8ec62adcb4df057e30c8196723c9","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1769741099,"expires_at":1769741999,"security":{"ts":1769741099,"nonce":"8d0149dcc8d823dfc7d0a0d52bd026b7","hash":"2dfda7460177b33c0b56454d5e47270a8d59df71","sig":"35c12f1e27507f4594c6d66c","token":"a9dfc6bebd47c179","seq":729419,"ver":"v5.3.6"},"status":"active","used":false}
+[2026-01-30 02:44:59] Generated verification URL - "token=2f0d8ec62adcb4df057e30c8196723c9"
+[2026-01-30 02:44:59] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-30 02:44:59] Sessions file exists - true
+[2026-01-30 02:44:59] Sessions file writable - true
+[2026-01-30 02:44:59] Directory writable - true
+[2026-01-30 02:44:59] Existing file content length - 44410
+[2026-01-30 02:44:59] Loaded existing sessions count - 50
+[2026-01-30 02:44:59] Added session to array, total sessions - 51
+[2026-01-30 02:44:59] Attempting to save sessions.json
+[2026-01-30 02:44:59] file_put_contents result - 45359
+[2026-01-30 02:44:59] Successfully wrote sessions.json, bytes written - 45359
+[2026-01-30 02:44:59] Verification: read back file, length - 45359
+[2026-01-30 02:44:59] Verification: JSON decode result - "success"
+[2026-01-30 02:44:59] Session verification successful
+[2026-01-30 02:44:59] Sending success response
+[2026-01-31 00:17:54] === SESSION CREATION STARTED ===
+[2026-01-31 00:17:54] Request method - "POST"
+[2026-01-31 00:17:54] Raw input - "{\"identifier\":\"client_verify\"}"
+[2026-01-31 00:17:54] Decoded input - {"identifier":"client_verify"}
+[2026-01-31 00:17:54] Identifier after trim - "client_verify"
+[2026-01-31 00:17:54] Generated verification ID - "4JS[.1+rfUm[If3hW9o4<?WW<QS%gRgL_ekN)2RIVy6E_QAHPr..."
+[2026-01-31 00:17:54] Generated session token - "2726cde0ac7f30edf7f2edc3328ba353"
+[2026-01-31 00:17:54] Generated security params - {"ts":1769818674,"nonce":"8d83fa1a7bc563fee5d4222746bfb2d1","hash":"c179359d4661ee9bf409bd8f8dd317b8a74c4142","sig":"d99d25dfd8e70bbc46b3d441","token":"5dab6a172bcb84c1","seq":877923,"ver":"v3.5.6"}
+[2026-01-31 00:17:54] Created session data - {"id":"4JS[.1+rfUm[If3hW9o4<?WW<QS%gRgL_ekN)2RIVy6E_QAHPr12T}glmh&GS*^%rwebs}Gl;{C<h!;K,8Wn{2IIjR2JX%A=kx])Pq{aR1_,rSHd,2u]G77dhsvkooPvFm2Mexm,.:<PLC]60AklQk,ZBf4gJ36e;GKe","token":"2726cde0ac7f30edf7f2edc3328ba353","identifier":"client_verify","created_at":1769818674,"expires_at":1769819574,"security":{"ts":1769818674,"nonce":"8d83fa1a7bc563fee5d4222746bfb2d1","hash":"c179359d4661ee9bf409bd8f8dd317b8a74c4142","sig":"d99d25dfd8e70bbc46b3d441","token":"5dab6a172bcb84c1","seq":877923,"ver":"v3.5.6"},"status":"active","used":false}
+[2026-01-31 00:17:54] Generated verification URL - "token=2726cde0ac7f30edf7f2edc3328ba353"
+[2026-01-31 00:17:54] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-31 00:17:54] Sessions file exists - true
+[2026-01-31 00:17:54] Sessions file writable - true
+[2026-01-31 00:17:54] Directory writable - true
+[2026-01-31 00:17:54] Existing file content length - 45359
+[2026-01-31 00:17:54] Loaded existing sessions count - 51
+[2026-01-31 00:17:54] Added session to array, total sessions - 52
+[2026-01-31 00:17:54] Attempting to save sessions.json
+[2026-01-31 00:17:54] file_put_contents result - 46259
+[2026-01-31 00:17:54] Successfully wrote sessions.json, bytes written - 46259
+[2026-01-31 00:17:54] Verification: read back file, length - 46259
+[2026-01-31 00:17:54] Verification: JSON decode result - "success"
+[2026-01-31 00:17:54] Session verification successful
+[2026-01-31 00:17:54] Sending success response
+[2026-01-31 00:17:54] === SESSION CREATION STARTED ===
+[2026-01-31 00:17:54] Request method - "POST"
+[2026-01-31 00:17:54] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-31 00:17:54] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-31 00:17:54] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-31 00:17:54] Generated verification ID - "rYBmk?8(.,hNzMh6-Q[3Z7NFgWc>Ik,ZFGLT1M2=:g|sdFn.f}..."
+[2026-01-31 00:17:54] Generated session token - "09f3ec5b76c922b5533400bc0e21e7ff"
+[2026-01-31 00:17:54] Generated security params - {"ts":1769818674,"nonce":"29c0d714f239f9de7a68b3a6d9b87038","hash":"13991b42c3b37a7d92a8c4550c15091a0a9afdee","sig":"fae6462c62aafeae65f16a71","token":"b1150bc7ad102897","seq":987627,"ver":"v1.7.3"}
+[2026-01-31 00:17:54] Created session data - {"id":"rYBmk?8(.,hNzMh6-Q[3Z7NFgWc>Ik,ZFGLT1M2=:g|sdFn.f}m<&ERxE#O<ddqDhJPcDa|B8g&MDgsr7-p,>fqS_Hkr@6T77YC8LY2S2=M5Q&(uNdQMi6?DpQsQn(7U,EP3_x@gdD|pFKIGcsxT9z=|q8ZxG3z2P#,@","token":"09f3ec5b76c922b5533400bc0e21e7ff","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1769818674,"expires_at":1769819574,"security":{"ts":1769818674,"nonce":"29c0d714f239f9de7a68b3a6d9b87038","hash":"13991b42c3b37a7d92a8c4550c15091a0a9afdee","sig":"fae6462c62aafeae65f16a71","token":"b1150bc7ad102897","seq":987627,"ver":"v1.7.3"},"status":"active","used":false}
+[2026-01-31 00:17:54] Generated verification URL - "token=09f3ec5b76c922b5533400bc0e21e7ff"
+[2026-01-31 00:17:54] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-31 00:17:54] Sessions file exists - true
+[2026-01-31 00:17:54] Sessions file writable - true
+[2026-01-31 00:17:54] Directory writable - true
+[2026-01-31 00:17:54] Existing file content length - 46259
+[2026-01-31 00:17:54] Loaded existing sessions count - 52
+[2026-01-31 00:17:54] Added session to array, total sessions - 53
+[2026-01-31 00:17:54] Attempting to save sessions.json
+[2026-01-31 00:17:54] file_put_contents result - 47208
+[2026-01-31 00:17:54] Successfully wrote sessions.json, bytes written - 47208
+[2026-01-31 00:17:54] Verification: read back file, length - 47208
+[2026-01-31 00:17:54] Verification: JSON decode result - "success"
+[2026-01-31 00:17:54] Session verification successful
+[2026-01-31 00:17:54] Sending success response
+[2026-01-31 00:18:09] === SESSION CREATION STARTED ===
+[2026-01-31 00:18:09] Request method - "POST"
+[2026-01-31 00:18:09] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-01-31 00:18:09] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-01-31 00:18:09] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-01-31 00:18:09] Generated verification ID - "#&67;89Ar$F}:8)qOXbW^n.FW(dX%*v.$xEc#4[v{w%D=N04>Q..."
+[2026-01-31 00:18:09] Generated session token - "c63d36965d33692be5dd27614d75cff4"
+[2026-01-31 00:18:09] Generated security params - {"ts":1769818689,"nonce":"1797589e07451f7bd27419a2ae8a75fa","hash":"f76109dbcf75ca6eb4aa1b46a295702daeaa7f2a","sig":"ddeb5685a59fbe23ea52a727","token":"423f7016127e31aa","seq":188560,"ver":"v4.3.9"}
+[2026-01-31 00:18:09] Created session data - {"id":"#&67;89Ar$F}:8)qOXbW^n.FW(dX%*v.$xEc#4[v{w%D=N04>Q_n>kY6>,]J=PGg0_s?=(^bbEv<F[T(T]u:J9<Ht@TRjSH37dgz@bHVkr<bYL29a!ivFJCsmt;|d7j5&kg%Wr1cR<:;_3F)4f09@q4.rH+I%ep$<YKx","token":"c63d36965d33692be5dd27614d75cff4","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1769818689,"expires_at":1769819589,"security":{"ts":1769818689,"nonce":"1797589e07451f7bd27419a2ae8a75fa","hash":"f76109dbcf75ca6eb4aa1b46a295702daeaa7f2a","sig":"ddeb5685a59fbe23ea52a727","token":"423f7016127e31aa","seq":188560,"ver":"v4.3.9"},"status":"active","used":false}
+[2026-01-31 00:18:09] Generated verification URL - "token=c63d36965d33692be5dd27614d75cff4"
+[2026-01-31 00:18:09] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-31 00:18:09] Sessions file exists - true
+[2026-01-31 00:18:09] Sessions file writable - true
+[2026-01-31 00:18:09] Directory writable - true
+[2026-01-31 00:18:09] Existing file content length - 47208
+[2026-01-31 00:18:09] Loaded existing sessions count - 53
+[2026-01-31 00:18:09] Added session to array, total sessions - 54
+[2026-01-31 00:18:09] Attempting to save sessions.json
+[2026-01-31 00:18:09] file_put_contents result - 48157
+[2026-01-31 00:18:09] Successfully wrote sessions.json, bytes written - 48157
+[2026-01-31 00:18:09] Verification: read back file, length - 48157
+[2026-01-31 00:18:09] Verification: JSON decode result - "success"
+[2026-01-31 00:18:09] Session verification successful
+[2026-01-31 00:18:09] Sending success response
+[2026-01-31 00:18:09] === SESSION CREATION STARTED ===
+[2026-01-31 00:18:09] Request method - "POST"
+[2026-01-31 00:18:09] Raw input - "{\"identifier\":\"client_verify\"}"
+[2026-01-31 00:18:09] Decoded input - {"identifier":"client_verify"}
+[2026-01-31 00:18:09] Identifier after trim - "client_verify"
+[2026-01-31 00:18:09] Generated verification ID - "s%5v@wiC]rv$rI5n:(b]-M|2PTuBnlRK.hg%aHMNX]aKgGq=i!..."
+[2026-01-31 00:18:09] Generated session token - "756cadd1ca4a1e6c037052967da31ac0"
+[2026-01-31 00:18:09] Generated security params - {"ts":1769818689,"nonce":"0987ad1f54d5975d85fbd7050edded21","hash":"9ab01ca709af49529c6a711656c0a0e3af9e3081","sig":"2ab02813e01e5b3846bf3d99","token":"05110c81a3d0959a","seq":883637,"ver":"v7.6.5"}
+[2026-01-31 00:18:09] Created session data - {"id":"s%5v@wiC]rv$rI5n:(b]-M|2PTuBnlRK.hg%aHMNX]aKgGq=i!Jl&%303s;c6_Kb@=,psV})JGRF9(tx<d=!Sn}FhD{WX{xZ438W70pB>q1{%iO;eP?*R@r<+Na9}Nc?S)xuS1n=8L|[@0W[3psO[t9WX=]f@%Xt=<6Q","token":"756cadd1ca4a1e6c037052967da31ac0","identifier":"client_verify","created_at":1769818689,"expires_at":1769819589,"security":{"ts":1769818689,"nonce":"0987ad1f54d5975d85fbd7050edded21","hash":"9ab01ca709af49529c6a711656c0a0e3af9e3081","sig":"2ab02813e01e5b3846bf3d99","token":"05110c81a3d0959a","seq":883637,"ver":"v7.6.5"},"status":"active","used":false}
+[2026-01-31 00:18:09] Generated verification URL - "token=756cadd1ca4a1e6c037052967da31ac0"
+[2026-01-31 00:18:09] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-01-31 00:18:09] Sessions file exists - true
+[2026-01-31 00:18:09] Sessions file writable - true
+[2026-01-31 00:18:09] Directory writable - true
+[2026-01-31 00:18:09] Existing file content length - 48157
+[2026-01-31 00:18:09] Loaded existing sessions count - 54
+[2026-01-31 00:18:09] Added session to array, total sessions - 55
+[2026-01-31 00:18:09] Attempting to save sessions.json
+[2026-01-31 00:18:09] file_put_contents result - 49057
+[2026-01-31 00:18:09] Successfully wrote sessions.json, bytes written - 49057
+[2026-01-31 00:18:09] Verification: read back file, length - 49057
+[2026-01-31 00:18:09] Verification: JSON decode result - "success"
+[2026-01-31 00:18:09] Session verification successful
+[2026-01-31 00:18:09] Sending success response
+[2026-03-03 23:30:52] === SESSION CREATION STARTED ===
+[2026-03-03 23:30:52] Request method - "POST"
+[2026-03-03 23:30:52] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-03-03 23:30:52] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-03-03 23:30:52] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-03-03 23:30:52] Generated verification ID - "=uoWXk|AmIl;uS0My81]Lj6.US?u8qcVh>WR-VATy.2Dd[X=1t..."
+[2026-03-03 23:30:52] Generated session token - "773b4651be32f7dbc475b73bd56cc225"
+[2026-03-03 23:30:52] Generated security params - {"ts":1772580652,"nonce":"642e4fc581f0242ef3b303baa9c00d73","hash":"865765d27e6d304cf7c2336676071ba18cdd7eb8","sig":"73abfa9625328f3698b4eef9","token":"ae6419e2d86b9e4e","seq":200565,"ver":"v5.3.2"}
+[2026-03-03 23:30:52] Created session data - {"id":"=uoWXk|AmIl;uS0My81]Lj6.US?u8qcVh>WR-VATy.2Dd[X=1t)b6@^i6W-_b!DJ{8KAF).8;Ug!9.n(:OiyB@|98Qf[=eJsP6d.^lrp#MY4DvCLhc?79&=^PD@DjQtPs?CY?|wETJcmX;Z-KN:06[K2LyiU=)s|*NtZ","token":"773b4651be32f7dbc475b73bd56cc225","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1772580652,"expires_at":1772581552,"security":{"ts":1772580652,"nonce":"642e4fc581f0242ef3b303baa9c00d73","hash":"865765d27e6d304cf7c2336676071ba18cdd7eb8","sig":"73abfa9625328f3698b4eef9","token":"ae6419e2d86b9e4e","seq":200565,"ver":"v5.3.2"},"status":"active","used":false}
+[2026-03-03 23:30:52] Generated verification URL - "token=773b4651be32f7dbc475b73bd56cc225"
+[2026-03-03 23:30:52] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-03-03 23:30:52] Sessions file exists - true
+[2026-03-03 23:30:52] Sessions file writable - true
+[2026-03-03 23:30:52] Directory writable - true
+[2026-03-03 23:30:52] Existing file content length - 49057
+[2026-03-03 23:30:52] Loaded existing sessions count - 55
+[2026-03-03 23:30:52] Added session to array, total sessions - 56
+[2026-03-03 23:30:52] Attempting to save sessions.json
+[2026-03-03 23:30:52] file_put_contents result - 50006
+[2026-03-03 23:30:52] Successfully wrote sessions.json, bytes written - 50006
+[2026-03-03 23:30:52] Verification: read back file, length - 50006
+[2026-03-03 23:30:52] Verification: JSON decode result - "success"
+[2026-03-03 23:30:52] Session verification successful
+[2026-03-03 23:30:52] Sending success response
+[2026-03-03 23:30:52] === SESSION CREATION STARTED ===
+[2026-03-03 23:30:52] Request method - "POST"
+[2026-03-03 23:30:52] Raw input - "{\"identifier\":\"client_verify\"}"
+[2026-03-03 23:30:52] Decoded input - {"identifier":"client_verify"}
+[2026-03-03 23:30:52] Identifier after trim - "client_verify"
+[2026-03-03 23:30:52] Generated verification ID - ":5|;_Rg2TfTSFCHV3q1-b+,]>+jPGG+q$dBZhC}MA*V(YErTF>..."
+[2026-03-03 23:30:52] Generated session token - "a556e3fdde240cd5e73f9f45ea872b97"
+[2026-03-03 23:30:52] Generated security params - {"ts":1772580652,"nonce":"fad357f48866cd3f429ecba67084e305","hash":"fad193ab3aeb75e1791590eff36807cb59d0ced8","sig":"980770b7c0d5837420475443","token":"24399f936b8b65ae","seq":731392,"ver":"v3.5.1"}
+[2026-03-03 23:30:52] Created session data - {"id":":5|;_Rg2TfTSFCHV3q1-b+,]>+jPGG+q$dBZhC}MA*V(YErTF>Fw;r:&s!,V^]4)WdhR|B6Teb1{%@X8]8c:@)A9Am3URCjy.:9Saza:uDjXq)?l]JgTg2TwglQ7Wn);sV&X9fr(^t-ntjj&<fX}O87Z|8H%t@0!}tNB","token":"a556e3fdde240cd5e73f9f45ea872b97","identifier":"client_verify","created_at":1772580652,"expires_at":1772581552,"security":{"ts":1772580652,"nonce":"fad357f48866cd3f429ecba67084e305","hash":"fad193ab3aeb75e1791590eff36807cb59d0ced8","sig":"980770b7c0d5837420475443","token":"24399f936b8b65ae","seq":731392,"ver":"v3.5.1"},"status":"active","used":false}
+[2026-03-03 23:30:52] Generated verification URL - "token=a556e3fdde240cd5e73f9f45ea872b97"
+[2026-03-03 23:30:52] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-03-03 23:30:52] Sessions file exists - true
+[2026-03-03 23:30:52] Sessions file writable - true
+[2026-03-03 23:30:52] Directory writable - true
+[2026-03-03 23:30:52] Existing file content length - 50006
+[2026-03-03 23:30:52] Loaded existing sessions count - 56
+[2026-03-03 23:30:52] Added session to array, total sessions - 57
+[2026-03-03 23:30:52] Attempting to save sessions.json
+[2026-03-03 23:30:52] file_put_contents result - 50906
+[2026-03-03 23:30:52] Successfully wrote sessions.json, bytes written - 50906
+[2026-03-03 23:30:52] Verification: read back file, length - 50906
+[2026-03-03 23:30:52] Verification: JSON decode result - "success"
+[2026-03-03 23:30:52] Session verification successful
+[2026-03-03 23:30:52] Sending success response
+[2026-03-03 23:40:38] === SESSION CREATION STARTED ===
+[2026-03-03 23:40:38] Request method - "POST"
+[2026-03-03 23:40:38] Raw input - "{\"identifier\":\"client_verify\"}"
+[2026-03-03 23:40:38] Decoded input - {"identifier":"client_verify"}
+[2026-03-03 23:40:38] Identifier after trim - "client_verify"
+[2026-03-03 23:40:38] Generated verification ID - "5,)q+%Q_CP-AqVeC0_{!%U23!OpdNq-d&%;qt.=I+VEeucQBWs..."
+[2026-03-03 23:40:38] Generated session token - "38bc90a29371b14bb24f14fd576241a1"
+[2026-03-03 23:40:38] Generated security params - {"ts":1772581238,"nonce":"c03d9af72b84b5df9cf7cd76bbba9aaf","hash":"3f19a218f44f24af80590aa3c4b54a6f597f3360","sig":"b0464bad1c7a46df551fdc84","token":"8a277247ab5ff183","seq":478168,"ver":"v2.1.5"}
+[2026-03-03 23:40:38] Created session data - {"id":"5,)q+%Q_CP-AqVeC0_{!%U23!OpdNq-d&%;qt.=I+VEeucQBWs2R!Zj6%6;qv$Y9f9.]&_bz$d.sezLBOWtK%#SmGdgd<CVZ&3P<7+te>|{Fl;>c.6_#pE,?ZtKjyg?TU+%Jp#lEy%2srCLmH9cY7dMK%i5i4EZJCiA.","token":"38bc90a29371b14bb24f14fd576241a1","identifier":"client_verify","created_at":1772581238,"expires_at":1772582138,"security":{"ts":1772581238,"nonce":"c03d9af72b84b5df9cf7cd76bbba9aaf","hash":"3f19a218f44f24af80590aa3c4b54a6f597f3360","sig":"b0464bad1c7a46df551fdc84","token":"8a277247ab5ff183","seq":478168,"ver":"v2.1.5"},"status":"active","used":false}
+[2026-03-03 23:40:38] Generated verification URL - "token=38bc90a29371b14bb24f14fd576241a1"
+[2026-03-03 23:40:38] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-03-03 23:40:38] Sessions file exists - true
+[2026-03-03 23:40:38] Sessions file writable - true
+[2026-03-03 23:40:38] Directory writable - true
+[2026-03-03 23:40:38] Existing file content length - 50906
+[2026-03-03 23:40:38] Loaded existing sessions count - 57
+[2026-03-03 23:40:38] Added session to array, total sessions - 58
+[2026-03-03 23:40:38] Attempting to save sessions.json
+[2026-03-03 23:40:38] file_put_contents result - 51806
+[2026-03-03 23:40:38] Successfully wrote sessions.json, bytes written - 51806
+[2026-03-03 23:40:38] Verification: read back file, length - 51806
+[2026-03-03 23:40:38] Verification: JSON decode result - "success"
+[2026-03-03 23:40:38] Session verification successful
+[2026-03-03 23:40:38] Sending success response
+[2026-03-03 23:40:38] === SESSION CREATION STARTED ===
+[2026-03-03 23:40:38] Request method - "POST"
+[2026-03-03 23:40:38] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-03-03 23:40:38] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-03-03 23:40:38] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-03-03 23:40:38] Generated verification ID - "&qql:k;Q#gU2suVq!Q+(2f|MW{$tikpT!EjW$D3*RY1##LVaKY..."
+[2026-03-03 23:40:38] Generated session token - "ddcfad2d89b622e1bea95cab2522ce6a"
+[2026-03-03 23:40:38] Generated security params - {"ts":1772581238,"nonce":"714d6185f74ab2a5ef5b217aa947f361","hash":"0e77fb649ca336cfaf5e9c46f4f800e655695698","sig":"4bbde79ad54d8690a46a686d","token":"1cac0486475bfd52","seq":367742,"ver":"v6.5.6"}
+[2026-03-03 23:40:38] Created session data - {"id":"&qql:k;Q#gU2suVq!Q+(2f|MW{$tikpT!EjW$D3*RY1##LVaKYJFlTqt^yF%65]l>h-BFUU68Pa%T;1[yvYNpo(9:{Sr]aTu:e1pX,&|(#1zXrpIC__ED#g;MS,F_B}!!sA:%}7FAB97uUTmV>*|ZgQ|*:|HI&TukfOq","token":"ddcfad2d89b622e1bea95cab2522ce6a","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1772581238,"expires_at":1772582138,"security":{"ts":1772581238,"nonce":"714d6185f74ab2a5ef5b217aa947f361","hash":"0e77fb649ca336cfaf5e9c46f4f800e655695698","sig":"4bbde79ad54d8690a46a686d","token":"1cac0486475bfd52","seq":367742,"ver":"v6.5.6"},"status":"active","used":false}
+[2026-03-03 23:40:38] Generated verification URL - "token=ddcfad2d89b622e1bea95cab2522ce6a"
+[2026-03-03 23:40:38] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-03-03 23:40:38] Sessions file exists - true
+[2026-03-03 23:40:38] Sessions file writable - true
+[2026-03-03 23:40:38] Directory writable - true
+[2026-03-03 23:40:38] Existing file content length - 51806
+[2026-03-03 23:40:38] Loaded existing sessions count - 58
+[2026-03-03 23:40:38] Added session to array, total sessions - 59
+[2026-03-03 23:40:38] Attempting to save sessions.json
+[2026-03-03 23:40:38] file_put_contents result - 52755
+[2026-03-03 23:40:38] Successfully wrote sessions.json, bytes written - 52755
+[2026-03-03 23:40:38] Verification: read back file, length - 52755
+[2026-03-03 23:40:38] Verification: JSON decode result - "success"
+[2026-03-03 23:40:38] Session verification successful
+[2026-03-03 23:40:38] Sending success response
+[2026-03-04 00:52:09] === SESSION CREATION STARTED ===
+[2026-03-04 00:52:09] Request method - "POST"
+[2026-03-04 00:52:09] Raw input - "{\"identifier\":\"client_verify\"}"
+[2026-03-04 00:52:09] Decoded input - {"identifier":"client_verify"}
+[2026-03-04 00:52:09] Identifier after trim - "client_verify"
+[2026-03-04 00:52:09] Generated verification ID - "#[UkQo:1q3%|qnU6}3po4-%%eodPbw[HRJMF)e<R<%_}4=Yb@I..."
+[2026-03-04 00:52:09] Generated session token - "c918740a33bc9852180271ebe5240f60"
+[2026-03-04 00:52:09] Generated security params - {"ts":1772585529,"nonce":"82487131bf584252f5ad706c9aa54829","hash":"838a7438ca7cf66f91ff4453da052fc48f29637d","sig":"ca42cfbf00ac812c1b751a6d","token":"e1a2465ecaf21357","seq":270110,"ver":"v6.7.5"}
+[2026-03-04 00:52:09] Created session data - {"id":"#[UkQo:1q3%|qnU6}3po4-%%eodPbw[HRJMF)e<R<%_}4=Yb@I&7YA1X^@*4BmSA=#<Tg$D?UV|p%L{=sL.;o23dhY}ZzYN@iR|m@MzhW:L{myFErNIAqR8]=.1#3o(Sj+wC4KwgzBM[tp]EOy>^NmG*8BUjEqYv6iF-","token":"c918740a33bc9852180271ebe5240f60","identifier":"client_verify","created_at":1772585529,"expires_at":1772586429,"security":{"ts":1772585529,"nonce":"82487131bf584252f5ad706c9aa54829","hash":"838a7438ca7cf66f91ff4453da052fc48f29637d","sig":"ca42cfbf00ac812c1b751a6d","token":"e1a2465ecaf21357","seq":270110,"ver":"v6.7.5"},"status":"active","used":false}
+[2026-03-04 00:52:09] Generated verification URL - "token=c918740a33bc9852180271ebe5240f60"
+[2026-03-04 00:52:09] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-03-04 00:52:09] Sessions file exists - true
+[2026-03-04 00:52:09] Sessions file writable - true
+[2026-03-04 00:52:09] Directory writable - true
+[2026-03-04 00:52:09] Existing file content length - 51806
+[2026-03-04 00:52:09] Loaded existing sessions count - 58
+[2026-03-04 00:52:09] Added session to array, total sessions - 59
+[2026-03-04 00:52:09] Attempting to save sessions.json
+[2026-03-04 00:52:09] file_put_contents result - 52706
+[2026-03-04 00:52:09] Successfully wrote sessions.json, bytes written - 52706
+[2026-03-04 00:52:09] Verification: read back file, length - 52706
+[2026-03-04 00:52:09] Verification: JSON decode result - "success"
+[2026-03-04 00:52:09] Session verification successful
+[2026-03-04 00:52:09] Sending success response
+[2026-03-04 00:52:09] === SESSION CREATION STARTED ===
+[2026-03-04 00:52:09] Request method - "POST"
+[2026-03-04 00:52:09] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-03-04 00:52:09] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-03-04 00:52:09] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-03-04 00:52:09] Generated verification ID - "HiP]K0s&OtYZEiPf],3rAlMXeyUNFF>>rUH$b%&d:?Na<DgTJ&..."
+[2026-03-04 00:52:09] Generated session token - "39b3878253443f534ef8ca53e8bf20ca"
+[2026-03-04 00:52:09] Generated security params - {"ts":1772585529,"nonce":"f50ec2b57b4eabfa416fad37487f86ee","hash":"945deb4f6311cebceeb8581f58345766966d3df0","sig":"efa28a37cb51eabcae2b606f","token":"32447ccd653198b6","seq":595897,"ver":"v7.9.2"}
+[2026-03-04 00:52:09] Created session data - {"id":"HiP]K0s&OtYZEiPf],3rAlMXeyUNFF>>rUH$b%&d:?Na<DgTJ&fm|pJ{2J^oQ&Wx%iVmve^O(oo|szH-Fm;BYn=RwmpUmPqc&B;eSiz@xzmI^{vVV.zG9xGhBC{)qp]y3Xa4cI?=Sq;oY&dCfi_&BhvstF{cqL1J$y?u","token":"39b3878253443f534ef8ca53e8bf20ca","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1772585529,"expires_at":1772586429,"security":{"ts":1772585529,"nonce":"f50ec2b57b4eabfa416fad37487f86ee","hash":"945deb4f6311cebceeb8581f58345766966d3df0","sig":"efa28a37cb51eabcae2b606f","token":"32447ccd653198b6","seq":595897,"ver":"v7.9.2"},"status":"active","used":false}
+[2026-03-04 00:52:09] Generated verification URL - "token=39b3878253443f534ef8ca53e8bf20ca"
+[2026-03-04 00:52:09] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-03-04 00:52:09] Sessions file exists - true
+[2026-03-04 00:52:09] Sessions file writable - true
+[2026-03-04 00:52:09] Directory writable - true
+[2026-03-04 00:52:09] Existing file content length - 52706
+[2026-03-04 00:52:09] Loaded existing sessions count - 59
+[2026-03-04 00:52:09] Added session to array, total sessions - 60
+[2026-03-04 00:52:09] Attempting to save sessions.json
+[2026-03-04 00:52:09] file_put_contents result - 53655
+[2026-03-04 00:52:09] Successfully wrote sessions.json, bytes written - 53655
+[2026-03-04 00:52:09] Verification: read back file, length - 53655
+[2026-03-04 00:52:09] Verification: JSON decode result - "success"
+[2026-03-04 00:52:09] Session verification successful
+[2026-03-04 00:52:09] Sending success response
+[2026-03-04 01:06:11] === SESSION CREATION STARTED ===
+[2026-03-04 01:06:11] Request method - "POST"
+[2026-03-04 01:06:11] Raw input - "{\"identifier\":\"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf\"}"
+[2026-03-04 01:06:11] Decoded input - {"identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"}
+[2026-03-04 01:06:11] Identifier after trim - "j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf"
+[2026-03-04 01:06:11] Generated verification ID - "ww]zK5d{!lWx_BLkmq_6HL}TJ|*4$D2K_$4B^6c[sWq%zPptSh..."
+[2026-03-04 01:06:11] Generated session token - "e0070d7a29f71c54d48b0eec36202609"
+[2026-03-04 01:06:11] Generated security params - {"ts":1772586371,"nonce":"77bd4406c821c590c5d71b431624374a","hash":"44f409d9fefa9b4f4802574a7baafe2cf3b8bfdf","sig":"ab06a68650658913a2357662","token":"e81216c599d928b8","seq":587861,"ver":"v2.2.6"}
+[2026-03-04 01:06:11] Created session data - {"id":"ww]zK5d{!lWx_BLkmq_6HL}TJ|*4$D2K_$4B^6c[sWq%zPptShy_HyEVy!I1yz1<;Sb8=YG[:N*r.g.T|5g<;46(l_s<((73kyU80[cVYAf+wmTWo9([LI19iC)GOLVRRKvGQRp8bv4n60@y>%nImiXZ|oq^X.FTo!W*","token":"e0070d7a29f71c54d48b0eec36202609","identifier":"j2t3948t98ewqaujr9832yr5t72389rhwasejdfbweiyufn248rth43789wesf","created_at":1772586371,"expires_at":1772587271,"security":{"ts":1772586371,"nonce":"77bd4406c821c590c5d71b431624374a","hash":"44f409d9fefa9b4f4802574a7baafe2cf3b8bfdf","sig":"ab06a68650658913a2357662","token":"e81216c599d928b8","seq":587861,"ver":"v2.2.6"},"status":"active","used":false}
+[2026-03-04 01:06:11] Generated verification URL - "token=e0070d7a29f71c54d48b0eec36202609"
+[2026-03-04 01:06:11] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-03-04 01:06:11] Sessions file exists - true
+[2026-03-04 01:06:11] Sessions file writable - true
+[2026-03-04 01:06:11] Directory writable - true
+[2026-03-04 01:06:11] Existing file content length - 53685
+[2026-03-04 01:06:11] Loaded existing sessions count - 60
+[2026-03-04 01:06:11] Added session to array, total sessions - 61
+[2026-03-04 01:06:11] Attempting to save sessions.json
+[2026-03-04 01:06:11] file_put_contents result - 54634
+[2026-03-04 01:06:11] Successfully wrote sessions.json, bytes written - 54634
+[2026-03-04 01:06:11] Verification: read back file, length - 54634
+[2026-03-04 01:06:11] Verification: JSON decode result - "success"
+[2026-03-04 01:06:11] Session verification successful
+[2026-03-04 01:06:11] Sending success response
+[2026-03-04 01:06:11] === SESSION CREATION STARTED ===
+[2026-03-04 01:06:11] Request method - "POST"
+[2026-03-04 01:06:11] Raw input - "{\"identifier\":\"client_verify\"}"
+[2026-03-04 01:06:11] Decoded input - {"identifier":"client_verify"}
+[2026-03-04 01:06:11] Identifier after trim - "client_verify"
+[2026-03-04 01:06:11] Generated verification ID - "pd?C(067]inNWoZU?_FEd;EI#FJb])T;V!))$A_G@xCZ_<u^KY..."
+[2026-03-04 01:06:11] Generated session token - "3c5c837a686d12ad5926da58ea042a5c"
+[2026-03-04 01:06:11] Generated security params - {"ts":1772586371,"nonce":"c2c880f293ed9475e9a8e8f35fa42751","hash":"7b8c56e0753a3ae52d0da6fe23da27ba34a5565c","sig":"d21526299bb658f0fe17a744","token":"db7b34c055d16690","seq":948389,"ver":"v1.9.5"}
+[2026-03-04 01:06:11] Created session data - {"id":"pd?C(067]inNWoZU?_FEd;EI#FJb])T;V!))$A_G@xCZ_<u^KYDMFxOIhJI^EnK&(GPN@AY?=1$gngQ281p6]W&,l6aWSC&OX)!mAfc|jEsTv#D;X0f?Bf3eENN3m24DxKSO)cr%0SXxz4Av|&s(V+%Ew0X!O8e+VP4,","token":"3c5c837a686d12ad5926da58ea042a5c","identifier":"client_verify","created_at":1772586371,"expires_at":1772587271,"security":{"ts":1772586371,"nonce":"c2c880f293ed9475e9a8e8f35fa42751","hash":"7b8c56e0753a3ae52d0da6fe23da27ba34a5565c","sig":"d21526299bb658f0fe17a744","token":"db7b34c055d16690","seq":948389,"ver":"v1.9.5"},"status":"active","used":false}
+[2026-03-04 01:06:11] Generated verification URL - "token=3c5c837a686d12ad5926da58ea042a5c"
+[2026-03-04 01:06:11] Sessions file path - "\/home\/NolanI\/web\/polarisone.astroyds.com\/public_html\/security\/sessions.json"
+[2026-03-04 01:06:11] Sessions file exists - true
+[2026-03-04 01:06:11] Sessions file writable - true
+[2026-03-04 01:06:11] Directory writable - true
+[2026-03-04 01:06:11] Existing file content length - 54634
+[2026-03-04 01:06:11] Loaded existing sessions count - 61
+[2026-03-04 01:06:11] Added session to array, total sessions - 62
+[2026-03-04 01:06:11] Attempting to save sessions.json
+[2026-03-04 01:06:11] file_put_contents result - 55534
+[2026-03-04 01:06:11] Successfully wrote sessions.json, bytes written - 55534
+[2026-03-04 01:06:11] Verification: read back file, length - 55534
+[2026-03-04 01:06:11] Verification: JSON decode result - "success"
+[2026-03-04 01:06:11] Session verification successful
+[2026-03-04 01:06:11] Sending success response

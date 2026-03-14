@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Create Age Verification Session</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* PolarisONE Age Verification Styles */
+    .hero-section {
+      background: var(--color-paper);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8);
+    }
+
+    .hero-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-sepia-light);
+      border-radius: 12px;
+      box-shadow: var(--shadow-xl);
+      max-width: 600px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, var(--color-sepia) 0%, var(--color-sepia-light) 100%);
+      padding: var(--space-12) var(--space-8);
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--text-4xl);
+      font-weight: 700;
+      color: var(--color-paper);
+      margin-bottom: var(--space-4);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      color: rgba(245, 242, 235, 0.9);
+      line-height: 1.6;
+      margin-bottom: var(--space-8);
+    }
+
+    .form-section {
+      padding: var(--space-8);
+    }
+
+    .form-group {
+      margin-bottom: var(--space-6);
+    }
+
+    .form-label {
+      font-family: var(--font-headline);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-charcoal);
+      margin-bottom: var(--space-2);
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: var(--space-4) var(--space-5);
+      border: 2px solid var(--color-sepia-light);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-charcoal);
+      background: var(--color-paper);
+      transition: all var(--transition-fast);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: var(--space-4) var(--space-6);
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-headline);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      margin-top: var(--space-4);
+      padding: var(--space-4);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      text-align: center;
+    }
+
+    .error-message {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: var(--color-error);
+    }
+
+    .success-message {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      color: var(--color-success);
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: var(--space-2);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Sleek mode overrides */
+    body.sleek-mode .hero-card {
+      background: var(--color-paper-dark);
+      border-color: var(--color-accent);
+    }
+
+    body.sleek-mode .hero-header {
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+    }
+
+    body.sleek-mode .form-label {
+      color: var(--color-charcoal);
+    }
+
+    body.sleek-mode .form-input {
+      background: var(--color-paper-dark);
+      border-color: var(--color-sepia);
+      color: var(--color-charcoal);
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed;
+      top: var(--space-6);
+      right: var(--space-6);
+      z-index: var(--z-fixed);
+    }
+
+    .theme-btn {
+      padding: var(--space-3);
+      background: var(--color-paper);
+      border: 1px solid var(--color-sepia-light);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-lg);
+    }
+
+    body.sleek-mode .theme-btn {
+      background: var(--color-paper-dark);
+      border-color: var(--color-accent);
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <div class="theme-toggle">
+    <button class="theme-btn" id="themeToggle" title="Toggle theme">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-card">
+      <!-- Hero Header -->
+      <div class="hero-header">
+        <h1 class="hero-title">Age Verification Portal</h1>
+        <p class="hero-subtitle">Create a secure verification session for facial age analysis with enterprise-grade security and AI-powered precision.</p>
+      </div>
+
+      <!-- Form Section -->
+      <div class="form-section">
+        <form id="createForm">
+          <div class="form-group">
+            <label for="identifier" class="form-label">Verification Identifier</label>
+            <input
+              type="text"
+              id="identifier"
+              name="identifier"
+              class="form-input"
+              placeholder="Enter your name or identifier"
+              required
+              maxlength="50"
+            />
+            <p class="form-help" style="font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-charcoal-light); margin-top: var(--space-2);">
+              This will be used to create your unique verification session
+            </p>
+          </div>
+
+          <button type="submit" id="createBtn" class="btn-primary">
+            <span id="btnText">
+              <i class="fas fa-magic mr-2"></i>Create Verification Session
+            </span>
+          </button>
+        </form>
+
+        <div id="message" class="message hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Check for saved theme preference
+    const savedTheme = localStorage.getItem('polaris-theme');
+    if (savedTheme === 'sleek') {
+      body.classList.add('sleek-mode');
+      themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('sleek-mode');
+      const isSleek = body.classList.contains('sleek-mode');
+      localStorage.setItem('polaris-theme', isSleek ? 'sleek' : 'vintage');
+      themeToggle.innerHTML = isSleek ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    // Form submission
+    document.getElementById('createForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const identifier = document.getElementById('identifier').value.trim();
+      console.log('Form submitted with identifier:', identifier);
+
+      if (!identifier) {
+        showMessage('Please enter a valid identifier', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('createBtn');
+      const btnText = document.getElementById('btnText');
+
+      // Show loading state
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="loading-spinner"></span>Creating Session...';
+      hideMessage();
+
+      console.log('Sending request to create_session.php...');
+
+      try {
+        const response = await fetch('create_session.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ identifier })
+        });
+
+        console.log('Response status:', response.status);
+        console.log('Response headers:', Object.fromEntries(response.headers.entries()));
+
+        const responseText = await response.text();
+        console.log('Raw response text:', responseText);
+
+        let data;
+        try {
+          data = JSON.parse(responseText);
+          console.log('Parsed response data:', data);
+        } catch (parseError) {
+          console.error('Failed to parse JSON response:', parseError);
+          throw new Error('Invalid response format from server');
+        }
+
+        if (data.success) {
+          console.log('Session created successfully, redirecting...');
+          const redirectUrl = `estimate.html?${data.verification_url}`;
+          console.log('Redirect URL:', redirectUrl);
+          console.log('Redirect URL length:', redirectUrl.length);
+
+          // Redirect to verification page with the token
+          console.log('Executing redirect...');
+          try {
+            window.location.href = redirectUrl;
+          } catch (redirectError) {
+            console.error('Redirect failed:', redirectError);
+            showMessage('Session created but redirect failed. Please try again.', 'error');
+          }
+        } else {
+          console.error('Server returned error:', data);
+          throw new Error(data.error || 'Failed to create session');
+        }
+      } catch (error) {
+        console.error('Session creation error:', error);
+        showMessage(error.message || 'An error occurred while creating the session', 'error');
+      } finally {
+        btn.disabled = false;
+        btnText.innerHTML = '<i class="fas fa-magic mr-2"></i>Create Verification Session';
+      }
+    });
+
+    function showMessage(text, type) {
+      const message = document.getElementById('message');
+      message.textContent = text;
+      message.className = `message ${type}-message`;
+    }
+
+    function hideMessage() {
+      const message = document.getElementById('message');
+      message.className = 'message hidden';
+    }
+  </script>
+</body>
+</html></content>
+<parameter name="filePath">/home/NolanI/web/polarisone.astroyds.com/public_html/security/index.html

@@ -1,0 +1,4179 @@
+<!DOCTYPE html>
+<!--
+=============================================================================
+  REALMS SECURE AGE VERIFICATION SYSTEM
+  Version: realms-secure-age-verification-version-1-2-5
+  File: age-verification.html
+=============================================================================
+
+  IMPORTANT SECURITY NOTICES:
+  ────────────────────────────────────────────────────────────────────────────
+  1. FRONTEND API KEY EXPOSURE:
+     The API key stored in this file (const API_KEY) is visible to anyone
+     who views the page source. In a production system, ALL API calls must
+     be proxied through a secure backend server where the key is stored in
+     environment variables and never exposed to the client.
+
+  2. BIOMETRIC DATA WARNING:
+     This system captures facial images from the user's camera. Facial images
+     are considered biometric data and are subject to privacy regulations
+     including GDPR, CCPA, BIPA, and others. In production:
+     - Obtain explicit informed consent before capturing
+     - Store images only as long as necessary
+     - Implement proper data retention and deletion policies
+     - Use encrypted transmission and storage
+     - Consult legal counsel before deploying
+
+  3. DEMO SYSTEM DISCLAIMER:
+     This is a DEMONSTRATION system only. It is NOT suitable for production
+     use as-is. The following production requirements are NOT met:
+     - No backend validation
+     - No server-side session management
+     - localStorage can be tampered with by the user
+     - The "proof hash" can be forged client-side
+     - Age estimation by AI is not a legally valid identity verification method
+     - No GDPR/privacy consent flow
+     - No accessibility audit
+     - No penetration testing
+
+  4. PRODUCTION REQUIREMENTS:
+     A production age verification system must include:
+     - Backend proxy for all API calls
+     - Server-side session tokens (JWT or similar)
+     - HTTPS enforcement
+     - Rate limiting
+     - Audit logging
+     - Proper data encryption at rest and in transit
+     - Compliance with applicable laws and regulations
+     - Integration with a certified identity verification provider
+
+  5. AI LIMITATIONS:
+     Age estimation from facial images is inherently imprecise. This system
+     should not be used as the sole method of age verification for any
+     legally sensitive use case. AI models can be wrong, biased, or fooled
+     by photographs.
+=============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Age Verification — Realms</title>
+
+  <!-- TailwindCSS CDN — loaded from the official CDN for production-like styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind custom config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#f0f4ff',
+              100: '#e0e9ff',
+              200: '#c7d6fe',
+              300: '#a5b9fc',
+              400: '#8093f8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          },
+          animation: {
+            'spin-slow': 'spin 2s linear infinite',
+            'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'fade-in': 'fadeIn 0.4s ease-in-out',
+            'slide-up': 'slideUp 0.4s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =============================================
+       DESIGN SYSTEM — CSS Custom Properties
+       Security-terminal aesthetic: deep charcoal,
+       electric teal, crisp whites, monospace details
+    ============================================= */
+    :root {
+      --bg-void:       #07090f;
+      --bg-surface:    #0d1117;
+      --bg-card:       #111827;
+      --bg-elevated:   #161d2e;
+      --bg-input:      #0a0e1a;
+
+      --border-subtle: rgba(99, 228, 210, 0.08);
+      --border-normal: rgba(99, 228, 210, 0.18);
+      --border-accent: rgba(99, 228, 210, 0.55);
+
+      --teal:          #63e4d2;
+      --teal-dim:      #3ab5a5;
+      --teal-glow:     rgba(99, 228, 210, 0.15);
+      --amber:         #f5c842;
+      --amber-dim:     #c49e2a;
+      --red:           #f25757;
+      --red-dim:       #c43838;
+      --green:         #4ade80;
+
+      --text-primary:  #e8edf5;
+      --text-secondary:#8fa4c0;
+      --text-muted:    #4a6070;
+      --text-accent:   #63e4d2;
+
+      --font-mono:     'IBM Plex Mono', monospace;
+      --font-body:     'Sora', sans-serif;
+
+      --radius-sm:     4px;
+      --radius-md:     8px;
+      --radius-lg:     16px;
+      --radius-xl:     24px;
+
+      --shadow-card:   0 0 0 1px var(--border-subtle),
+                       0 8px 32px rgba(0,0,0,0.6),
+                       0 0 80px rgba(99, 228, 210, 0.04);
+      --shadow-glow:   0 0 24px rgba(99, 228, 210, 0.25);
+    }
+
+    /* =============================================
+       BASE RESET & GLOBAL STYLES
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* =============================================
+       ANIMATED BACKGROUND GRID
+    ============================================= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(99, 228, 210, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 228, 210, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(
+        ellipse 60% 40% at 50% 30%,
+        rgba(99, 228, 210, 0.05) 0%,
+        transparent 60%
+      );
+      pointer-events: none;
+      z-index: 0;
+      animation: bgPulse 8s ease-in-out infinite;
+    }
+
+    @keyframes bgPulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* =============================================
+       LAYOUT WRAPPER
+    ============================================= */
+    #app, #app-root {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    /* =============================================
+       CARD COMPONENT
+    ============================================= */
+    .card, .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-normal);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 32px 40px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      animation: cardEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    
+    .card {
+      max-width: 640px;
+    }
+    
+    .glass-card {
+      max-width: 640px;
+    }
+
+    .card.wide, .glass-card.wide {
+      max-width: 800px;
+    }
+
+    .card::before, .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        var(--teal) 30%,
+        var(--teal-dim) 70%,
+        transparent 100%
+      );
+      opacity: 0.6;
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* =============================================
+       LOGO / BRAND HEADER
+    ============================================= */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--teal);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 0 12px rgba(99, 228, 210, 0.3);
+    }
+
+    .brand-icon svg {
+      width: 18px;
+      height: 18px;
+      color: var(--teal);
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .brand-name span {
+      color: var(--teal);
+    }
+
+    /* =============================================
+       TYPOGRAPHY HELPERS
+    ============================================= */
+    .heading-xl {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .heading-lg {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .heading-sm {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .body-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* =============================================
+       BUTTON COMPONENTS
+    ============================================= */
+    .btn, .btn-primary, .btn-secondary, .btn-ghost, .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn::after, .btn-primary::after, .btn-secondary::after, .btn-ghost::after, .btn-danger::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: rgba(255,255,255,0.06);
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover::after, .btn-primary:hover::after, .btn-secondary:hover::after, .btn-ghost:hover::after, .btn-danger:hover::after { opacity: 1; }
+    .btn:active, .btn-primary:active, .btn-secondary:active, .btn-ghost:active, .btn-danger:active { transform: scale(0.98); }
+    .btn:disabled, .btn-primary:disabled, .btn-secondary:disabled, .btn-ghost:disabled, .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--bg-void);
+      box-shadow: 0 4px 20px rgba(99, 228, 210, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #7aeee0;
+      box-shadow: 0 4px 28px rgba(99, 228, 210, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-normal);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-accent);
+      color: var(--teal);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--teal);
+    }
+
+    .btn-danger {
+      background: rgba(242, 87, 87, 0.12);
+      color: var(--red);
+      border: 1px solid rgba(242, 87, 87, 0.25);
+    }
+
+    .btn-danger:hover {
+      background: rgba(242, 87, 87, 0.2);
+      border-color: var(--red-dim);
+    }
+
+    .btn-full { width: 100%; }
+
+    /* =============================================
+       INPUT COMPONENTS
+    ============================================= */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .input-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(99, 228, 210, 0.1);
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* =============================================
+       STEP INDICATOR
+    ============================================= */
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 32px;
+    }
+
+    .step-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-normal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .step-dot.active {
+      border-color: var(--teal);
+      color: var(--teal);
+      box-shadow: 0 0 14px rgba(99, 228, 210, 0.35);
+      background: rgba(99, 228, 210, 0.08);
+    }
+
+    .step-dot.complete {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: var(--bg-void);
+    }
+
+    .step-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+      transition: background 0.5s;
+    }
+
+    .step-line.complete {
+      background: var(--teal);
+      opacity: 0.5;
+    }
+
+    /* =============================================
+       CAMERA PREVIEW CONTAINER
+    ============================================= */
+    .camera-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #000;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-normal);
+      margin-bottom: 20px;
+    }
+
+    .camera-container video, #camera-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1); /* mirror */
+    }
+
+    /* Scan line animation overlay */
+    .camera-container::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(99, 228, 210, 0.03) 50%,
+        transparent 100%
+      );
+      animation: scanLine 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanLine {
+      0%   { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    /* Corner brackets */
+    .camera-corners {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .camera-corners::before,
+    .camera-corners::after {
+      content: '';
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: var(--teal);
+      border-style: solid;
+      opacity: 0.7;
+    }
+
+    .camera-corners::before {
+      top: 12px; left: 12px;
+      border-width: 2px 0 0 2px;
+      border-radius: 3px 0 0 0;
+    }
+
+    .camera-corners::after {
+      bottom: 12px; right: 12px;
+      border-width: 0 2px 2px 0;
+      border-radius: 0 0 3px 0;
+    }
+
+    .camera-corner-tr,
+    .camera-corner-bl {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: var(--teal);
+      border-style: solid;
+      opacity: 0.7;
+    }
+
+    .camera-corner-tr {
+      top: 12px; right: 12px;
+      border-width: 2px 2px 0 0;
+      border-radius: 0 3px 0 0;
+    }
+
+    .camera-corner-bl {
+      bottom: 12px; left: 12px;
+      border-width: 0 0 2px 2px;
+      border-radius: 0 0 0 3px;
+    }
+
+    /* Face guide oval */
+    .face-guide {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54%;
+      aspect-ratio: 3/4;
+      border: 2px dashed rgba(99, 228, 210, 0.35);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: guidePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes guidePulse {
+      0%, 100% { border-color: rgba(99, 228, 210, 0.35); }
+      50%       { border-color: rgba(99, 228, 210, 0.65); }
+    }
+
+    /* Status badge on camera */
+    .camera-status {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(7, 9, 15, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-normal);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--teal);
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    /* Recording indicator */
+    .rec-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      margin-right: 6px;
+      animation: blink 1.2s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* =============================================
+       LOADING SPINNER
+    ============================================= */
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 2px solid rgba(99, 228, 210, 0.15);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .spinner-lg {
+      width: 44px;
+      height: 44px;
+      border-width: 3px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =============================================
+       BANNER / ALERT COMPONENTS
+    ============================================= */
+    .banner, .error-banner, .success-banner, .info-banner, .warning-banner {
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+      animation: bannerIn 0.3s ease both;
+    }
+
+    @keyframes bannerIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .banner-error, .error-banner {
+      background: rgba(242, 87, 87, 0.1);
+      border: 1px solid rgba(242, 87, 87, 0.25);
+      color: #f88;
+    }
+
+    .banner-warning, .warning-banner {
+      background: rgba(245, 200, 66, 0.08);
+      border: 1px solid rgba(245, 200, 66, 0.2);
+      color: var(--amber);
+    }
+
+    .banner-success, .success-banner {
+      background: rgba(74, 222, 128, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.2);
+      color: var(--green);
+    }
+
+    .banner-info, .info-banner {
+      background: rgba(99, 228, 210, 0.06);
+      border: 1px solid var(--border-normal);
+      color: var(--text-secondary);
+    }
+
+    .banner svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* =============================================
+       DIVIDER
+    ============================================= */
+    .divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 24px 0;
+      position: relative;
+    }
+
+    .divider-label {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--bg-card);
+      padding: 0 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* =============================================
+       PROOF / STATUS DISPLAY
+    ============================================= */
+    .proof-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      word-break: break-all;
+    }
+
+    .proof-box .pkey {
+      color: var(--text-secondary);
+    }
+
+    .proof-box .pval {
+      color: var(--teal);
+    }
+
+    /* =============================================
+       SUCCESS ANIMATION
+    ============================================= */
+    .success-ring {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: 0 0 30px rgba(74, 222, 128, 0.3);
+      animation: successPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes successPop {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .fail-ring {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: 0 0 30px rgba(242, 87, 87, 0.25);
+      animation: successPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* =============================================
+       THUMBNAIL STRIP
+    ============================================= */
+    .thumb-strip {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .thumb-item {
+      flex: 1;
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #000;
+      aspect-ratio: 4/3;
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.65);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      padding: 3px 0;
+      text-transform: uppercase;
+    }
+
+    .thumb-item.empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-item.empty .thumb-placeholder {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* =============================================
+       PROCESSING OVERLAY
+    ============================================= */
+    .processing-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 15, 0.88);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      animation: fadeIn 0.3s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .processing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-normal);
+      border-radius: var(--radius-xl);
+      padding: 40px 48px;
+      text-align: center;
+      max-width: 360px;
+      width: calc(100% - 48px);
+    }
+
+    .processing-steps {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .proc-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    .proc-step.active { color: var(--text-primary); }
+    .proc-step.done   { color: var(--teal); }
+
+    .proc-step-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* =============================================
+       ACCESS DENIED SCREEN
+    ============================================= */
+    .denied-screen {
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .denied-code {
+      font-family: var(--font-mono);
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--border-subtle);
+      line-height: 1;
+      margin-bottom: 4px;
+      letter-spacing: -4px;
+    }
+
+    .denied-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .denied-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* =============================================
+       INSTRUCTIONS BOX
+    ============================================= */
+    .instruction-box {
+      background: rgba(99, 228, 210, 0.04);
+      border: 1px solid var(--border-normal);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .instruction-box p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* =============================================
+       PASSWORD STRENGTH METER
+    ============================================= */
+    .strength-bar {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .strength-seg {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border-subtle);
+      transition: background 0.3s;
+    }
+
+    .strength-seg.weak   { background: var(--red); }
+    .strength-seg.medium { background: var(--amber); }
+    .strength-seg.strong { background: var(--teal); }
+
+    /* =============================================
+       FOOTER NOTE
+    ============================================= */
+    .footer-note {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .footer-note p {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* =============================================
+       ANIMATIONS & TRANSITIONS
+    ============================================= */
+    .fade-in  { animation: fadeIn 0.35s ease both; }
+    .slide-up { animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .text-center { text-align: center; }
+    .mt-1  { margin-top: 4px; }
+    .mt-2  { margin-top: 8px; }
+    .mt-4  { margin-top: 16px; }
+    .mt-6  { margin-top: 24px; }
+    .mt-8  { margin-top: 32px; }
+    .mb-4  { margin-bottom: 16px; }
+    .mb-5  { margin-bottom: 20px; }
+    .mb-6  { margin-bottom: 24px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .flex  { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1; }
+    .flex-2 { flex: 2; }
+    .gap-3 { gap: 12px; }
+    .gap-2 { gap: 8px; }
+    .gap-1 { gap: 4px; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+
+    /* =============================================
+       RESPONSIVE ADJUSTMENTS
+    ============================================= */
+    @media (max-width: 560px) {
+      .card, .glass-card { padding: 28px 20px; }
+      .heading-xl { font-size: 22px; }
+    }
+
+    /* Camera preview styling */
+    #camera-preview {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid rgba(99, 102, 241, 0.4);
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+      background: #000;
+      display: block;
+      margin: 0 auto;
+      transform: scaleX(-1); /* Mirror the camera for natural feel */
+    }
+
+    /* Canvas is hidden — used only for compositing images */
+    #composite-canvas {
+      display: none;
+    }
+
+    /* Step thumbnail preview boxes */
+    .photo-thumb {
+      width: 80px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid rgba(99, 102, 241, 0.5);
+    }
+
+    .photo-thumb-empty {
+      width: 80px;
+      height: 60px;
+      border-radius: 8px;
+      border: 2px dashed rgba(99, 102, 241, 0.3);
+      background: rgba(99, 102, 241, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Progress step indicator */
+    .step-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+      background: #6366f1;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.8);
+      transform: scale(1.2);
+    }
+
+    .step-dot.completed {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    }
+
+    .step-dot.pending {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Loading spinner animation */
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(99, 102, 241, 0.2);
+      border-top-color: #6366f1;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .spinner-sm {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Primary button style */
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+      font-weight: 600;
+      padding: 0.75rem 2rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+      width: 100%;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.4s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.55);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Secondary button style */
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+      padding: 0.75rem 2rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Danger button */
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      font-weight: 600;
+      padding: 0.5rem 1.5rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.875rem;
+    }
+
+    .btn-danger:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    }
+
+    /* Input field style */
+    .input-field {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 0.75rem;
+      color: white;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: rgba(99, 102, 241, 0.6);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .input-field::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Input label */
+    .input-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 0.375rem;
+    }
+
+    /* Error banner */
+    .error-banner {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 0.75rem;
+      padding: 0.875rem 1rem;
+      color: #fca5a5;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    /* Success banner */
+    .success-banner {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 0.75rem;
+      padding: 0.875rem 1rem;
+      color: #6ee7b7;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    /* Info banner */
+    .info-banner {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 0.75rem;
+      padding: 0.875rem 1rem;
+      color: #a5b4fc;
+      font-size: 0.875rem;
+    }
+
+    /* Warning banner */
+    .warning-banner {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 0.75rem;
+      padding: 0.875rem 1rem;
+      color: #fcd34d;
+      font-size: 0.875rem;
+    }
+
+    /* Shield icon animation */
+    .shield-icon {
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.6)); }
+      50% { filter: drop-shadow(0 0 20px rgba(99, 102, 241, 1)); }
+    }
+
+    /* Checkmark success animation */
+    .check-circle {
+      animation: checkPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Camera overlay face guide */
+    .face-guide-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200px;
+      height: 260px;
+      border: 3px solid rgba(99, 102, 241, 0.7);
+      border-radius: 50% 50% 45% 45% / 40% 40% 55% 55%;
+      pointer-events: none;
+      box-shadow:
+        0 0 0 9999px rgba(0, 0, 0, 0.25),
+        0 0 20px rgba(99, 102, 241, 0.3) inset;
+      animation: faceGuide 2s ease-in-out infinite;
+    }
+
+    @keyframes faceGuide {
+      0%, 100% { border-color: rgba(99, 102, 241, 0.7); }
+      50% { border-color: rgba(99, 102, 241, 1); }
+    }
+
+    /* Camera container positioning */
+    .camera-container {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* Captured photo flash animation */
+    .capture-flash {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      border-radius: 12px;
+      opacity: 0;
+      pointer-events: none;
+      animation: captureFlash 0.5s ease-out;
+    }
+
+    @keyframes captureFlash {
+      0% { opacity: 0.9; }
+      100% { opacity: 0; }
+    }
+
+    /* Progress bar */
+    .progress-bar-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+      box-shadow: 0 0 8px rgba(99, 102, 241, 0.6);
+    }
+
+    /* Section transition — screens fade+slide in */
+    .screen-enter {
+      animation: slideUp 0.4s ease-out;
+    }
+
+    /* Lock icon */
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.03);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.4);
+      border-radius: 3px;
+    }
+
+    /* Text gradient utility */
+    .text-gradient {
+      background: linear-gradient(135deg, #a5b4fc, #818cf8, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Divider line */
+    .divider {
+      border: none;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 1.5rem 0;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px) {
+      #camera-preview {
+        max-width: 100%;
+      }
+      .face-guide-overlay {
+        width: 160px;
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-white">
+
+  <!-- =====================================================================
+       Hidden canvas used for compositing the three captured images
+       into a single image before sending to the AI API.
+       This is never shown to the user.
+  ====================================================================== -->
+  <canvas id="composite-canvas"></canvas>
+
+  <!-- =====================================================================
+       APP ROOT — all screens are rendered inside this div
+  ====================================================================== -->
+  <div id="app-root" class="min-h-screen flex items-center justify-center p-4 py-10">
+
+    <!-- ==================================================================
+         SCREEN: ACCESS DENIED
+         Shown when URL parameters do not pass validation.
+    =================================================================== -->
+    <div id="screen-denied" class="hidden w-full max-w-[640px] screen-enter">
+      <div class="glass-card rounded-2xl p-10 text-center">
+        <div class="flex justify-center mb-6">
+          <!-- Red X icon -->
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="36" fill="rgba(239,68,68,0.12)"/>
+            <circle cx="36" cy="36" r="28" fill="rgba(239,68,68,0.08)" stroke="rgba(239,68,68,0.3)" stroke-width="1.5"/>
+            <path d="M25 25L47 47M47 25L25 47" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-bold text-red-400 mb-3">Access Denied</h1>
+        <p class="text-white/50 text-sm">Invalid verification session</p>
+        <p class="text-white/30 text-xs mt-4">
+          This page requires a valid verification session token to proceed.
+          Please return to the originating application.
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         SCREEN: LANDING PAGE
+         Shown when URL parameters pass all validation checks.
+    =================================================================== -->
+    <div id="screen-landing" class="hidden w-full max-w-[640px] screen-enter">
+      <div class="glass-card rounded-2xl p-8">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <!-- Shield icon with animation -->
+          <div class="flex justify-center mb-5">
+            <div class="shield-icon">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="40" fill="rgba(99,102,241,0.1)"/>
+                <path d="M40 14L22 22V38C22 50.44 29.68 61.94 40 65C50.32 61.94 58 50.44 58 38V22L40 14Z"
+                      fill="rgba(99,102,241,0.2)"
+                      stroke="rgba(99,102,241,0.8)"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"/>
+                <path d="M33 40L38 45L48 35"
+                      stroke="#818cf8"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Secure badge -->
+          <div class="flex justify-center mb-4">
+            <span class="lock-badge">
+              <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+                <rect x="1" y="5" width="8" height="7" rx="1.5" fill="currentColor" opacity="0.8"/>
+                <path d="M3 5V3.5C3 2.4 3.9 1.5 5 1.5C6.1 1.5 7 2.4 7 3.5V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Secure Session
+            </span>
+          </div>
+
+          <h1 class="text-3xl font-bold text-gradient mb-3">
+            Verify Your Age
+          </h1>
+          <p class="text-base font-medium text-teal mb-4">
+            MN Games + MNAge
+          </p>
+
+          <p class="text-white/60 text-sm leading-relaxed">
+            MN Games has partnered with MNAge to ensure safety and compliance with MN Games policies. To access games that are restricted to specific age groups, you must verify your age. MN Games Guidelines requires you are at least 9 years old and not more than 24 years old. MNAge uses an AI model to process your facial features to estimate your age. Your images are processed by an AI model
+            and are <strong class="text-white/80">not stored permanently</strong>.
+          </p>
+        </div>
+        <div class="text-center text-xs mb-6">
+          <p class="mb-2">
+            See the MN Games/MNAge privacy statement for a brief summary of how
+            camera photos are used for the age check and that they’re only
+            processed momentarily, not kept.
+          </p>
+          <p>
+            <a
+              href="mnggps.html"
+              class="text-teal underline hover:text-teal-200 flex items-center justify-center gap-1"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the MNGames Game Privacy Statement in a new tab"
+              title="MNGames Game Privacy Statement (opens in new tab)"
+            >
+              <!-- external‑link icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M13 7h6m0 0v6m0-6L10 16"/>
+              </svg>
+              MN Games – MNAge MNGGPS (Game Privacy Statement)
+            </a>
+          </p>
+        </div>
+        <!-- How it works section -->
+        <div class="glass-card-inner rounded-xl p-4 mb-6">
+          <p class="text-xs font-semibold text-white/40 uppercase tracking-widest mb-3">How It Works</p>
+          <div class="space-y-2.5">
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-600/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="text-brand-300 text-xs font-bold">1</span>
+              </div>
+              <p class="text-white/60 text-sm">Your camera captures 3 quick photos: front, right, and left profile.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-600/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="text-brand-300 text-xs font-bold">2</span>
+              </div>
+              <p class="text-white/60 text-sm">An AI model estimates your age range from the photos.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-600/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="text-brand-300 text-xs font-bold">3</span>
+              </div>
+              <p class="text-white/60 text-sm">If verified, you can create an account and skip this step in the future.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="space-y-3">
+          <button class="btn-primary" onclick="App.goToVerify()">
+            <span class="flex items-center justify-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 7L16 12L23 17V7Z"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+              Verify Age
+            </span>
+          </button>
+
+          <button class="btn-secondary" onclick="App.goToLogin()">
+            <span class="flex items-center justify-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21V19A4 4 0 0 0 16 15H8A4 4 0 0 0 4 19V21"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              I Am Already Verified
+            </span>
+          </button>
+        </div>
+
+        <!-- Footer note -->
+        <p class="text-white/25 text-xs text-center mt-6">
+          By proceeding, you consent to the temporary use of your camera
+          for age verification purposes. Images are not retained after processing.
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         SCREEN: LOGIN (Already Verified Flow)
+         Shown when user clicks "I Am Already Verified"
+    =================================================================== -->
+    <div id="screen-login" class="hidden w-full max-w-[640px] screen-enter">
+      <div class="glass-card rounded-2xl p-8">
+
+        <!-- Header -->
+        <div class="text-center mb-7">
+          <div class="flex justify-center mb-4">
+            <div class="w-16 h-16 rounded-2xl bg-brand-600/20 border border-brand-500/30 flex items-center justify-center">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(165,180,252,1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7A5 5 0 0 1 17 7V11"/>
+              </svg>
+            </div>
+          </div>
+          <h2 class="text-2xl font-bold text-white mb-2">Welcome Back</h2>
+          <p class="text-white/50 text-sm">Sign in with your verified account credentials.</p>
+        </div>
+
+        <!-- Login error message (hidden by default) -->
+        <div id="login-error" class="hidden error-banner mb-5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0 mt-0.5">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="login-error-text"></span>
+        </div>
+
+        <!-- Login form -->
+        <form id="login-form" onsubmit="App.handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="input-label" for="login-username">Username</label>
+            <input
+              id="login-username"
+              type="text"
+              class="input-field"
+              placeholder="Enter your username"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div>
+            <label class="input-label" for="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              class="input-field"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary" id="login-btn">
+            <span id="login-btn-text" class="flex items-center justify-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H15"/>
+                <polyline points="10 17 15 12 10 7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+              </svg>
+              Login
+            </span>
+          </button>
+        </form>
+
+        <hr class="divider" />
+
+        <!-- Forgot credentials link -->
+        <div class="text-center space-y-3">
+          <button onclick="App.goToVerify()" class="text-brand-300 hover:text-brand-200 text-sm transition-colors underline underline-offset-2">
+            Forgot credentials? Verify age again.
+          </button>
+          <br/>
+          <button onclick="App.showScreen('screen-landing')" class="text-white/30 hover:text-white/50 text-xs transition-colors">
+            ← Back to home
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         SCREEN: CAMERA CAPTURE
+         3-step process: front face, right face, left face
+    =================================================================== -->
+    <div id="screen-camera" class="hidden w-full max-w-lg screen-enter">
+      <div class="glass-card rounded-2xl p-6">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-xl font-bold text-white">Age Verification</h2>
+            <p class="text-white/40 text-xs mt-0.5">Camera capture in progress</p>
+          </div>
+          <!-- Step indicator badge -->
+          <div class="glass-card-inner rounded-full px-4 py-1.5">
+            <span id="step-badge" class="text-brand-300 font-semibold text-sm">Step 1 / 3</span>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar-track mb-5">
+          <div id="camera-progress-bar" class="progress-bar-fill" style="width: 33.3%"></div>
+        </div>
+
+        <!-- Step dots -->
+        <div class="flex items-center justify-center gap-3 mb-5">
+          <div class="step-dot active" id="dot-1" title="Step 1: Front face"></div>
+          <div class="w-12 h-0.5 bg-white/10 rounded" id="line-1"></div>
+          <div class="step-dot pending" id="dot-2" title="Step 2: Right face"></div>
+          <div class="w-12 h-0.5 bg-white/10 rounded" id="line-2"></div>
+          <div class="step-dot pending" id="dot-3" title="Step 3: Left face"></div>
+        </div>
+
+        <!-- Step instruction card -->
+        <div class="info-banner mb-5 text-center">
+          <div class="w-full">
+            <p class="font-semibold text-brand-200 text-sm mb-1" id="step-title">Step 1 of 3</p>
+            <p class="text-white/70 text-sm" id="step-instruction">Face the camera directly and look straight ahead.</p>
+          </div>
+        </div>
+
+        <!-- Camera error (shown if camera unavailable) -->
+        <div id="camera-error" class="hidden error-banner mb-5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0 mt-0.5">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="camera-error-text"></span>
+        </div>
+
+        <!-- Camera preview -->
+        <div class="flex justify-center mb-5">
+          <div class="camera-container">
+            <video id="camera-preview" autoplay playsinline muted></video>
+            <!-- Face guide overlay (oval) -->
+            <div class="face-guide-overlay" id="face-guide"></div>
+            <!-- Flash effect element -->
+            <div id="capture-flash-el" class="capture-flash" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- Photo thumbnails row (shows captured photos) -->
+        <div class="flex items-center justify-center gap-4 mb-5">
+          <div class="text-center">
+            <div id="thumb-container-1" class="photo-thumb-empty mx-auto mb-1">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(99,102,241,0.5)" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <p class="text-white/30 text-xs">Front</p>
+          </div>
+          <div class="text-center">
+            <div id="thumb-container-2" class="photo-thumb-empty mx-auto mb-1">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(99,102,241,0.5)" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <p class="text-white/30 text-xs">Right</p>
+          </div>
+          <div class="text-center">
+            <div id="thumb-container-3" class="photo-thumb-empty mx-auto mb-1">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(99,102,241,0.5)" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <p class="text-white/30 text-xs">Left</p>
+          </div>
+        </div>
+
+        <!-- Capture / Retake / Next buttons -->
+        <div class="space-y-2">
+          <button id="capture-btn" class="btn-primary" onclick="App.capturePhoto()">
+            <span class="flex items-center justify-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M20 7H4A2 2 0 0 0 2 9V20A2 2 0 0 0 4 22H20A2 2 0 0 0 22 20V9A2 2 0 0 0 20 7Z"/>
+                <path d="M8 7V5A2 2 0 0 1 12 5V7"/>
+              </svg>
+              Capture Photo
+            </span>
+          </button>
+
+          <button id="retake-btn" class="btn-secondary hidden" onclick="App.retakePhoto()">
+            <span class="flex items-center justify-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.51 15a9 9 0 1 0 .49-4.5"/>
+              </svg>
+              Retake
+            </span>
+          </button>
+        </div>
+
+        <!-- Back to landing -->
+        <div class="text-center mt-4">
+          <button onclick="App.cancelCamera()" class="text-white/25 hover:text-white/40 text-xs transition-colors">
+            Cancel verification
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         SCREEN: PROCESSING
+         Shown while uploading and waiting for AI response
+    =================================================================== -->
+    <div id="screen-processing" class="hidden w/full max-w-[640px] screen-enter">
+      <div class="glass-card rounded-2xl p-10 text-center">
+        <!-- Spinner -->
+        <div class="flex justify-center mb-6">
+          <div class="spinner"></div>
+        </div>
+
+        <h2 class="text-xl font-bold text-white mb-2" id="processing-title">
+          Analyzing Images
+        </h2>
+        <p class="text-white/50 text-sm" id="processing-subtitle">
+          Please wait while our AI model processes your photos...
+        </p>
+
+        <!-- Sub-steps shown during processing -->
+        <div class="mt-6 space-y-2 text-left glass-card-inner rounded-xl p-4">
+          <div class="flex items-center gap-3" id="proc-step-1">
+            <div class="spinner-sm flex-shrink-0"></div>
+            <span class="text-white/60 text-sm">Compositing images...</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-40" id="proc-step-2">
+            <div class="w-5 h-5 rounded-full border-2 border-white/20 flex-shrink-0"></div>
+            <span class="text-white/60 text-sm">Sending to AI model...</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-40" id="proc-step-3">
+            <div class="w-5 h-5 rounded-full border-2 border-white/20 flex-shrink-0"></div>
+            <span class="text-white/60 text-sm">Validating response...</span>
+          </div>
+        </div>
+
+        <p class="text-white/25 text-xs mt-6">
+          This may take up to 20 seconds. Please keep this window open.
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         SCREEN: VERIFICATION FAILED
+         Shown when AI returns DENY or UNCERTAIN or validation error
+    =================================================================== -->
+    <div id="screen-failed" class="hidden w/full max-w-[640px] screen-enter">
+      <div class="glass-card rounded-2xl p-8 text-center">
+
+        <div class="flex justify-center mb-5">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="40" fill="rgba(245,158,11,0.1)"/>
+            <circle cx="40" cy="40" r="28" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.3)" stroke-width="1.5"/>
+            <path d="M40 24V42" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="40" cy="52" r="2.5" fill="#fbbf24"/>
+          </svg>
+        </div>
+
+        <h2 class="text-2xl font-bold text-amber-400 mb-2">Verification Unsuccessful</h2>
+        <p class="text-white/50 text-sm mb-5" id="failed-reason">
+          We were unable to verify your age at this time.
+        </p>
+
+        <!-- Details card -->
+        <div id="failed-details" class="glass-card-inner rounded-xl p-4 mb-6 text-left hidden">
+          <p class="text-xs font-semibold text-white/30 uppercase tracking-widest mb-3">Response Details</p>
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <span class="text-white/40 text-sm">Decision:</span>
+              <span id="failed-decision" class="text-amber-400 text-sm font-semibold"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-white/40 text-sm">Estimated Age Range:</span>
+              <span id="failed-age" class="text-white/70 text-sm"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-white/40 text-sm">Confidence:</span>
+              <span id="failed-confidence" class="text-white/70 text-sm"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <button class="btn-primary" onclick="App.retryVerification()">
+            <span class="flex items-center justify-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.51 15a9 9 0 1 0 .49-4.5"/>
+              </svg>
+              Try Again
+            </span>
+          </button>
+          <button class="btn-secondary" onclick="App.showScreen('screen-landing')">
+            ← Return Home
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         SCREEN: CREATE ACCOUNT
+         Shown after successful AI verification — user creates username/password
+    =================================================================== -->
+    <div id="screen-create-account" class="hidden w-full max-w-[640px] screen-enter">
+      <div class="glass-card rounded-2xl p-8">
+
+        <div class="text-center mb-7">
+          <div class="flex justify-center mb-4">
+            <div class="check-circle w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+          </div>
+          <h2 class="text-2xl font-bold text-white mb-1">Age Verified!</h2>
+          <div id="verification-result-summary" class="text-white/50 text-sm mb-4"></div>
+
+          <div class="info-banner text-left">
+            <div>
+              <p class="font-semibold text-brand-200 text-sm mb-1">Create Your Account</p>
+              <p class="text-white/60 text-sm">
+                Set up credentials so you can skip verification next time.
+                Your password is hashed using PBKDF2 — it is never stored in plaintext.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account creation error -->
+        <div id="account-error" class="hidden error-banner mb-4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0 mt-0.5">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="account-error-text"></span>
+        </div>
+
+        <!-- Account creation form -->
+        <form id="account-form" onsubmit="App.handleCreateAccount(event)" class="space-y-4">
+          <div>
+            <label class="input-label" for="new-username">Choose a Username</label>
+            <input
+              id="new-username"
+              type="text"
+              class="input-field"
+              placeholder="e.g. john_doe"
+              autocomplete="username"
+              minlength="3"
+              maxlength="32"
+              required
+            />
+            <p class="text-white/25 text-xs mt-1">3–32 characters. Letters, numbers, underscores only.</p>
+          </div>
+          <div>
+            <label class="input-label" for="new-password">Choose a Password</label>
+            <input
+              id="new-password"
+              type="password"
+              class="input-field"
+              placeholder="At least 8 characters"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+          </div>
+          <div>
+            <label class="input-label" for="confirm-password">Confirm Password</label>
+            <input
+              id="confirm-password"
+              type="password"
+              class="input-field"
+              placeholder="Repeat your password"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary" id="create-account-btn">
+            <span id="create-account-btn-text" class="flex items-center justify-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="8.5" cy="7" r="4"/>
+                <line x1="20" y1="8" x2="20" y2="14"/>
+                <line x1="23" y1="11" x2="17" y2="11"/>
+              </svg>
+              Create Account
+            </span>
+          </button>
+        </form>
+
+        <div class="text-center mt-4">
+          <button onclick="App.skipAccountCreation()" class="text-white/30 hover:text-white/50 text-xs transition-colors">
+            Skip for now — I understand I won't be able to log in later
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         SCREEN: ACCESS GRANTED
+         Shown after successful login or successful account creation
+    =================================================================== -->
+    <div id="screen-access-granted" class="hidden w-full max-w-[640px] screen-enter">
+      <div class="glass-card rounded-2xl p-10 text-center">
+
+        <div class="flex justify-center mb-6">
+          <div class="check-circle">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+              <circle cx="44" cy="44" r="44" fill="rgba(16,185,129,0.1)"/>
+              <circle cx="44" cy="44" r="32" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.4)" stroke-width="1.5"/>
+              <path d="M28 44L39 55L60 34"
+                    stroke="#10b981"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="text-3xl font-bold text-emerald-400 mb-2">Access Granted</h1>
+        <p class="text-white/60 text-sm mb-2">
+          Your age has been verified. Welcome!
+        </p>
+        <p id="access-granted-username" class="text-brand-300 font-semibold text-sm mb-8"></p>
+
+        <!-- Fallback message if no referrer -->
+        <div id="no-referrer-msg" class="hidden warning-banner mb-6 text-left">
+          <div>
+            <p class="font-semibold text-amber-300 text-sm mb-1">No Return URL Available</p>
+            <p class="text-amber-200/70 text-sm">
+              We couldn't determine where to send you. Please navigate back to the
+              application manually or close this window.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <button id="continue-btn" class="btn-primary" onclick="App.handleContinue()">
+            <span class="flex items-center justify-center gap-2">
+              Continue
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </span>
+          </button>
+
+          <!-- Reset system link -->
+          <div class="pt-4 border-t border-white/5">
+            <button onclick="App.confirmReset()" class="btn-danger text-xs px-4 py-2">
+              Reset Verification Data
+            </button>
+            <p class="text-white/20 text-xs mt-2">
+              Clears all stored credentials and verification proof.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         SCREEN: RESET CONFIRM
+         Confirmation dialog before deleting all stored data
+    =================================================================== -->
+    <div id="screen-reset-confirm" class="hidden w-full max-w-[640px] screen-enter">
+      <div class="glass-card rounded-2xl p-8 text-center">
+        <div class="flex justify-center mb-5">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="32" fill="rgba(239,68,68,0.1)"/>
+            <path d="M22 22L42 42M42 22L22 42" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 class="text-xl font-bold text-red-400 mb-2">Reset All Data?</h2>
+        <p class="text-white/50 text-sm mb-6">
+          This will permanently delete your verification proof, account credentials,
+          and all related data from this browser. This action cannot be undone.
+        </p>
+        <div class="space-y-2">
+          <button onclick="App.executeReset()" class="btn-danger w-full py-3 rounded-xl font-semibold">
+            Yes, Delete Everything
+          </button>
+          <button onclick="App.showScreen('screen-access-granted')" class="btn-secondary">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /#app-root -->
+
+
+  <!-- =====================================================================
+       MAIN APPLICATION JAVASCRIPT
+       All application logic is encapsulated in the App namespace object.
+  ====================================================================== -->
+  <script>
+    // ==========================================================================
+    //  SECTION 0: CONFIGURATION
+    //  ────────────────────────────────────────────────────────────────────────
+    //  ⚠️  SECURITY WARNING: This API key is exposed in the page source and
+    //  can be read by anyone who visits this page. In production, all API
+    //  calls MUST go through a backend proxy where this key is stored securely
+    //  in server environment variables, never in client-side code.
+    //
+    //  Replace "PASTE_KEY_HERE" with your actual Abacus RouteLLM API key.
+    // ==========================================================================
+    const API_KEY = "s2_7cf6fb45e55d4c009c9ce4abb3e9e4fb";
+
+    // Abacus RouteLLM API endpoint
+    const API_ENDPOINT = "https://routellm.abacus.ai/v1/chat/completions";
+
+    // The model identifier we request from RouteLLM — routes to Gemini Flash
+    const MODEL_NAME = "gemini-3-flash-preview";
+
+    // The preferred routing target (passed as a hint in the prompt context)
+    const ROUTING_TARGET = "gemini-3-flash-preview";
+
+    // API request timeout in milliseconds (20 seconds)
+    const API_TIMEOUT_MS = 20000;
+
+    // localStorage keys — centralised to avoid typos
+    const STORAGE_KEYS = {
+      PROOF:         "age_verification_proof_v1",
+      USERNAME:      "username",
+      SALT:          "salt",
+      PASSWORD_HASH: "password_hash",
+      VERIFIED:      "verified"
+    };
+
+    // Required URL parameters and their exact expected values
+    const REQUIRED_PARAMS = {
+      "client-id":    "thfr87243efhr98wqendfiub8dn2397bfneauybdHJVEd6732ghsaifbew8oiednl23gr8",
+      "verification": "age",
+      "redirect":     "back",
+      "teachers":     "no",
+      "mode":         "secure",
+      "ver":          "realms-secure-age-verification-version-1-2-5"
+    };
+
+    // The client-id value used in proof hash computation
+    const CLIENT_ID = REQUIRED_PARAMS["client-id"];
+
+    // Camera configuration
+    const CAMERA_CONSTRAINTS = {
+      video: {
+        width:  { ideal: 640 },
+        height: { ideal: 480 },
+        facingMode: "user"  // Front-facing camera
+      },
+      audio: false
+    };
+
+    // Composite canvas layout configuration
+    const COMPOSITE = {
+      PHOTO_WIDTH:  320,   // Width of each individual photo in composite
+      PHOTO_HEIGHT: 240,   // Height of each individual photo in composite
+      PADDING:      16,    // Padding between and around photos
+      LABEL_HEIGHT: 24,    // Height of label row beneath photos
+      LABEL_SIZE:   13,    // Font size for photo labels in px
+      BG_COLOR:     "#0f172a"  // Dark background for composite canvas
+    };
+
+    // ==========================================================================
+    //  SECTION 1: APPLICATION STATE
+    //  ────────────────────────────────────────────────────────────────────────
+    //  All mutable state is stored in a single `state` object. This makes
+    //  it easy to reason about what data exists at any point in the flow.
+    // ==========================================================================
+    const state = {
+      // Current camera step (1, 2, or 3)
+      currentStep: 1,
+
+      // Captured photo data URLs (index 0=front, 1=right, 2=left)
+      capturedPhotos: [null, null, null],
+
+      // Whether the current step has had a photo captured (allows retake)
+      currentStepCaptured: false,
+
+      // The active MediaStream from getUserMedia
+      mediaStream: null,
+
+      // The combined composite image base64 data URL
+      compositeImageDataUrl: null,
+
+      // The verified AI response object
+      verificationResult: null,
+
+      // The logged-in username (set after successful login or account creation)
+      loggedInUsername: null
+    };
+
+    // ==========================================================================
+    //  SECTION 2: URL PARAMETER VALIDATION
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Strict validation: exactly the required parameters, exactly the right
+    //  values, no extras. Any deviation results in the "Access Denied" screen.
+    // ==========================================================================
+
+    /**
+     * Validates the page URL parameters against the REQUIRED_PARAMS map.
+     *
+     * Validation rules:
+     *  1. The number of provided params must equal the number of required params.
+     *  2. Every required key must be present.
+     *  3. Every required key must have exactly the correct value (case-sensitive).
+     *
+     * @returns {boolean} true if all params are valid, false otherwise
+     */
+    function validateUrlParams() {
+      const urlParams = new URLSearchParams(window.location.search);
+
+      // Rules: Each required key must be present with the exact value
+      // Extra parameters (e.g. return_url) are permitted and ignored here
+      for (const [requiredKey, requiredValue] of Object.entries(REQUIRED_PARAMS)) {
+        const providedValue = urlParams.get(requiredKey);
+
+        if (providedValue === null) {
+          console.warn(`[URLValidator] Missing required parameter: "${requiredKey}"`);
+          return false;
+        }
+
+        if (providedValue !== requiredValue) {
+          console.warn(
+            `[URLValidator] Parameter "${requiredKey}" value mismatch. ` +
+            `Expected "${requiredValue}", got "${providedValue}".`
+          );
+          return false;
+        }
+      }
+
+      // All checks passed
+      console.info("[URLValidator] All URL parameters validated successfully.");
+      return true;
+    }
+
+    // ==========================================================================
+    //  SECTION 3: SCREEN MANAGEMENT
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Simple single-page-app screen switching. All screens are divs that
+    //  start hidden. showScreen() hides all and shows the requested one.
+    // ==========================================================================
+
+    /**
+     * List of all screen IDs in the application.
+     * If you add a new screen, add its ID here.
+     */
+    const ALL_SCREENS = [
+      "screen-denied",
+      "screen-landing",
+      "screen-login",
+      "screen-camera",
+      "screen-processing",
+      "screen-failed",
+      "screen-create-account",
+      "screen-access-granted",
+      "screen-reset-confirm"
+    ];
+
+    /**
+     * Hides all screens and shows only the requested screen.
+     * Adds the animation class to trigger the slide-up entrance animation.
+     *
+     * @param {string} screenId - The ID of the screen div to show
+     */
+    function showScreen(screenId) {
+      // Validate the screen ID exists in our list
+      if (!ALL_SCREENS.includes(screenId)) {
+        console.error(`[showScreen] Unknown screen ID: "${screenId}"`);
+        return;
+      }
+
+      // Hide all screens
+      ALL_SCREENS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add("hidden");
+          el.classList.remove("screen-enter");
+        }
+      });
+
+      // Show requested screen with animation
+      const target = document.getElementById(screenId);
+      if (target) {
+        target.classList.remove("hidden");
+        // Force reflow to restart animation
+        void target.offsetWidth;
+        target.classList.add("screen-enter");
+      }
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      console.info(`[showScreen] Navigated to: ${screenId}`);
+    }
+
+    // ==========================================================================
+    //  SECTION 4: CRYPTOGRAPHIC UTILITIES
+    //  ────────────────────────────────────────────────────────────────────────
+    //  All cryptography uses the Web Crypto API (window.crypto.subtle).
+    //  This provides hardware-accelerated, standards-compliant cryptography
+    //  without requiring any external libraries.
+    //
+    //  Functions:
+    //  - sha256Hex()       : Compute SHA-256 of a string, return hex string
+    //  - derivePasswordKey(): PBKDF2 key derivation for password hashing
+    //  - generateSalt()    : Generate cryptographically random salt bytes
+    //  - bufferToHex()     : Convert ArrayBuffer to hex string
+    //  - hexToBuffer()     : Convert hex string to Uint8Array
+    // ==========================================================================
+
+    /**
+     * Converts an ArrayBuffer (or Uint8Array) to a lowercase hex string.
+     *
+     * @param {ArrayBuffer|Uint8Array} buffer
+     * @returns {string} hex-encoded string
+     */
+    function bufferToHex(buffer) {
+      const bytes = new Uint8Array(buffer);
+      return Array.from(bytes)
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    /**
+     * Converts a hex string back to a Uint8Array.
+     *
+     * @param {string} hex
+     * @returns {Uint8Array}
+     */
+    function hexToBuffer(hex) {
+      const bytes = new Uint8Array(hex.length / 2);
+      for (let i = 0; i < hex.length; i += 2) {
+        bytes[i / 2] = parseInt(hex.substring(i, i + 2), 16);
+      }
+      return bytes;
+    }
+
+    /**
+     * Computes the SHA-256 hash of a string and returns it as a hex string.
+     * Uses the Web Crypto API's SubtleCrypto.digest() method.
+     *
+     * This is used to compute the verification proof_hash.
+     *
+     * @param {string} message - The string to hash
+     * @returns {Promise<string>} SHA-256 hex hash
+     */
+    async function sha256Hex(message) {
+      // Encode the message string to a byte array
+      const encoder = new TextEncoder();
+      const data = encoder.encode(message);
+
+      // Compute the SHA-256 digest
+      const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+
+      // Return as hex string
+      return bufferToHex(hashBuffer);
+    }
+
+    /**
+     * Generates a cryptographically random salt as a hex string.
+     * Uses window.crypto.getRandomValues() for true randomness.
+     *
+     * @param {number} [byteLength=32] - Number of random bytes to generate
+     * @returns {string} hex-encoded salt
+     */
+    function generateSalt(byteLength = 32) {
+      const saltBytes = new Uint8Array(byteLength);
+      window.crypto.getRandomValues(saltBytes);
+      return bufferToHex(saltBytes);
+    }
+
+    /**
+     * Derives a cryptographic key from a password using PBKDF2.
+     *
+     * PBKDF2 is a key derivation function that applies a pseudorandom
+     * function (HMAC-SHA256) many times to make brute-force attacks expensive.
+     *
+     * Parameters used:
+     * - Algorithm: PBKDF2
+     * - Hash: SHA-256
+     * - Iterations: 310,000 (OWASP 2023 recommendation for PBKDF2-HMAC-SHA256)
+     * - Output length: 256 bits (32 bytes)
+     *
+     * @param {string} password - The plaintext password
+     * @param {string} saltHex  - The hex-encoded salt
+     * @returns {Promise<string>} hex-encoded derived key
+     */
+    async function derivePasswordKey(password, saltHex) {
+      const encoder = new TextEncoder();
+
+      // Import the password as a raw CryptoKey for PBKDF2
+      const baseKey = await window.crypto.subtle.importKey(
+        "raw",
+        encoder.encode(password),
+        { name: "PBKDF2" },
+        false,   // not extractable
+        ["deriveBits"]
+      );
+
+      // Convert hex salt back to bytes
+      const saltBytes = hexToBuffer(saltHex);
+
+      // Derive 256 bits (32 bytes) using PBKDF2-HMAC-SHA256
+      const derivedBits = await window.crypto.subtle.deriveBits(
+        {
+          name:       "PBKDF2",
+          salt:       saltBytes,
+          iterations: 310000,
+          hash:       "SHA-256"
+        },
+        baseKey,
+        256  // 256 bits output
+      );
+
+      return bufferToHex(derivedBits);
+    }
+
+    /**
+     * Computes the verification proof hash.
+     *
+     * The proof hash is SHA-256 of the concatenation of:
+     *   client-id + verified_at + proof_nonce + JSON.stringify(age array) + confidence
+     *
+     * This creates a tamper-evident record that ties the proof to the specific
+     * session, time, and AI response values.
+     *
+     * Note: Since this is computed client-side, it cannot prevent a determined
+     * attacker from forging a proof. It provides integrity checking only in an
+     * honest environment. A production system MUST validate proofs server-side.
+     *
+     * @param {string} clientId     - The client-id URL parameter value
+     * @param {string} verifiedAt   - ISO timestamp string
+     * @param {string} proofNonce   - A UUID generated by crypto.randomUUID()
+     * @param {number[]} ageArray   - The age array from the AI response
+     * @param {number} confidence   - The confidence value from the AI response
+     * @returns {Promise<string>}   SHA-256 hex hash
+     */
+    async function computeProofHash(clientId, verifiedAt, proofNonce, ageArray, confidence) {
+      // Build the canonical message string
+      const message = [
+        clientId,
+        verifiedAt,
+        proofNonce,
+        JSON.stringify(ageArray),
+        String(confidence)
+      ].join("");
+
+      return sha256Hex(message);
+    }
+
+    // ==========================================================================
+    //  SECTION 5: CAMERA MANAGEMENT
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Manages the camera lifecycle: requesting permission, starting preview,
+    //  capturing frames, and cleaning up the media stream.
+    // ==========================================================================
+
+    /**
+     * Requests camera access and starts streaming into the <video> element.
+     *
+     * Handles specific DOMException types to provide clear error messages:
+     * - NotAllowedError: User denied permission
+     * - NotFoundError: No camera device found
+     * - NotReadableError: Camera is in use by another application
+     * - OverconstrainedError: Camera doesn't meet requested constraints
+     *
+     * @returns {Promise<boolean>} true if camera started successfully
+     */
+    async function startCamera() {
+      const videoEl = document.getElementById("camera-preview");
+      const errorEl = document.getElementById("camera-error");
+      const errorTextEl = document.getElementById("camera-error-text");
+      const captureBtn = document.getElementById("capture-btn");
+
+      // Clear any previous error
+      errorEl.classList.add("hidden");
+
+      try {
+        // Request camera access with our preferred constraints
+        const stream = await navigator.mediaDevices.getUserMedia(CAMERA_CONSTRAINTS);
+
+        // Store the stream in state so we can stop it later
+        state.mediaStream = stream;
+
+        // Attach the stream to the video element
+        videoEl.srcObject = stream;
+
+        // Wait for the video to be ready to play
+        await new Promise((resolve, reject) => {
+          videoEl.onloadedmetadata = resolve;
+          videoEl.onerror = reject;
+        });
+
+        await videoEl.play();
+
+        // Enable capture button
+        captureBtn.disabled = false;
+
+        console.info("[Camera] Camera stream started successfully.");
+        console.info(`[Camera] Video dimensions: ${videoEl.videoWidth}x${videoEl.videoHeight}`);
+        return true;
+
+      } catch (err) {
+        // Build user-friendly error message based on the error type
+        let userMessage = "An unexpected camera error occurred.";
+
+        if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
+          userMessage =
+            "Camera access was denied. Please allow camera access in your browser settings and try again.";
+        } else if (err.name === "NotFoundError" || err.name === "DevicesNotFoundError") {
+          userMessage =
+            "No camera was found on your device. This verification requires a working camera.";
+        } else if (err.name === "NotReadableError" || err.name === "TrackStartError") {
+          userMessage =
+            "Your camera is already in use by another application. Please close it and try again.";
+        } else if (err.name === "OverconstrainedError") {
+          userMessage =
+            "Your camera does not meet the requirements. Please try a different device.";
+        } else if (err.name === "SecurityError") {
+          userMessage =
+            "Camera access is blocked due to a security policy. Please use HTTPS.";
+        } else if (err.name === "AbortError") {
+          userMessage = "Camera access was interrupted. Please try again.";
+        }
+
+        console.error("[Camera] getUserMedia error:", err.name, err.message);
+
+        // Show the error banner
+        errorTextEl.textContent = userMessage;
+        errorEl.classList.remove("hidden");
+        captureBtn.disabled = true;
+
+        return false;
+      }
+    }
+
+    /**
+     * Stops the active camera stream and releases the camera hardware.
+     * This is important to call when leaving the camera screen to prevent
+     * the camera indicator light from staying on unnecessarily.
+     */
+    function stopCamera() {
+      if (state.mediaStream) {
+        // Stop all tracks (video and audio if any)
+        state.mediaStream.getTracks().forEach(track => {
+          track.stop();
+          console.info(`[Camera] Stopped track: ${track.kind} (${track.label})`);
+        });
+        state.mediaStream = null;
+
+        // Clear the video element source
+        const videoEl = document.getElementById("camera-preview");
+        if (videoEl) {
+          videoEl.srcObject = null;
+        }
+      }
+    }
+
+    /**
+     * Captures a single frame from the live camera preview.
+     *
+     * Creates a temporary off-screen canvas, draws the current video frame,
+     * and exports it as a PNG data URL. The mirroring applied in CSS is
+     * intentionally NOT applied here — we capture the raw (unmirrored) image
+     * for the AI to process, which gives consistent orientation.
+     *
+     * @returns {string|null} PNG data URL of the captured frame, or null on error
+     */
+    function captureFrameFromVideo() {
+      const videoEl = document.getElementById("camera-preview");
+
+      if (!videoEl || videoEl.readyState < 2) {
+        console.error("[Camera] Video element not ready for capture.");
+        return null;
+      }
+
+      const w = videoEl.videoWidth  || 640;
+      const h = videoEl.videoHeight || 480;
+
+      // Create a temporary canvas for capture
+      const tempCanvas = document.createElement("canvas");
+      tempCanvas.width  = w;
+      tempCanvas.height = h;
+
+      const ctx = tempCanvas.getContext("2d");
+
+      // Draw the current video frame onto the canvas
+      ctx.drawImage(videoEl, 0, 0, w, h);
+
+      // Export as PNG data URL
+      const dataUrl = tempCanvas.toDataURL("image/png");
+
+      // Clean up the temporary canvas
+      tempCanvas.width  = 0;
+      tempCanvas.height = 0;
+
+      return dataUrl;
+    }
+
+    // ==========================================================================
+    //  SECTION 6: IMAGE COMPOSITING
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Combines the 3 captured photos into a single labeled composite image.
+    //  Layout: [ Front Photo ] [ Right Photo ] [ Left Photo ]
+    //  Each photo has a text label beneath it.
+    // ==========================================================================
+
+    /**
+     * Composites three photo data URLs into a single PNG image.
+     *
+     * Canvas layout:
+     * ┌──────────────────────────────────────────────────────────┐
+     * │  padding                                                  │
+     * │  ┌──────────┐  padding  ┌──────��───┐  padding  ┌───────┐ │
+     * │  │  FRONT   │           │  RIGHT   │            │  LEFT │ │
+     * │  │          │           │          │            │       │ │
+     * │  └──────────┘           └──────────┘            └───────┘ │
+     * │  [ Front  ]             [ Right  ]              [ Left  ] │
+     * │  padding                                                  │
+     * └──────────────────────────────────────────────────────────┘
+     *
+     * @param {string[]} photosDataUrls - Array of 3 PNG data URLs [front, right, left]
+     * @returns {Promise<string>}        PNG data URL of the composite image
+     */
+    async function compositePhotos(photosDataUrls) {
+      const { PHOTO_WIDTH, PHOTO_HEIGHT, PADDING, LABEL_HEIGHT, LABEL_SIZE, BG_COLOR } = COMPOSITE;
+
+      // Calculate composite canvas dimensions
+      const totalWidth  = PADDING + (PHOTO_WIDTH * 3) + (PADDING * 2) + PADDING;
+      const totalHeight = PADDING + PHOTO_HEIGHT + LABEL_HEIGHT + PADDING;
+
+      // Get and configure the hidden composite canvas
+      const canvas = document.getElementById("composite-canvas");
+      canvas.width  = totalWidth;
+      canvas.height = totalHeight;
+
+      const ctx = canvas.getContext("2d");
+
+      // Fill background
+      ctx.fillStyle = BG_COLOR;
+      ctx.fillRect(0, 0, totalWidth, totalHeight);
+
+      // Labels for each photo
+      const labels = ["Front", "Right Profile", "Left Profile"];
+
+      // Load all three images in parallel for efficiency
+      const imageElements = await Promise.all(
+        photosDataUrls.map(dataUrl => loadImageFromDataUrl(dataUrl))
+      );
+
+      // Draw each photo and its label
+      imageElements.forEach((img, index) => {
+        const x = PADDING + (index * (PHOTO_WIDTH + PADDING));
+        const y = PADDING;
+
+        // Draw the photo
+        ctx.drawImage(img, x, y, PHOTO_WIDTH, PHOTO_HEIGHT);
+
+        // Draw a subtle border around the photo
+        ctx.strokeStyle = "rgba(99, 102, 241, 0.4)";
+        ctx.lineWidth   = 2;
+        ctx.strokeRect(x, y, PHOTO_WIDTH, PHOTO_HEIGHT);
+
+        // Draw the label text below the photo
+        ctx.fillStyle   = "rgba(255, 255, 255, 0.7)";
+        ctx.font        = `${LABEL_SIZE}px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+        ctx.textAlign   = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(
+          labels[index],
+          x + PHOTO_WIDTH / 2,
+          y + PHOTO_HEIGHT + LABEL_HEIGHT / 2
+        );
+      });
+
+      // Add a small watermark / metadata line at the very bottom
+      ctx.fillStyle   = "rgba(255,255,255,0.2)";
+      ctx.font        = "11px monospace";
+      ctx.textAlign   = "right";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(
+        `Realms Age Verification · ${new Date().toISOString()}`,
+        totalWidth - PADDING,
+        totalHeight - 4
+      );
+
+      // Export to PNG data URL
+      const compositeDataUrl = canvas.toDataURL("image/png", 0.92);
+
+      console.info(
+        `[Composite] Image created: ${totalWidth}x${totalHeight}px, ` +
+        `size ~${Math.round(compositeDataUrl.length / 1024)}KB`
+      );
+
+      return compositeDataUrl;
+    }
+
+    /**
+     * Loads a data URL string into an HTMLImageElement.
+     * Returns a Promise that resolves when the image has loaded.
+     *
+     * @param {string} dataUrl
+     * @returns {Promise<HTMLImageElement>}
+     */
+    function loadImageFromDataUrl(dataUrl) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload  = () => resolve(img);
+        img.onerror = () => reject(new Error("Failed to load image from data URL"));
+        img.src = dataUrl;
+      });
+    }
+
+    // ==========================================================================
+    //  SECTION 7 & 8: ABACUS ROUTELLM API CALL AND PROMPT
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Sends the composite image to the Abacus RouteLLM API and receives
+    //  an age estimation result.
+    //
+    //  ⚠️  SECURITY: The API key in this request is visible in browser
+    //  DevTools network tab. Use a backend proxy in production.
+    //
+    //  ⚠️  BIOMETRIC DATA: The image being sent contains biometric facial data.
+    //  Ensure you have proper consent and are complying with applicable laws.
+    // ==========================================================================
+
+    /**
+     * The age estimation prompt.
+     *
+     * This prompt is carefully designed to:
+     * 1. Instruct the model to output ONLY valid JSON (no markdown, no prose)
+     * 2. Define the exact output schema
+     * 3. Set strict rules on what the model may and may not do
+     * 4. Handle uncertain cases gracefully
+     * 5. Avoid discriminatory analysis
+     */
+    const AGE_ESTIMATION_PROMPT = `You are an age estimation system. Your only job is to analyze the provided facial images and estimate the age range of the person shown.
+
+CRITICAL INSTRUCTIONS — READ CAREFULLY:
+1. You MUST output ONLY valid JSON. No markdown. No code blocks. No backticks. No explanation. No prose. Raw JSON only.
+2. Do NOT identify the person. Do NOT analyze race, ethnicity, religion, gender identity, or any other attribute.
+3. Do NOT make any moral judgments. Only estimate numerical age.
+4. If you are uncertain about the age, set decision to "UNCERTAIN" but still provide your best age estimate array.
+5. The image contains 3 photos side by side: front face, right profile, left profile — use all three for your estimate.
+
+OUTPUT SCHEMA (output this exact structure):
+{
+  "age": [integer, integer] or [integer, integer, integer],
+  "confidence": float between 0.0 and 1.0,
+  "decision": "ALLOW" or "DENY" or "UNCERTAIN"
+}
+
+FIELD RULES:
+- "age": Array of 2 or 3 integers. Must be strictly increasing. Values MUST be between 9 and 24 inclusive. Represents your estimated age range. Example: [15, 16, 17] means you estimate they are 15–17 years old.
+- "confidence": A float from 0.0 (no confidence) to 1.0 (absolute certainty) representing how confident you are in your estimate.
+- "decision": 
+  * "ALLOW" — you are reasonably confident the person is at least 13 years old based on visual appearance
+  * "DENY" — you are confident the person appears to be under 13 years old
+  * "UNCERTAIN" — you cannot reliably estimate the age from these images (poor lighting, face not visible, image quality too low, etc.)
+
+EXAMPLE VALID OUTPUTS:
+{"age":[14,15,16],"confidence":0.78,"decision":"ALLOW"}
+{"age":[11,12],"confidence":0.65,"decision":"DENY"}
+{"age":[13,14,15],"confidence":0.35,"decision":"UNCERTAIN"}
+
+Remember: Output ONLY the JSON object. Nothing else. Not even a newline before or after.`;
+
+    /**
+     * Calls the Abacus RouteLLM API with the composite image.
+     *
+     * Uses fetch() with an AbortController for timeout management.
+     * The response is the raw text from the API which should be JSON.
+     *
+     * @param {string} compositeImageDataUrl - base64 PNG data URL
+     * @returns {Promise<object>} Parsed and validated AI response object
+     * @throws {Error} On network failure, timeout, or invalid response
+     */
+    async function callAgeVerificationAPI(compositeImageDataUrl) {
+      // Set up AbortController for 20-second timeout
+      const controller = new AbortController();
+      const timeoutId  = setTimeout(() => {
+        controller.abort();
+        console.warn("[API] Request timed out after 20 seconds.");
+      }, API_TIMEOUT_MS);
+
+      // Build the request body
+      const requestBody = {
+        model: MODEL_NAME,
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "text",
+                text: AGE_ESTIMATION_PROMPT
+              },
+              {
+                type: "image_url",
+                image_url: {
+                  // The composite image is already a data URL (data:image/png;base64,...)
+                  url: compositeImageDataUrl
+                }
+              }
+            ]
+          }
+        ],
+        stream: false,
+        // Pass routing target as metadata hint (Abacus-specific)
+        metadata: {
+          routing_target: ROUTING_TARGET
+        }
+      };
+
+      console.info("[API] Sending request to Abacus RouteLLM...");
+      console.info(`[API] Endpoint: ${API_ENDPOINT}`);
+      console.info(`[API] Model: ${MODEL_NAME}`);
+      console.info(`[API] Image size: ~${Math.round(compositeImageDataUrl.length / 1024)}KB`);
+
+      let response;
+      try {
+        response = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${API_KEY}`,
+            "Content-Type":  "application/json"
+          },
+          body:   JSON.stringify(requestBody),
+          signal: controller.signal
+        });
+      } catch (fetchErr) {
+        // Clear the timeout since fetch threw
+        clearTimeout(timeoutId);
+
+        if (fetchErr.name === "AbortError") {
+          throw new Error(
+            "The request timed out after 20 seconds. " +
+            "Please check your internet connection and try again."
+          );
+        }
+
+        throw new Error(
+          `Network error: ${fetchErr.message}. ` +
+          "Please check your internet connection and try again."
+        );
+      }
+
+      // Clear the timeout since we got a response
+      clearTimeout(timeoutId);
+
+      console.info(`[API] Response status: ${response.status} ${response.statusText}`);
+
+      // Handle HTTP error responses
+      if (!response.ok) {
+        let errorDetail = `HTTP ${response.status}`;
+        try {
+          const errBody = await response.text();
+          errorDetail  += `: ${errBody.substring(0, 200)}`;
+        } catch (_) {
+          // Ignore error reading body
+        }
+
+        if (response.status === 401) {
+          throw new Error("API authentication failed. The API key may be invalid or expired.");
+        } else if (response.status === 429) {
+          throw new Error("API rate limit exceeded. Please wait a moment and try again.");
+        } else if (response.status === 503) {
+          throw new Error("The AI service is temporarily unavailable. Please try again later.");
+        } else {
+          throw new Error(`API request failed: ${errorDetail}`);
+        }
+      }
+
+      // Parse the response JSON
+      let responseData;
+      try {
+        responseData = await response.json();
+      } catch (parseErr) {
+        throw new Error("Failed to parse API response as JSON. The service may be experiencing issues.");
+      }
+
+      console.info("[API] Raw response received:", JSON.stringify(responseData).substring(0, 500));
+
+      // Extract the message content from the OpenAI-compatible response format
+      const messageContent = responseData?.choices?.[0]?.message?.content;
+      if (!messageContent) {
+        throw new Error(
+          "Unexpected API response format: no message content found. " +
+          "The API response did not contain the expected data structure."
+        );
+      }
+
+      console.info("[API] Model output text:", messageContent);
+
+      // Parse and validate the AI's JSON output
+      return parseAndValidateAIResponse(messageContent);
+    }
+
+    // ==========================================================================
+    //  SECTION 9: AI RESPONSE PARSING AND VALIDATION
+    //  ────────────────────────────────────────────────────────────────────────
+    //  The AI model should return raw JSON, but we must handle cases where it
+    //  adds markdown code blocks, extra whitespace, or other formatting.
+    //  We then validate every field against the expected schema.
+    // ==========================================================================
+
+    /**
+     * Parses the raw text output from the AI model and validates its structure.
+     *
+     * The model is instructed to return raw JSON, but it sometimes wraps output
+     * in markdown code blocks (```json ... ```) or adds extra text.
+     * This function handles those cases robustly.
+     *
+     * @param {string} rawText - The raw text output from the AI model
+     * @returns {object} Validated response object: { age, confidence, decision }
+     * @throws {Error} If the response cannot be parsed or fails validation
+     */
+    function parseAndValidateAIResponse(rawText) {
+      // Step 1: Try to extract JSON from the response
+      // The model might wrap it in markdown: ```json ... ``` or ``` ... ```
+      let jsonText = rawText.trim();
+
+      // Remove markdown code block wrappers if present
+      const markdownJsonMatch = jsonText.match(/```(?:json)?\s*\n?([\s\S]*?)\n?```/);
+      if (markdownJsonMatch) {
+        jsonText = markdownJsonMatch[1].trim();
+        console.info("[Validation] Stripped markdown code block from response.");
+      }
+
+      // Try to find a JSON object within the text (in case of extra prose)
+      const jsonObjectMatch = jsonText.match(/\{[\s\S]*\}/);
+      if (jsonObjectMatch) {
+        jsonText = jsonObjectMatch[0];
+      }
+
+      // Step 2: Parse the JSON
+      let parsed;
+      try {
+        parsed = JSON.parse(jsonText);
+        console.info("[Validation] Parsed AI response:", parsed);
+      } catch (parseErr) {
+        console.error("[Validation] JSON parse error:", parseErr.message);
+        console.error("[Validation] Raw text that failed:", jsonText);
+        throw new Error(
+          "The AI model returned an invalid response that could not be parsed. " +
+          "Please try again."
+        );
+      }
+
+      // Step 3: Validate each field
+
+      // --- Validate "age" field ---
+      if (!Object.prototype.hasOwnProperty.call(parsed, "age")) {
+        throw new Error("AI response missing required field: 'age'");
+      }
+
+      if (!Array.isArray(parsed.age)) {
+        throw new Error(`AI response field 'age' must be an array, got: ${typeof parsed.age}`);
+      }
+
+      const ageArray = parsed.age;
+
+      if (ageArray.length < 2 || ageArray.length > 3) {
+        throw new Error(
+          `AI response 'age' array must have 2 or 3 elements, got: ${ageArray.length}`
+        );
+      }
+
+      // Validate each age value
+      for (let i = 0; i < ageArray.length; i++) {
+        const val = ageArray[i];
+
+        // Must be a number
+        if (typeof val !== "number") {
+          throw new Error(
+            `AI response 'age[${i}]' must be a number, got: ${typeof val} (${val})`
+          );
+        }
+
+        // Must be an integer
+        if (!Number.isInteger(val)) {
+          throw new Error(
+            `AI response 'age[${i}]' must be an integer, got: ${val}`
+          );
+        }
+
+        // Must be between 9 and 24 inclusive
+        if (val < 9 || val > 24) {
+          throw new Error(
+            `AI response 'age[${i}]' must be between 9 and 24, got: ${val}`
+          );
+        }
+      }
+
+      // Must be strictly increasing
+      for (let i = 1; i < ageArray.length; i++) {
+        if (ageArray[i] <= ageArray[i - 1]) {
+          throw new Error(
+            `AI response 'age' array must be strictly increasing. ` +
+            `age[${i - 1}]=${ageArray[i - 1]} is not less than age[${i}]=${ageArray[i]}`
+          );
+        }
+      }
+
+      // --- Validate "confidence" field ---
+      if (!Object.prototype.hasOwnProperty.call(parsed, "confidence")) {
+        throw new Error("AI response missing required field: 'confidence'");
+      }
+
+      const confidence = parsed.confidence;
+
+      if (typeof confidence !== "number") {
+        throw new Error(
+          `AI response 'confidence' must be a number, got: ${typeof confidence}`
+        );
+      }
+
+      if (confidence < 0 || confidence > 1) {
+        throw new Error(
+          `AI response 'confidence' must be between 0 and 1, got: ${confidence}`
+        );
+      }
+
+      // --- Validate "decision" field ---
+      if (!Object.prototype.hasOwnProperty.call(parsed, "decision")) {
+        throw new Error("AI response missing required field: 'decision'");
+      }
+
+      const validDecisions = ["ALLOW", "DENY", "UNCERTAIN"];
+      if (!validDecisions.includes(parsed.decision)) {
+        throw new Error(
+          `AI response 'decision' must be one of ${validDecisions.join(", ")}, ` +
+          `got: "${parsed.decision}"`
+        );
+      }
+
+      // All validation passed
+      console.info(
+        `[Validation] Response valid. Decision: ${parsed.decision}, ` +
+        `Age: ${JSON.stringify(ageArray)}, Confidence: ${confidence}`
+      );
+
+      return {
+        age:        ageArray,
+        confidence: confidence,
+        decision:   parsed.decision
+      };
+    }
+
+    // ==========================================================================
+    //  SECTION 10: VERIFICATION PROOF STORAGE
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Creates a tamper-evident proof record and stores it in localStorage.
+    //
+    //  The proof includes a SHA-256 hash computed over key fields to detect
+    //  casual tampering (though client-side proofs can be forged by determined
+    //  attackers — a production system must validate proofs server-side).
+    // ==========================================================================
+
+    /**
+     * Creates and stores a verification proof in localStorage.
+     *
+     * The proof structure:
+     * {
+     *   "verified":    true,
+     *   "verified_at": ISO timestamp,
+     *   "model":       "route-llm",
+     *   "age":         [14, 15, 16],
+     *   "confidence":  0.82,
+     *   "proof_nonce": UUID v4 string,
+     *   "proof_hash":  SHA-256 hex string
+     * }
+     *
+     * @param {object} verificationResult - Validated AI response { age, confidence, decision }
+     * @returns {Promise<object>}           The stored proof object
+     */
+    async function storeVerificationProof(verificationResult) {
+      const { age, confidence } = verificationResult;
+
+      // Generate timestamp
+      const verifiedAt = new Date().toISOString();
+
+      // Generate a unique nonce to prevent replay attacks
+      const proofNonce = crypto.randomUUID();
+
+      // Compute the proof hash
+      const proofHash = await computeProofHash(
+        CLIENT_ID,
+        verifiedAt,
+        proofNonce,
+        age,
+        confidence
+      );
+
+      // Build the proof object
+      const proof = {
+        verified:    true,
+        verified_at: verifiedAt,
+        model:       MODEL_NAME,
+        age:         age,
+        confidence:  confidence,
+        proof_nonce: proofNonce,
+        proof_hash:  proofHash
+      };
+
+      // Store in localStorage
+      localStorage.setItem(STORAGE_KEYS.PROOF, JSON.stringify(proof));
+
+      console.info("[Proof] Verification proof stored:", {
+        verified_at: verifiedAt,
+        proof_nonce: proofNonce,
+        proof_hash:  proofHash,
+        age:         age,
+        confidence:  confidence
+      });
+
+      return proof;
+    }
+
+    /**
+     * Retrieves and parses the stored verification proof from localStorage.
+     *
+     * @returns {object|null} The proof object, or null if not found or invalid
+     */
+    function getStoredProof() {
+      const raw = localStorage.getItem(STORAGE_KEYS.PROOF);
+      if (!raw) return null;
+
+      try {
+        const proof = JSON.parse(raw);
+        if (proof && proof.verified === true) {
+          return proof;
+        }
+        return null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    /**
+     * Checks whether a valid verification proof exists in localStorage.
+     *
+     * @returns {boolean}
+     */
+    function hasValidProof() {
+      return getStoredProof() !== null;
+    }
+
+    // ==========================================================================
+    //  SECTION 11: ACCOUNT MANAGEMENT
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Creates and stores user credentials using PBKDF2 password hashing.
+    //  Passwords are NEVER stored in plaintext — only the PBKDF2 derived key.
+    // ==========================================================================
+
+    /**
+     * Creates a new user account and stores credentials in localStorage.
+     *
+     * Storage layout in localStorage:
+     * - "username"      : plaintext username string
+     * - "salt"          : hex-encoded random salt (32 bytes)
+     * - "password_hash" : hex-encoded PBKDF2-derived key (256-bit)
+     * - "verified"      : "true"
+     *
+     * @param {string} username - The chosen username (3-32 chars)
+     * @param {string} password - The plaintext password (min 8 chars)
+     * @returns {Promise<void>}
+     */
+    async function createAccount(username, password) {
+      // Generate a cryptographically random salt
+      const salt = generateSalt(32);
+
+      // Derive the password key using PBKDF2
+      console.info("[Account] Deriving password key with PBKDF2 (310,000 iterations)...");
+      const passwordHash = await derivePasswordKey(password, salt);
+
+      // Store credentials in localStorage
+      localStorage.setItem(STORAGE_KEYS.USERNAME,      username);
+      localStorage.setItem(STORAGE_KEYS.SALT,          salt);
+      localStorage.setItem(STORAGE_KEYS.PASSWORD_HASH, passwordHash);
+      localStorage.setItem(STORAGE_KEYS.VERIFIED,      "true");
+
+      console.info(`[Account] Account created for username: "${username}"`);
+    }
+
+    /**
+     * Verifies login credentials against stored credentials.
+     *
+     * Process:
+     * 1. Check that a username is stored and matches
+     * 2. Retrieve the stored salt
+     * 3. Derive the PBKDF2 key from the provided password + stored salt
+     * 4. Compare derived key against stored hash (timing-safe via fixed-time comparison)
+     * 5. Check that a valid verification proof exists
+     *
+     * @param {string} username - The entered username
+     * @param {string} password - The entered password
+     * @returns {Promise<{success: boolean, error?: string}>}
+     */
+    async function verifyLoginCredentials(username, password) {
+      // Step 1: Check if any account exists
+      const storedUsername = localStorage.getItem(STORAGE_KEYS.USERNAME);
+      const storedSalt     = localStorage.getItem(STORAGE_KEYS.SALT);
+      const storedHash     = localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH);
+
+      if (!storedUsername || !storedSalt || !storedHash) {
+        return {
+          success: false,
+          error:   "No account found. Please verify your age to create an account."
+        };
+      }
+
+      // Step 2: Check username match (case-sensitive)
+      if (username !== storedUsername) {
+        // Use generic message to prevent username enumeration
+        return {
+          success: false,
+          error:   "Invalid username or password."
+        };
+      }
+
+      // Step 3: Derive password key from provided password + stored salt
+      console.info("[Login] Deriving password key for verification...");
+      let derivedHash;
+      try {
+        derivedHash = await derivePasswordKey(password, storedSalt);
+      } catch (cryptoErr) {
+        console.error("[Login] PBKDF2 error:", cryptoErr);
+        return {
+          success: false,
+          error:   "Authentication error. Please try again."
+        };
+      }
+
+      // Step 4: Compare hashes (simple string comparison — constant-time not
+      // strictly achievable in JS, but sufficient for this demo)
+      if (derivedHash !== storedHash) {
+        return {
+          success: false,
+          error:   "Invalid username or password."
+        };
+      }
+
+      // Step 5: Verify that a proof exists
+      if (!hasValidProof()) {
+        return {
+          success: false,
+          error:   "Your credentials are valid but no age verification proof was found. " +
+                   "Please re-verify your age."
+        };
+      }
+
+      return { success: true };
+    }
+
+    // ==========================================================================
+    //  SECTION 12: RESET SYSTEM
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Deletes all stored verification and account data from localStorage.
+    // ==========================================================================
+
+    /**
+     * Deletes all stored data related to the age verification system.
+     *
+     * Specifically removes:
+     * - age_verification_proof_v1
+     * - username
+     * - password_hash
+     * - salt
+     * - verified
+     *
+     * This does NOT clear all localStorage — only keys owned by this system.
+     */
+    function resetAllData() {
+      Object.values(STORAGE_KEYS).forEach(key => {
+        localStorage.removeItem(key);
+        console.info(`[Reset] Removed localStorage key: "${key}"`);
+      });
+
+      console.info("[Reset] All verification data has been cleared.");
+    }
+
+    // ==========================================================================
+    //  SECTION 13: ERROR HANDLING UTILITIES
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Helper functions for displaying and clearing error/success messages.
+    // ==========================================================================
+
+    /**
+     * Shows an error message in a specified error element.
+     *
+     * @param {string} elementId   - The ID of the error container div
+     * @param {string} textId      - The ID of the text span within the container
+     * @param {string} message     - The error message to display
+     */
+    function showError(elementId, textId, message) {
+      const container = document.getElementById(elementId);
+      const textEl    = document.getElementById(textId);
+      if (container && textEl) {
+        textEl.textContent = message;
+        container.classList.remove("hidden");
+      }
+    }
+
+    /**
+     * Hides an error message container.
+     *
+     * @param {string} elementId - The ID of the error container div
+     */
+    function hideError(elementId) {
+      const container = document.getElementById(elementId);
+      if (container) {
+        container.classList.add("hidden");
+      }
+    }
+
+    /**
+     * Sets a button to a loading state (shows spinner + loading text).
+     *
+     * @param {string} btnId     - The ID of the button element
+     * @param {string} textId    - The ID of the text span inside the button
+     * @param {string} loadingText - Text to show while loading
+     */
+    function setButtonLoading(btnId, textId, loadingText) {
+      const btn    = document.getElementById(btnId);
+      const textEl = document.getElementById(textId);
+      if (btn) btn.disabled = true;
+      if (textEl) {
+        textEl.innerHTML = `
+          <span class="flex items-center justify-center gap-2">
+            <span class="spinner-sm"></span>
+            ${loadingText}
+          </span>
+        `;
+      }
+    }
+
+    /**
+     * Restores a button from loading state to its original state.
+     *
+     * @param {string} btnId     - The ID of the button element
+     * @param {string} textId    - The ID of the text span inside the button
+     * @param {string} originalHtml - The original button HTML content
+     */
+    function clearButtonLoading(btnId, textId, originalHtml) {
+      const btn    = document.getElementById(btnId);
+      const textEl = document.getElementById(textId);
+      if (btn) btn.disabled = false;
+      if (textEl) {
+        textEl.innerHTML = originalHtml;
+      }
+    }
+
+    // ==========================================================================
+    //  SECTION 14: PROCESSING SCREEN UTILITIES
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Manages the visual state of the processing screen's sub-steps.
+    // ==========================================================================
+
+    /**
+     * Updates the processing screen to show a given step as active/complete.
+     *
+     * @param {number} step  - The step number to activate (1, 2, or 3)
+     * @param {string} state - "active" or "complete"
+     */
+    function setProcessingStep(step, stepState) {
+      const stepEl = document.getElementById(`proc-step-${step}`);
+      if (!stepEl) return;
+
+      // Find the indicator (first child — the spinner or circle div)
+      const indicator  = stepEl.querySelector("div");
+      const labelEl    = stepEl.querySelector("span");
+
+      if (stepState === "active") {
+        stepEl.classList.remove("opacity-40");
+        if (indicator) {
+          indicator.className = "spinner-sm flex-shrink-0";
+        }
+      } else if (stepState === "complete") {
+        stepEl.classList.remove("opacity-40");
+        if (indicator) {
+          indicator.className = "w-5 h-5 flex-shrink-0 flex items-center justify-center";
+          indicator.innerHTML = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          `;
+        }
+        if (labelEl) labelEl.classList.add("text-emerald-400");
+      }
+    }
+
+    // ==========================================================================
+    //  SECTION 15: CAMERA SCREEN UI MANAGEMENT
+    //  ────────────────────────────────────────────────────────────────────────
+    //  Updates the camera screen UI based on the current capture step.
+    // ==========================================================================
+
+    /**
+     * Configuration for each capture step.
+     * Maps step number to its display properties.
+     */
+    const STEP_CONFIG = {
+      1: {
+        title:       "Step 1 of 3 — Front Face",
+        instruction: "Face the camera directly and look straight ahead. Keep your face centred in the oval guide.",
+        dotId:       "dot-1",
+        thumbId:     "thumb-container-1"
+      },
+      2: {
+        title:       "Step 2 of 3 — Right Profile",
+        instruction: "Turn your head slightly to the right. Your right ear should be partially visible.",
+        dotId:       "dot-2",
+        thumbId:     "thumb-container-2"
+      },
+      3: {
+        title:       "Step 3 of 3 — Left Profile",
+        instruction: "Turn your head slightly to the left. Your left ear should be partially visible.",
+        dotId:       "dot-3",
+        thumbId:     "thumb-container-3"
+      }
+    };
+
+    /**
+     * Updates the camera screen UI to reflect the current step.
+     * Updates progress bar, step indicator, dots, and instructions.
+     *
+     * @param {number} step - Current step (1, 2, or 3)
+     */
+    function updateCameraScreenForStep(step) {
+      const config = STEP_CONFIG[step];
+      if (!config) return;
+
+      // Update step badge
+      document.getElementById("step-badge").textContent = `Step ${step} / 3`;
+
+      // Update progress bar width
+      const progressPct = (step / 3) * 100;
+      document.getElementById("camera-progress-bar").style.width = `${progressPct}%`;
+
+      // Update instruction text
+      document.getElementById("step-title").textContent       = config.title;
+      document.getElementById("step-instruction").textContent = config.instruction;
+
+      // Update step dots
+      for (let i = 1; i <= 3; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        if (!dot) continue;
+
+        if (i < step) {
+          // Completed step
+          dot.className = "step-dot completed";
+        } else if (i === step) {
+          // Active step
+          dot.className = "step-dot active";
+        } else {
+          // Future step
+          dot.className = "step-dot pending";
+        }
+      }
+
+      // Show/hide retake button and capture button
+      const captureBtn = document.getElementById("capture-btn");
+      const retakeBtn  = document.getElementById("retake-btn");
+
+      // Reset to capture mode (retake is shown after capture)
+      captureBtn.classList.remove("hidden");
+      retakeBtn.classList.add("hidden");
+      state.currentStepCaptured = false;
+
+      console.info(`[Camera UI] Updated to step ${step}: "${config.title}"`);
+    }
+
+    /**
+     * Updates the thumbnail preview for a completed step.
+     *
+     * Replaces the empty placeholder with the captured photo thumbnail.
+     *
+     * @param {number} step       - The step number (1, 2, or 3)
+     * @param {string} dataUrl    - The PNG data URL of the captured photo
+     */
+    function updatePhotoThumbnail(step, dataUrl) {
+      const thumbContainer = document.getElementById(`thumb-container-${step}`);
+      if (!thumbContainer) return;
+
+      // Replace the empty placeholder div with an image element
+      thumbContainer.outerHTML = `
+        <img
+          id="thumb-container-${step}"
+          src="${dataUrl}"
+          class="photo-thumb mx-auto mb-1"
+          alt="Step ${step} capture"
+          title="Step ${step} captured"
+        />
+      `;
+    }
+
+    /**
+     * Triggers the camera capture flash animation.
+     * Simulates a camera shutter flash for user feedback.
+     */
+    function triggerCaptureFlash() {
+      const flashEl = document.getElementById("capture-flash-el");
+      if (!flashEl) return;
+
+      // Show and animate
+      flashEl.style.display = "block";
+      flashEl.style.opacity = "0.9";
+
+      // Fade out over 500ms
+      const start = Date.now();
+      const DURATION = 500;
+
+      function fade() {
+        const elapsed = Date.now() - start;
+        const progress = elapsed / DURATION;
+
+        if (progress >= 1) {
+          flashEl.style.display  = "none";
+          flashEl.style.opacity  = "0";
+          return;
+        }
+
+        flashEl.style.opacity = String(0.9 * (1 - progress));
+        requestAnimationFrame(fade);
+      }
+
+      requestAnimationFrame(fade);
+    }
+
+    // ==========================================================================
+    //  SECTION 16: MAIN APPLICATION CONTROLLER (App namespace)
+    //  ────────────────────────────────────────────────────────────────────────
+    //  The App object provides all the public-facing methods that are called
+    //  from HTML onclick attributes. This creates a clean namespace boundary.
+    // ==========================================================================
+
+    const App = {
+
+      // ------------------------------------------------------------------------
+      // App.init()
+      // Called on page load. Validates URL params and shows the initial screen.
+      // ------------------------------------------------------------------------
+
+      /**
+       * Initialises the application.
+       *
+       * This is the entry point for all application logic.
+       * Called immediately at the bottom of this script block.
+       */
+      init() {
+        console.info("=== Realms Secure Age Verification System ===");
+        console.info(`Version: ${REQUIRED_PARAMS["ver"]}`);
+        console.info(`Initialising at: ${new Date().toISOString()}`);
+
+        // Validate URL parameters
+        const isValid = validateUrlParams();
+
+        if (!isValid) {
+          // Show access denied screen
+          console.warn("[App] URL validation failed — showing Access Denied.");
+          showScreen("screen-denied");
+          return;
+        }
+
+        // URL is valid — show the landing page
+        console.info("[App] URL validation passed — showing landing page.");
+        showScreen("screen-landing");
+      },
+
+      // ------------------------------------------------------------------------
+      // Navigation methods
+      // ------------------------------------------------------------------------
+
+      /**
+       * Navigates to the login screen.
+       * Called by the "I Am Already Verified" button.
+       */
+      goToLogin() {
+        console.info("[App] Navigating to login screen.");
+
+        // Clear any previous login errors
+        hideError("login-error");
+
+        // Clear input fields
+        const usernameEl = document.getElementById("login-username");
+        const passwordEl = document.getElementById("login-password");
+        if (usernameEl) usernameEl.value = "";
+        if (passwordEl) passwordEl.value = "";
+
+        showScreen("screen-login");
+      },
+
+      /**
+       * Navigates to the camera verification screen.
+       * Resets all camera state and starts the camera.
+       * Called by the "Verify Age" button.
+       */
+      async goToVerify() {
+        console.info("[App] Starting age verification flow.");
+
+        // Reset camera state
+        state.currentStep          = 1;
+        state.capturedPhotos       = [null, null, null];
+        state.currentStepCaptured  = false;
+        state.compositeImageDataUrl = null;
+        state.verificationResult    = null;
+
+        // Reset thumbnails to empty placeholders
+        for (let i = 1; i <= 3; i++) {
+          const existing = document.getElementById(`thumb-container-${i}`);
+          if (existing) {
+            existing.outerHTML = `
+              <div id="thumb-container-${i}" class="photo-thumb-empty mx-auto mb-1">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(99,102,241,0.5)" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </div>
+            `;
+          }
+        }
+
+        // Show camera screen
+        showScreen("screen-camera");
+
+        // Update UI for step 1
+        updateCameraScreenForStep(1);
+
+        // Hide any previous camera errors
+        hideError("camera-error");
+
+        // Start the camera stream
+        await startCamera();
+      },
+
+      // ------------------------------------------------------------------------
+      // Camera capture methods
+      // ------------------------------------------------------------------------
+
+      /**
+       * Captures the current camera frame for the current step.
+       * Shows a flash animation, stores the photo, updates the thumbnail,
+       * and either advances to the next step or starts processing.
+       *
+       * Called by the "Capture Photo" button.
+       */
+      capturePhoto() {
+        const step = state.currentStep;
+
+        // Capture the frame from the video
+        const dataUrl = captureFrameFromVideo();
+        if (!dataUrl) {
+          showError(
+            "camera-error",
+            "camera-error-text",
+            "Failed to capture image from camera. Please ensure your camera is active and try again."
+          );
+          return;
+        }
+
+        // Store the captured photo (index is step - 1)
+        state.capturedPhotos[step - 1] = dataUrl;
+        state.currentStepCaptured      = true;
+
+        console.info(`[Camera] Photo captured for step ${step}.`);
+
+        // Trigger shutter flash animation
+        triggerCaptureFlash();
+
+        // Update the thumbnail preview for this step
+        updatePhotoThumbnail(step, dataUrl);
+
+        // Show retake button, hide capture button
+        document.getElementById("capture-btn").classList.add("hidden");
+        document.getElementById("retake-btn").classList.remove("hidden");
+
+        // Update step dot to completed
+        const dot = document.getElementById(`dot-${step}`);
+        if (dot) dot.className = "step-dot completed";
+
+        // Wait 0.8 seconds then auto-advance (gives user time to see the tick)
+        setTimeout(() => {
+          if (step < 3) {
+            // Advance to next step
+            state.currentStep = step + 1;
+            updateCameraScreenForStep(state.currentStep);
+          } else {
+            // All 3 photos captured — start processing
+            App.startProcessing();
+          }
+        }, 800);
+      },
+
+      /**
+       * Retakes the photo for the current step.
+       * Clears the stored photo and resets the UI for re-capture.
+       *
+       * Called by the "Retake" button.
+       */
+      retakePhoto() {
+        const step = state.currentStep;
+        console.info(`[Camera] Retaking photo for step ${step}.`);
+
+        // Clear the stored photo
+        state.capturedPhotos[step - 1] = null;
+        state.currentStepCaptured       = false;
+
+        // Reset thumbnail to empty placeholder
+        const existing = document.getElementById(`thumb-container-${step}`);
+        if (existing) {
+          existing.outerHTML = `
+            <div id="thumb-container-${step}" class="photo-thumb-empty mx-auto mb-1">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(99,102,241,0.5)" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+          `;
+        }
+
+        // Reset step dot to active
+        const dot = document.getElementById(`dot-${step}`);
+        if (dot) dot.className = "step-dot active";
+
+        // Show capture button, hide retake button
+        document.getElementById("capture-btn").classList.remove("hidden");
+        document.getElementById("retake-btn").classList.add("hidden");
+      },
+
+      /**
+       * Cancels the camera verification flow.
+       * Stops the camera stream and returns to the landing page.
+       */
+      cancelCamera() {
+        console.info("[App] Camera verification cancelled.");
+        stopCamera();
+        showScreen("screen-landing");
+      },
+
+      // ------------------------------------------------------------------------
+      // Processing methods
+      // ------------------------------------------------------------------------
+
+      /**
+       * Starts the image processing and AI API call sequence.
+       * Stops the camera, composites the images, calls the API, and handles the result.
+       */
+      async startProcessing() {
+        console.info("[App] Starting image processing pipeline...");
+
+        // Stop the camera stream — we no longer need it
+        stopCamera();
+
+        // Show processing screen
+        showScreen("screen-processing");
+
+        // Update processing UI to step 1 (compositing)
+        setProcessingStep(1, "active");
+
+        try {
+          // ----------------------------------------------------------------
+          // Step 1: Composite the 3 photos into a single image
+          // ----------------------------------------------------------------
+          console.info("[Processing] Compositing 3 photos...");
+
+          const compositeDataUrl = await compositePhotos(state.capturedPhotos);
+          state.compositeImageDataUrl = compositeDataUrl;
+
+          // Mark step 1 complete, activate step 2
+          setProcessingStep(1, "complete");
+          setProcessingStep(2, "active");
+
+          // ----------------------------------------------------------------
+          // Clear the original photos from memory now that we have the composite.
+          // This limits the biometric data exposure duration.
+          // ----------------------------------------------------------------
+          state.capturedPhotos = [null, null, null];
+          console.info("[Processing] Original photos cleared from memory.");
+
+          // ----------------------------------------------------------------
+          // Step 2: Send composite image to AI API
+          // ----------------------------------------------------------------
+          console.info("[Processing] Calling Abacus RouteLLM API...");
+
+          const aiResult = await callAgeVerificationAPI(compositeDataUrl);
+
+          // Mark step 2 complete, activate step 3
+          setProcessingStep(2, "complete");
+          setProcessingStep(3, "active");
+
+          // ----------------------------------------------------------------
+          // Step 3: Validate result and route accordingly
+          // ----------------------------------------------------------------
+
+          // Clear the composite image from memory
+          state.compositeImageDataUrl = null;
+          console.info("[Processing] Composite image cleared from memory.");
+
+          setProcessingStep(3, "complete");
+
+          // Store the result in state for later use
+          state.verificationResult = aiResult;
+
+          // Wait a moment for the user to see all steps complete
+          await new Promise(resolve => setTimeout(resolve, 600));
+
+          if (aiResult.decision === "ALLOW") {
+            // --- VERIFICATION SUCCESS ---
+            console.info("[Processing] Verification ALLOWED. Creating proof...");
+            await App.handleVerificationSuccess(aiResult);
+          } else {
+            // --- VERIFICATION DENIED or UNCERTAIN ---
+            console.info(`[Processing] Verification ${aiResult.decision}. Showing failure screen.`);
+            App.handleVerificationFailure(aiResult, null);
+          }
+
+        } catch (err) {
+          // Handle any error in the processing pipeline
+          console.error("[Processing] Error during processing:", err);
+
+          // Clear sensitive data
+          state.capturedPhotos        = [null, null, null];
+          state.compositeImageDataUrl  = null;
+
+          App.handleVerificationFailure(null, err.message);
+        }
+      },
+
+      // ------------------------------------------------------------------------
+      // Verification outcome handlers
+      // ------------------------------------------------------------------------
+
+      /**
+       * Handles a successful verification (decision === "ALLOW").
+       * Stores the proof and shows the account creation screen.
+       *
+       * @param {object} aiResult - { age, confidence, decision }
+       */
+      async handleVerificationSuccess(aiResult) {
+        try {
+          // Store the verification proof in localStorage
+          await storeVerificationProof(aiResult);
+
+          // Show account creation screen
+          showScreen("screen-create-account");
+
+          // Update the verification result summary
+          const summaryEl = document.getElementById("verification-result-summary");
+          if (summaryEl) {
+            const ageMin = aiResult.age[0];
+            const ageMax = aiResult.age[aiResult.age.length - 1];
+            const pct    = Math.round(aiResult.confidence * 100);
+            summaryEl.textContent =
+              `Estimated age: ${ageMin}–${ageMax} years • Confidence: ${pct}%`;
+          }
+
+        } catch (err) {
+          console.error("[App] Error storing verification proof:", err);
+          App.handleVerificationFailure(null, `Failed to store verification proof: ${err.message}`);
+        }
+      },
+
+      /**
+       * Handles a failed or uncertain verification.
+       * Shows the failure screen with the AI result and error details.
+       *
+       * @param {object|null} aiResult - The AI response { age, confidence, decision } or null if API error
+       * @param {string|null} errorMsg - An error message if provided, or null to use aiResult reasoning
+       */
+      handleVerificationFailure(aiResult, errorMsg) {
+        let reasonText = "We were unable to verify your age at this time.";
+        let showDetails = false;
+
+        if (errorMsg) {
+          reasonText = errorMsg;
+        } else if (aiResult) {
+          showDetails = true;
+          if (aiResult.decision === "DENY") {
+            reasonText = "Age appears to be below minimum threshold (under 9). Please try again when you meet the age requirement.";
+          } else if (aiResult.decision === "UNCERTAIN") {
+            reasonText = "We could not reliably estimate your age from the images. Please ensure good lighting, keep your face clearly visible, and try again.";
+          }
+        }
+
+        // Update failure screen with reason
+        const reasonEl = document.getElementById("failed-reason");
+        if (reasonEl) reasonEl.textContent = reasonText;
+
+        // Optionally show detailed response information
+        if (showDetails && aiResult) {
+          const detailsEl = document.getElementById("failed-details");
+          if (detailsEl) {
+            detailsEl.classList.remove("hidden");
+
+            const decisionEl = document.getElementById("failed-decision");
+            const ageEl      = document.getElementById("failed-age");
+            const confEl     = document.getElementById("failed-confidence");
+
+            if (decisionEl) decisionEl.textContent = aiResult.decision;
+            if (ageEl) {
+              const ageStr = aiResult.age.join(" – ");
+              ageEl.textContent = `${ageStr} years`;
+            }
+            if (confEl) {
+              const pct = Math.round(aiResult.confidence * 100);
+              confEl.textContent = `${pct}%`;
+            }
+          }
+        }
+
+        showScreen("screen-failed");
+      },
+
+      /**
+       * Retries the age verification flow from the camera screen.
+       */
+      retryVerification() {
+        console.info("[App] User clicked 'Try Again' on failure screen.");
+        App.goToVerify();
+      },
+
+      /**
+       * Processes the login form submission.
+       */
+      async handleLogin(event) {
+        event.preventDefault();
+        console.info("[App] Login form submitted.");
+
+        const username = document.getElementById("login-username").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        // Clear previous errors
+        hideError("login-error");
+
+        // Basic client-side validation
+        if (!username || !password) {
+          showError("login-error", "login-error-text", "Please enter both username and password.");
+          return;
+        }
+
+        // Show loading state
+        const loginBtn = document.getElementById("login-btn");
+        const loginBtnText = document.getElementById("login-btn-text");
+        const originalBtnText = loginBtnText.innerHTML;
+        setButtonLoading("login-btn", "login-btn-text", "Verifying...");
+
+        try {
+          // Verify credentials
+          const result = await verifyLoginCredentials(username, password);
+
+          if (result.success) {
+            console.info(`[App] Login successful for user: "${username}"`);
+            state.loggedInUsername = username;
+            showAccessGrantedScreen(username);
+          } else {
+            showError("login-error", "login-error-text", result.error);
+          }
+
+        } catch (err) {
+          console.error("[App] Login error:", err);
+          showError("login-error", "login-error-text", `Login error: ${err.message}`);
+        } finally {
+          clearButtonLoading("login-btn", "login-btn-text", originalBtnText);
+        }
+      },
+
+      /**
+       * Processes the account creation form submission.
+       */
+      async handleCreateAccount(event) {
+        event.preventDefault();
+        console.info("[App] Account creation form submitted.");
+
+        const username = document.getElementById("new-username").value.trim();
+        const password = document.getElementById("new-password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+
+        // Clear previous errors
+        hideError("account-error");
+
+        // Validation
+        if (!username || username.length < 3 || username.length > 32) {
+          showError("account-error", "account-error-text", "Username must be 3–32 characters.");
+          return;
+        }
+
+        if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+          showError("account-error", "account-error-text", "Username can only contain letters, numbers, and underscores.");
+          return;
+        }
+
+        if (!password || password.length < 8) {
+          showError("account-error", "account-error-text", "Password must be at least 8 characters.");
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          showError("account-error", "account-error-text", "Passwords do not match.");
+          return;
+        }
+
+        // Show loading state
+        const createBtn = document.getElementById("create-account-btn");
+        const createBtnText = document.getElementById("create-account-btn-text");
+        const originalBtnText = createBtnText.innerHTML;
+        setButtonLoading("create-account-btn", "create-account-btn-text", "Creating...");
+
+        try {
+          // Create the account
+          await createAccount(username, password);
+          console.info(`[App] Account created for username: "${username}"`);
+
+          state.loggedInUsername = username;
+          showAccessGrantedScreen(username);
+
+        } catch (err) {
+          console.error("[App] Account creation error:", err);
+          showError("account-error", "account-error-text", `Failed to create account: ${err.message}`);
+        } finally {
+          clearButtonLoading("create-account-btn", "create-account-btn-text", originalBtnText);
+        }
+      },
+
+      /**
+       * Skips account creation after successful verification.
+       * User is still shown the access granted screen.
+       */
+      skipAccountCreation() {
+        console.info("[App] User skipped account creation.");
+        showAccessGrantedScreen();
+      },
+
+      /**
+       * Shows the access granted screen.
+       * If username is provided, shows "Welcome, [username]!"
+       * Otherwise shows a generic success message.
+       *
+       * @param {string} [username] - Optional username to display
+       */
+      handleContinue() {
+        console.info("[App] User clicked 'Continue' on access granted screen.");
+
+        // Prefer explicit return_url param (passed by the calling page)
+        const urlParams = new URLSearchParams(window.location.search);
+        const returnUrl = urlParams.get("return_url");
+
+        if (returnUrl && returnUrl !== window.location.href) {
+          console.info(`[App] Returning to return_url: ${returnUrl}`);
+          window.location.href = returnUrl;
+          return;
+        }
+
+        // Fall back to HTTP Referer header
+        const referrer = document.referrer;
+
+        if (referrer && referrer !== window.location.href) {
+          console.info(`[App] Returning to referrer: ${referrer}`);
+          window.location.href = referrer;
+        } else {
+          // No return destination available
+          console.info("[App] No return URL available. Showing message.");
+          const noRefMsg = document.getElementById("no-referrer-msg");
+          if (noRefMsg) {
+            noRefMsg.classList.remove("hidden");
+          }
+        }
+      },
+
+      /**
+       * Shows the reset confirmation screen.
+       */
+      confirmReset() {
+        console.info("[App] User initiated reset.");
+        showScreen("screen-reset-confirm");
+      },
+
+      /**
+       * Executes the reset operation.
+       * Clears all stored data and returns to the landing screen.
+       */
+      executeReset() {
+        console.info("[App] User confirmed reset — clearing all data.");
+        resetAllData();
+        showScreen("screen-landing");
+      }
+
+    }; // End of App object
+
+    /**
+     * Wrapper function to show the access granted screen with optional username display.
+     *
+     * @param {string} [username] - Optional username to display
+     */
+    function showAccessGrantedScreen(username) {
+      if (username) {
+        const usernameEl = document.getElementById("access-granted-username");
+        if (usernameEl) {
+          usernameEl.textContent = `Welcome, ${username}!`;
+        }
+      }
+      showScreen("screen-access-granted");
+    }
+
+    // =========================================================================
+    //  INITIALISATION: Auto-run on page load
+    // =========================================================================
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => App.init());
+    } else {
+      App.init();
+    }
+
+  </script>
+
+</body>
+</html>

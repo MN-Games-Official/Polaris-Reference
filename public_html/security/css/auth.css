@@ -1,0 +1,45 @@
+:root{--bg1:#0f1724;--accent-from:#06b6d4;--accent-to:#7c3aed;--glass:rgba(255,255,255,0.04);--muted:#9CA3AF}
+/* Page background + animated blobs */
+body .auth-page{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem 1rem;background:linear-gradient(180deg,var(--bg1),#071024 60%);overflow:hidden}
+.auth-vfx{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.auth-vfx .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7;transform:translate3d(0,0,0)}
+.auth-vfx .blob.b1{width:540px;height:540px;background:radial-gradient(circle at 20% 20%, #0ff6db55 0%, #7c3aed22 40%, transparent 60%);left:-10%;top:-20%;animation:blob 18s linear infinite}
+.auth-vfx .blob.b2{width:420px;height:420px;background:radial-gradient(circle at 70% 80%, #06b6d455 0%, #2563eb22 30%, transparent 60%);right:-5%;bottom:-25%;animation:blob 14s linear infinite reverse}
+.auth-vfx .grid-frost{position:absolute;inset:0;background-image:linear-gradient(transparent 0, rgba(255,255,255,0.015) 1px);background-size:40px 40px;opacity:.6;mix-blend-mode:overlay}
+
+@keyframes blob{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(30px, -40px, 0) scale(1.05)}100%{transform:translate3d(0,0,0)}}
+
+/* Card styling */
+.auth-card{position:relative;z-index:20;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(2,6,23,0.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.03)}
+.auth-hero{max-width:840px;width:100%}
+
+/* Fancy header */
+.auth-hero h1{font-size:1.45rem;margin:0 0 .25rem;color:#E6EEF8}
+.auth-hero p{color:var(--muted);margin:0 0 12px}
+
+/* Floating labels / inputs */
+.field{position:relative}
+.field input[type=text],.field input[type=email],.field input[type=password],.code-input{background:rgba(7,10,18,0.6);border:1px solid rgba(255,255,255,0.04);padding:12px 14px;border-radius:10px;color:#EAF2FF;outline:none;transition:box-shadow .18s,transform .12s}
+.field input:focus{box-shadow:0 6px 22px rgba(2,6,23,0.6);transform:translateY(-1px);border-color:rgba(124,58,237,0.6)}
+.floating-label{position:absolute;left:14px;top:10px;transform-origin:left top;transition:all .14s ease;color:var(--muted);font-size:.85rem}
+.field input:focus + .floating-label, .field input:not(:placeholder-shown) + .floating-label{transform:translateY(-18px) scale(.88);color:#cfe9ff}
+
+/* Buttons */
+.btn-accent{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.25rem;border-radius:999px;border:0;background:linear-gradient(90deg,var(--accent-from),var(--accent-to));color:#081425;font-weight:700;cursor:pointer;transition:transform .12s ease,box-shadow .12s}
+.btn-accent:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(124,58,237,0.18)}
+
+.text-muted{color:var(--muted)}
+
+/* Password strength bar tweaks */
+.pw-strength{height:8px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,0.04)}
+.pw-strength > div{height:100%;transition:width .18s ease,background .18s}
+
+/* Verify code inputs */
+.code-input{width:3.6rem;height:4.4rem;text-align:center;font-size:1.35rem;border-radius:10px;background:rgba(12,15,22,0.7);border:1px solid rgba(255,255,255,0.03);color:#EAF2FF}
+.code-input:focus{border-color:rgba(2,132,199,0.7);box-shadow:0 8px 28px rgba(0,110,255,0.06)}
+
+/* small helpers */
+.auth-footer-links{margin-top:12px;color:var(--muted);font-size:.95rem}
+
+/* responsive tweaks */
+@media (max-width:768px){.auth-hero{padding:20px;border-radius:12px}}

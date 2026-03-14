@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verified Access Gateway</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aws-sdk@2.1484.0/dist/aws-sdk.min.js"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen overflow-y-auto">
+  <div id="app" class="w-full max-w-2xl mx-auto px-4 py-12">
+
+    <!-- Loading State -->
+    <div id="loading-state" class="text-center py-20">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
+      <p class="text-gray-300">Verifying access...</p>
+    </div>
+
+    <!-- Info / Error Banner -->
+    <div id="error-banner" class="hidden mb-6 p-4 rounded-lg border">
+      <div class="flex items-start gap-3">
+        <span id="banner-icon" class="text-2xl">⚠️</span>
+        <div class="flex-1">
+          <h3 id="banner-title" class="font-semibold"></h3>
+          <p id="error-message" class="text-sm mt-1"></p>
+        </div>
+        <button onclick="dismissBanner()" class="text-gray-400 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+    </div>
+
+    <!-- Verified State -->
+    <div id="verified-state" class="hidden">
+      <div class="bg-slate-800/60 backdrop-blur border border-green-500/30 rounded-2xl p-8 shadow-2xl">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <div class="text-6xl mb-3">✅</div>
+          <h1 class="text-3xl font-bold text-green-400">Verified Access</h1>
+          <p class="text-gray-400 text-sm mt-2">You have authorized access to this gateway</p>
+        </div>
+
+        <!-- Verification Details -->
+        <div class="bg-slate-700/50 rounded-xl p-6 mb-8 space-y-4">
+          <div class="flex justify-between items-center pb-4 border-b border-slate-600">
+            <span class="text-gray-400 text-sm">Verified At</span>
+            <span id="verified-at" class="text-green-300 font-mono text-sm"></span>
+          </div>
+          <div class="flex justify-between items-center pb-4 border-b border-slate-600">
+            <span class="text-gray-400 text-sm">Age Range</span>
+            <span id="age-range" class="text-green-300 font-bold"></span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-400 text-sm">Confidence</span>
+            <div class="flex items-center gap-3">
+              <div class="w-32 h-2 bg-slate-600 rounded-full overflow-hidden">
+                <div id="confidence-bar" class="h-full bg-green-500 rounded-full transition-all duration-700" style="width:0%"></div>
+              </div>
+              <span id="confidence-percent" class="text-green-300 font-mono text-sm w-10 text-right"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Button -->
+        <button
+          id="open-btn"
+          onclick="fetchAndOpenLoader()"
+          class="w-full bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl transition duration-200 flex items-center justify-center gap-3 text-lg shadow-lg shadow-blue-900/40"
+        >
+          <span>🚀</span>
+          <span id="open-btn-label">Open MN Games Loader (aws.html)</span>
+        </button>
+
+        <!-- Fetch Progress -->
+        <div id="fetch-progress" class="hidden mt-6 p-4 bg-slate-700/50 rounded-xl">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-gray-300 text-sm flex items-center gap-2">
+              <span class="animate-spin inline-block rounded-full h-3 w-3 border-b-2 border-blue-400"></span>
+              Fetching from R2 bucket...
+            </span>
+            <span id="fetch-percent" class="text-gray-300 text-sm font-mono">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-600 rounded-full overflow-hidden">
+            <div id="fetch-bar" class="h-full bg-blue-500 rounded-full transition-all duration-200" style="width:0%"></div>
+          </div>
+          <p id="fetch-status" class="text-gray-400 text-xs mt-2">Connecting to Cloudflare R2...</p>
+        </div>
+
+        <!-- Note: blobs are local -->
+        <p class="text-gray-600 text-xs text-center mt-3">
+          ⚡ The loader is fetched once then opened on your local device.
+        </p>
+
+        <!-- Divider -->
+        <div class="relative my-6">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-600"></div></div>
+          <div class="relative flex justify-center">
+            <span class="bg-slate-800 px-4 text-xs text-gray-500 uppercase tracking-widest">or — open directly from cloudflare</span>
+          </div>
+        </div>
+
+        <!-- Direct Cloudflare presigned open -->
+        <button
+          id="direct-btn"
+          onclick="openDirectFromCloudflare()"
+          class="w-full bg-orange-700/80 hover:bg-orange-600/80 border border-orange-500/40 text-orange-100 font-semibold py-3 px-5 rounded-xl transition duration-200 flex items-center justify-center gap-3"
+        >
+          <span>☁️</span>
+          <div class="text-left">
+            <div class="text-sm font-bold">Open MN Secure Mode via Cloudflare (One Time Link)</div>
+            <div class="text-xs text-orange-300/70 font-normal">Generates a signed URL — valid for a limited time</div>
+          </div>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Redirect Prompt -->
+    <div id="redirect-prompt" class="hidden bg-slate-800/60 backdrop-blur border border-yellow-500/30 rounded-2xl p-8">
+      <div class="text-center mb-6">
+        <div class="text-5xl mb-3">🔐</div>
+        <h2 class="text-2xl font-bold text-yellow-400">Age Verification Required</h2>
+        <p class="text-gray-400 mt-2">This content requires age verification to access.</p>
+      </div>
+      <button
+        onclick="redirectToVerification()"
+        class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg transition duration-200"
+      >
+        Continue to Verification →
+      </button>
+      <p class="text-gray-500 text-xs text-center mt-4">You will be redirected automatically. If nothing happens, click the button above.</p>
+    </div>
+
+  </div>
+
+  <script>
+    /* ─── Config ─────────────────────────────────────────────────────────── */
+    const VERIFICATION_BASE_URL = "https://objectstorage.us-chicago-1.oraclecloud.com/n/axoo1oyv4epq/b/schoology/o/es.html?client-id=thfr87243efhr98wqendfiub8dn2397bfneauybdHJVEd6732ghsaifbew8oiednl23gr8&verification=age&redirect=back&teachers=no&mode=secure&ver=realms-secure-age-verification-version-1-2-5";
+    const PROOF_KEY = "age_verification_proof_v1";
+
+    function getVerificationURL() {
+      return VERIFICATION_BASE_URL + "&return_url=" + encodeURIComponent(window.location.href);
+    }
+
+    const R2 = {
+      accessKeyId:     '44dc2161a6ec2bba6d97976280130590',
+      secretAccessKey: 'fef3cc730829e56619008778c01216913431c7744c44e47e65218935382b6214',
+      endpoint:        'https://dac70c6a5417acf0bef05f3d1e961ef5.r2.cloudflarestorage.com',
+      bucket:          'nolan',
+      key:             'aws.html',
+    };
+
+    /* ─── Boot ───────────────────────────────────────────────────────────── */
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const proof = readProof();
+        validateProof(proof);
+        displayVerifiedState(proof);
+      } catch (err) {
+        showBanner("error", err.message || "Verification failed");
+        displayRedirectPrompt();
+        setTimeout(redirectToVerification, 2500);
+        return;
+      }
+    });
+
+    /* ─── Proof reading & validation ─────────────────────────────────────── */
+    function readProof() {
+      const raw = localStorage.getItem(PROOF_KEY);
+      if (!raw) throw new Error("No age verification proof found in storage.");
+      try { return JSON.parse(raw); }
+      catch { throw new Error("Verification proof is corrupted (JSON parse error)."); }
+    }
+
+    function validateProof(proof) {
+      if (!proof) throw new Error("Proof is empty.");
+      if (proof.verified !== true) throw new Error("Proof is not marked verified.");
+      if (!isValidISO(proof.verified_at)) throw new Error("Verification timestamp is invalid.");
+      if (!Array.isArray(proof.age) || proof.age.length < 2 || proof.age.length > 3)
+        throw new Error("Age field must be an array of 2-3 integers.");
+      for (let i = 0; i < proof.age.length; i++) {
+        const a = proof.age[i];
+        if (!Number.isInteger(a) || a < 8 || a > 25)
+          throw new Error("Age value out of range: " + a);
+        if (i > 0 && a <= proof.age[i - 1])
+          throw new Error("Age values must be strictly increasing.");
+      }
+      if (typeof proof.confidence !== "number" || proof.confidence < 0 || proof.confidence > 1)
+        throw new Error("Confidence must be a number between 0 and 1.");
+      if (typeof proof.model !== "string" || !proof.model.length)
+        throw new Error("Model field is missing or empty.");
+      if (!isValidUUID(proof.proof_nonce))
+        throw new Error("Proof nonce is not a valid UUID.");
+      if (!isValidSHA256(proof.proof_hash))
+        throw new Error("Proof hash is not a valid 64-char hex string.");
+      return true;
+    }
+
+    function isValidISO(s) {
+      try { const d = new Date(s); return !isNaN(d) && s === d.toISOString(); } catch { return false; }
+    }
+    function isValidUUID(s) {
+      return typeof s === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
+    }
+    function isValidSHA256(s) {
+      return typeof s === "string" && /^[0-9a-f]{64}$/i.test(s);
+    }
+
+    /* ─── UI helpers ─────────────────────────────────────────────────────── */
+    function displayVerifiedState(proof) {
+      document.getElementById("loading-state").classList.add("hidden");
+      document.getElementById("redirect-prompt").classList.add("hidden");
+      document.getElementById("verified-state").classList.remove("hidden");
+
+      const d = new Date(proof.verified_at);
+      document.getElementById("verified-at").textContent = d.toLocaleString();
+      document.getElementById("age-range").textContent = proof.age[0] + "\u2013" + proof.age[proof.age.length - 1];
+
+      const pct = Math.round(proof.confidence * 100);
+      document.getElementById("confidence-percent").textContent = pct + "%";
+      setTimeout(() => {
+        document.getElementById("confidence-bar").style.width = pct + "%";
+      }, 100);
+    }
+
+    function displayRedirectPrompt() {
+      document.getElementById("loading-state").classList.add("hidden");
+      document.getElementById("verified-state").classList.add("hidden");
+      document.getElementById("redirect-prompt").classList.remove("hidden");
+    }
+
+    function showBanner(type, message) {
+      const banner = document.getElementById("error-banner");
+      const title  = document.getElementById("banner-title");
+      const msg    = document.getElementById("error-message");
+      const icon   = document.getElementById("banner-icon");
+
+      // Reset classes
+      ["bg-red-900/40","border-red-600","bg-green-900/40","border-green-600","bg-blue-900/40","border-blue-600"].forEach(c => banner.classList.remove(c));
+
+      if (type === "success") {
+        banner.classList.add("bg-green-900/40", "border-green-600");
+        title.className = "font-semibold text-green-300";
+        msg.className   = "text-sm mt-1 text-green-200";
+        icon.textContent = "✅";
+        title.textContent = "Success";
+      } else if (type === "info") {
+        banner.classList.add("bg-blue-900/40", "border-blue-600");
+        title.className = "font-semibold text-blue-300";
+        msg.className   = "text-sm mt-1 text-blue-200";
+        icon.textContent = "ℹ️";
+        title.textContent = "Notice";
+      } else {
+        banner.classList.add("bg-red-900/40", "border-red-600");
+        title.className = "font-semibold text-red-300";
+        msg.className   = "text-sm mt-1 text-red-200";
+        icon.textContent = "⚠️";
+        title.textContent = "Error";
+      }
+
+      msg.textContent = message;
+      banner.classList.remove("hidden");
+    }
+
+    function dismissBanner() {
+      document.getElementById("error-banner").classList.add("hidden");
+    }
+
+    function setFetchProgress(visible, pct, status) {
+      const prog = document.getElementById("fetch-progress");
+      prog.classList.toggle("hidden", !visible);
+      if (!visible) return;
+      document.getElementById("fetch-bar").style.width = Math.round(pct) + "%";
+      document.getElementById("fetch-percent").textContent = Math.round(pct) + "%";
+      if (status) document.getElementById("fetch-status").textContent = status;
+    }
+
+    function setBtnState(loading) {
+      const btn   = document.getElementById("open-btn");
+      const label = document.getElementById("open-btn-label");
+      btn.disabled = loading;
+      btn.classList.toggle("opacity-60", loading);
+      btn.classList.toggle("cursor-not-allowed", loading);
+      label.textContent = loading
+        ? "Loading aws.html from bucket..."
+        : "Open MN Games Loader (aws.html)";
+    }
+
+
+
+    /* ─── Open directly via a presigned Cloudflare R2 URL ────────────────── */
+    function openDirectFromCloudflare() {
+      if (typeof AWS === "undefined") {
+        showBanner("error", "AWS SDK not loaded. Check your network connection and refresh.");
+        return;
+      }
+
+      const btn = document.getElementById("direct-btn");
+      btn.disabled = true;
+      btn.classList.add("opacity-60", "cursor-not-allowed");
+
+      try {
+        AWS.config.update({
+          accessKeyId:      R2.accessKeyId,
+          secretAccessKey:  R2.secretAccessKey,
+          region:           "auto",
+          signatureVersion: "v4",
+        });
+
+        const s3 = new AWS.S3({
+          endpoint:         R2.endpoint,
+          s3ForcePathStyle: true,
+          signatureVersion: "v4",
+        });
+
+        // Presigned GET URL valid for 5 minutes
+        const presignedUrl = s3.getSignedUrl("getObject", {
+          Bucket:  R2.bucket,
+          Key:     R2.key,
+          Expires: 300,
+        });
+
+        const tab = window.open(presignedUrl, "_blank", "noopener,noreferrer");
+        if (!tab) {
+          showBanner("error", "Popup was blocked by your browser. Please allow popups for this site and try again.");
+        }
+      } catch (err) {
+        showBanner("error", "Failed to generate signed URL: " + (err.message || err));
+        console.error("[R2 presign error]", err);
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("opacity-60", "cursor-not-allowed");
+      }
+    }
+
+    /* ─── Redirect ───────────────────────────────────────────────────────── */
+    function redirectToVerification() {
+      window.location.href = getVerificationURL();
+    }
+
+    /* ─── R2 fetch + open ────────────────────────────────────────────────── */
+    async function fetchAndOpenLoader() {
+      if (typeof AWS === "undefined") {
+        showBanner("error", "AWS SDK failed to load. Check your network connection and try refreshing.");
+        return;
+      }
+
+      setBtnState(true);
+      setFetchProgress(true, 0, "Initialising AWS SDK...");
+      dismissBanner();
+
+      try {
+        /* Configure SDK */
+        AWS.config.update({
+          accessKeyId:      R2.accessKeyId,
+          secretAccessKey:  R2.secretAccessKey,
+          region:           "auto",
+          signatureVersion: "v4",
+        });
+
+        const s3 = new AWS.S3({
+          endpoint:         R2.endpoint,
+          s3ForcePathStyle: true,
+          signatureVersion: "v4",
+        });
+
+        setFetchProgress(true, 10, 'Connecting to R2 bucket "' + R2.bucket + '"...');
+
+        /* Fetch object */
+        const data = await new Promise((resolve, reject) => {
+          s3.getObject({ Bucket: R2.bucket, Key: R2.key }, (err, data) => {
+            if (err) reject(err);
+            else resolve(data);
+          });
+        });
+
+        setFetchProgress(true, 70, "Object received. Building blob...");
+
+        /* Build blob */
+        const blob    = new Blob([data.Body], { type: "text/html" });
+        const blobUrl = URL.createObjectURL(blob);
+
+        setFetchProgress(true, 90, "Opening in new tab...");
+
+        const tab = window.open(blobUrl, "_blank", "noopener,noreferrer");
+
+        if (!tab) {
+          showBanner("error", "Popup was blocked by your browser. Please allow popups for this site and try again.");
+          setFetchProgress(false);
+          setBtnState(false);
+          return;
+        }
+
+        /* Revoke after tab has time to fully load */
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+
+        setFetchProgress(true, 100, "Opened successfully!");
+        setTimeout(() => setFetchProgress(false), 2000);
+        setBtnState(false);
+
+      } catch (err) {
+        setFetchProgress(false);
+        setBtnState(false);
+
+        let msg = err.message || "Unknown error occurred.";
+        if (err.code === "NoSuchKey")
+          msg = 'File "' + R2.key + '" was not found in bucket "' + R2.bucket + '".';
+        else if (err.code === "AccessDenied")
+          msg = "Access denied to R2 bucket. Check credentials or CORS policy.";
+        else if (err.code === "NetworkingError" || err.name === "NetworkError")
+          msg = "Network error reaching Cloudflare R2. Check your internet connection.";
+
+        showBanner("error", msg);
+        console.error("[R2 fetch error]", err);
+      }
+    }
+  </script>
+</body>
+</html>

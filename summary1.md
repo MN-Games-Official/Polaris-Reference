@@ -1,21 +1,119 @@
 # Polaris Pilot - Comprehensive System Architecture & Documentation
 
 Last Updated: March 14, 2026  
-Version: 1.0  
-Overview: Complete documentation of the application builder, submission system, ranking/promotion system, and Roblox API integrations.
+Version: 2.0  
+Overview: Complete documentation of the application builder, submission system, ranking/promotion system, Roblox API integrations, AND Next.js/Vercel deployment guide.
+
+---
+
+## ⭐ NEW: Vercel Deployment Guide
+
+**For AI Agent: See `aiprompt.md`**
+
+A new comprehensive guide (`aiprompt.md`) has been created specifically for an AI code generation agent to build a production-ready Next.js 14+ application that can be deployed to Vercel.
+
+### What's in aiprompt.md (3500+ lines)
+
+The prompt is completely **self-contained** and does NOT require any files from this repository. It provides everything needed for an AI agent to create:
+
+✅ **Complete Next.js Application** with:
+- React 18 + TypeScript + Tailwind CSS
+- Authentication system (sign up, sign in, password reset, email verification)
+- Application Center (builder + list + AI generation via Abacus AI)
+- Rank Center (builder + editor with role management)
+- API Key Management (Roblox key upload + validation, Polaris key generation)
+- User Profile & Settings pages
+- Dashboard with stats and quick actions
+
+✅ **Database Integration**:
+- PostgreSQL Prisma ORM schema
+- Connects to existing `polarisone` database (external)
+- Full user, application, rank center, submission models
+
+✅ **Roblox API Integration**:
+- Cloud API v2 endpoints for user promotion
+- Legacy API for role retrieval
+- Complete implementation examples
+- Error handling and retry logic
+
+✅ **AI Integration**:
+- Abacus AI (gemini-3-flash-preview model) for form generation
+- Batch short-answer grading
+- Streaming and non-streaming examples
+
+✅ **Email System**:
+- SMTP configuration for password reset and email verification
+- Same credentials as existing system
+
+✅ **Ready for Vercel**:
+- Environment variable configuration
+- Vercel.json setup
+- Edge function compatibility
+- Database connection pooling
+- Performance optimization tips
+
+✅ **Security**:
+- Input validation (Zod schemas)
+- JWT authentication with httpOnly cookies
+- API key encryption (AES-256)
+- CORS and rate limiting
+- Security headers
+
+✅ **Testing & Monitoring**:
+- Jest + React Testing Library
+- Playwright E2E tests
+- Error logging patterns
+- Performance monitoring tips
+
+### How to Use aiprompt.md
+
+1. **For an AI Code Generation Service** (Claude, ChatGPT, etc.):
+   - Copy the entire `aiprompt.md` content
+   - Provide it to your AI provider with request: "Build a Next.js application following this comprehensive prompt"
+   - AI will generate production-ready code
+
+2. **What You Get**:
+   - Full project structure
+   - All React components
+   - All API routes
+   - Database schema (Prisma)
+   - Configuration files
+   - Type definitions
+   - Utility functions
+   - Middleware and auth logic
+
+3. **Next Steps After AI Generation**:
+   - Install dependencies (`pnpm install`)
+   - Set up `.env.local` with database URL and API keys
+   - Run migrations (`pnpm prisma migrate dev`)
+   - Start development server (`pnpm dev`)
+   - Deploy to Vercel
+
+### Key Differences: aiprompt.md vs This Repository
+
+| Aspect | This Repository | aiprompt.md |
+|--------|-----------------|------------|
+| **Purpose** | Reference/legacy PHP implementation | New Next.js rewrite guide |
+| **Target** | Understanding existing system | AI code generation |
+| **Framework** | PHP 8 + vanilla JS | Next.js 14 + React + TypeScript |
+| **Deployment** | Traditional server | Vercel (serverless) |
+| **AI Provider** | Featherless (Mistral/Qwen) | Abacus AI (Gemini-3-Flash) |
+| **Database | Same (PostgreSQL) | Same (PostgreSQL polarisone) |
+| **Self-Contained** | No (references files) | Yes (fully standalone prompt) |
 
 ---
 
 ## Table of Contents
-1. [System Architecture Overview](#system-architecture-overview)
-2. [Frontend Scripts](#frontend-scripts)
-3. [Backend API Endpoints](#backend-api-endpoints)
-4. [Roblox API Integration](#roblox-api-integration)
-5. [Application Management Flow](#application-management-flow)
-6. [Submission & Grading System](#submission--grading-system)
-7. [Promotion System](#promotion-system)
-8. [Supporting Services](#supporting-services)
-9. [Data Formats](#data-formats)
+1. [Vercel/Next.js Deployment Guide (aiprompt.md)](#-new-vercel-deployment-guide)
+2. [Legacy PHP System Architecture Overview](#system-architecture-overview)
+3. [Frontend Scripts](#frontend-scripts)
+4. [Backend API Endpoints](#backend-api-endpoints)
+5. [Roblox API Integration](#roblox-api-integration)
+6. [Application Management Flow](#application-management-flow)
+7. [Submission & Grading System](#submission--grading-system)
+8. [Promotion System](#promotion-system)
+9. [Supporting Services](#supporting-services)
+10. [Data Formats](#data-formats)
 
 ---
 
