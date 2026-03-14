@@ -1,0 +1,27 @@
+APP {
+  id: "generated-d704fb6f";
+  name: "Test Moderator Application";
+  description: "This is a test moderator application to test our application center software";
+  group_id: 13583995;
+  target_role: "groups/13583995/roles/218";
+  pass_score: 70;
+  creator_id: 1;
+}
+
+STYLE {
+  primary_color: "#ff4b6e";
+  secondary_color: "#1f2933";
+}
+
+QUESTION "q1" TYPE "multiple_choice" {
+  text: "Why do you want to join?";
+  points: 10;
+  options: [{id:"o1", text:"Help", correct:true}, {id:"o2", text:"Fun", correct:false}];
+}
+
+QUESTION "q2" TYPE "short_answer" {
+  text: "Describe your experience";
+  points: 20;
+  options: [];
+  max_length: 300;
+}
